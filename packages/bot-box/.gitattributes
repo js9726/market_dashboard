@@ -1,0 +1,4 @@
+# Bot-box settings are read by Claude Code and pinned by tests/test_settings_policy.py to
+# LF-only ASCII. Without this, core.autocrlf=true rewrites them to CRLF on every checkout
+# (found 2026-11-30 after a rebase), on the bot box too.
+*.json text eol=lf
