@@ -7,14 +7,15 @@ Design agreed 2026-09-26; task record `jie_wiki/agent-system/work/discord-bot-bo
 
 | Piece | Runs on | Status |
 |---|---|---|
-| **Private bot** - Claude Code in Discord DMs, Jie only | Claude subscription | **Step 1 - this folder** |
+| **Private bot** - Claude Code in Discord DMs and Telegram (Telegram Jie only, 2026-11-30) | Claude subscription | **Step 1 - this folder** |
+| Heartbeat - no-AI check every 2 h, Claude review every 3 h, alerts to Telegram + Discord | Script + Claude subscription | Added 2026-11-30 |
 | Friends' bot - DeepSeek flash in the JTPod server | DeepSeek API (~US$2-4/month) | Step 2, not built |
 | Premarket dispatch and Discord brief publishing | Local dispatch + provider workflows | Implemented; dispatch uses 08:40 ET |
 | Mandarin podcast and cached deep-dives | Planned subscription lane | Not established as available |
 
 **Host.** Interim host is `WALPLUS-ASUS` (it already runs the brokers, OpenD and Chrome with
-TradingView, so no broker failover is needed yet). A better PC will replace it later - see
-"Moving to another PC". The old secondary laptop (i5-7200U, 8 GB, 2 GB GPU) is too weak to
+TradingView, so no broker failover is needed yet). Decided 2026-11-30: the standby PC
+becomes the 24/7 box with the brokers and the bot - follow [STANDBY-HOST.md](STANDBY-HOST.md). The old secondary laptop (i5-7200U, 8 GB, 2 GB GPU) is too weak to
 host this and cannot run local Qwen TTS.
 
 ## Files
@@ -22,7 +23,13 @@ host this and cannot run local Qwen TTS.
 | File | What it does |
 |---|---|
 | `check-readiness.ps1` | Read-only report: power, network, updates, auto-login, disk, software, repos, brokers, designation |
-| `install-private-bot.ps1` | Designates this machine, installs the Discord channel plugin (off for ordinary sessions), registers the logon task |
+| `STANDBY-HOST.md` | Step-by-step move of the brokers, the bot and the heartbeat to the standby PC |
+| `install-private-bot.ps1` | Designates this machine, installs the Discord and Telegram channel plugins (off for ordinary sessions), registers the logon task |
+| `configure-telegram.ps1` | Saves the Telegram bot token from a hidden prompt and limits Telegram to your numeric user ID, DMs only, static allowlist |
+| `install-heartbeat.ps1` | Registers `BotBoxHeartbeatCheck` (every 2 h) and `BotBoxHeartbeatReview` (every 3 h); `-Test` sends a test alert |
+| `heartbeat-check.ps1`, `lib/BotBoxHeartbeat.psm1` | No-AI checks: bot session, OpenD, TWS, six broker tasks, internet, dashboard, hub, disk, restart; alerts only on change |
+| `heartbeat-review.ps1`, `heartbeat-review-prompt.md`, `heartbeat-review.settings.json` | One headless Claude turn: reads the heartbeat state and bot log, checks positions and stop coverage, sends a short report; read-only, channel plugins off |
+| `lib/BotBoxNotify.psm1` | Sends one text to Jie on Telegram and Discord straight through each Bot API (works when Claude is down) |
 | `configure-discord.ps1` | Saves the bot token from a hidden prompt and limits the bot to your Discord user ID, in DMs and in the server channels given with `-ChannelId` (kept on re-runs; `-NoChannels` removes them) |
 | `start-private-bot.ps1` | Runs the bot in a console and restarts it if it exits (started by the logon task). `-PreflightOnly` runs every check and the refresh without starting Claude; `-NoPull` never fast-forwards |
 | `lib/BotBoxStartup.psm1` | Launcher safety: one-launcher lock, claim-aware guarded refresh, the freshness notice |

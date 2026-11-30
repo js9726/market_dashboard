@@ -1,10 +1,11 @@
 <#
 .SYNOPSIS
-  Keeps the private Claude Discord bot running on the bot box.
+  Keeps the private Claude Discord (and Telegram) bot running on the bot box.
 
 .DESCRIPTION
-  Starts Claude Code in THIS console with the Discord channel, Chrome integration and
-  the dontAsk settings. When it exits it is restarted, with a backoff that grows while
+  Starts Claude Code in THIS console with the Discord channel (plus the Telegram channel
+  once configure-telegram.ps1 has saved a token), Chrome integration and the dontAsk
+  settings. When it exits it is restarted, with a backoff that grows while
   it keeps failing quickly and resets once it has run for 10 minutes.
 
   Stop it by closing this window. Stop-ScheduledTask ends only this launcher and leaves
@@ -93,12 +94,19 @@ if (-not (Get-Command bun -ErrorAction SilentlyContinue)) { Write-BotLog 'bun is
 $tokenFile = Join-Path $env:USERPROFILE '.claude\channels\discord\.env'
 $hasToken = $env:DISCORD_BOT_TOKEN -or ((Test-Path $tokenFile) -and (Select-String -Path $tokenFile -Pattern '^DISCORD_BOT_TOKEN=.' -Quiet))
 if (-not $hasToken) { Write-BotLog 'No Discord bot token saved. Run configure-discord.ps1 first.'; exit 1 }
+# Telegram is optional: the same Claude session also takes Jie's Telegram DMs once
+# configure-telegram.ps1 has saved a token. Without a token only Discord starts.
+$tgTokenFile = Join-Path $env:USERPROFILE '.claude\channels\telegram\.env'
+$hasTelegram = $env:TELEGRAM_BOT_TOKEN -or ((Test-Path $tgTokenFile) -and (Select-String -Path $tgTokenFile -Pattern '^TELEGRAM_BOT_TOKEN=.' -Quiet))
+$channelArgs = @('--channels', 'plugin:discord@claude-plugins-official')
+if ($hasTelegram) { $channelArgs += 'plugin:telegram@claude-plugins-official' }
+else { Write-BotLog 'No Telegram token saved (configure-telegram.ps1): starting Discord only' }
 
 $backoff = 15
 while ($true) {
     # Stop-ScheduledTask ends a launcher but not the Claude session it started, and that
     # orphan does not hold the launcher lock. Never start a second bot beside it.
-    $running = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | Where-Object { $_.CommandLine -match '--channels plugin:discord' })
+    $running = @(Get-CimInstance Win32_Process -Filter "Name='claude.exe'" | Where-Object { $_.CommandLine -match '--channels plugin:(discord|telegram)' })
     if ($running.Count -gt 0) {
         Write-BotLog ('A bot session is already running (claude.exe pid {0}); not starting another. Close its console window to stop it.' -f (($running | ForEach-Object { $_.ProcessId }) -join ', '))
         exit 1
@@ -142,8 +150,8 @@ while ($true) {
     Set-Location $WikiRoot
     $started = Get-Date
     $chromeArgs = if ($NoChrome) { @() } else { @('--chrome') }
-    Write-BotLog ('Starting Claude Code: discord channel, {0}, dontAsk' -f $(if ($NoChrome) { 'no chrome' } else { 'chrome' }))
-    & claude --channels plugin:discord@claude-plugins-official @chromeArgs --permission-mode dontAsk --settings $settingsFile --add-dir $DashRoot --append-system-prompt $prompt
+    Write-BotLog ('Starting Claude Code: {0} channel(s), {1}, dontAsk' -f $(if ($hasTelegram) { 'discord + telegram' } else { 'discord' }), $(if ($NoChrome) { 'no chrome' } else { 'chrome' }))
+    & claude @channelArgs @chromeArgs --permission-mode dontAsk --settings $settingsFile --add-dir $DashRoot --append-system-prompt $prompt
     $code = $LASTEXITCODE
     $ran = [int]((Get-Date) - $started).TotalSeconds
     Write-BotLog "Claude Code exited with code $code after $ran s"

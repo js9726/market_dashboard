@@ -100,24 +100,26 @@ if ($problems.Count -gt 0) {
 }
 
 Write-Host ''
-Write-Host '=== 2. Discord channel plugin ===' -ForegroundColor Cyan
+Write-Host '=== 2. Discord and Telegram channel plugins ===' -ForegroundColor Cyan
 $markets = (& claude plugin marketplace list 2>&1 | Out-String)
 if ($markets -notmatch 'claude-plugins-official') {
     Say INFO 'Adding the official plugin marketplace'
     & claude plugin marketplace add anthropics/claude-plugins-official
 }
-& claude plugin install discord@claude-plugins-official --scope user
-if ($LASTEXITCODE -eq 0) { Say OK 'discord@claude-plugins-official installed (user scope)' }
-else { Say STOP 'Plugin install failed - see the message above'; exit 1 }
-# An enabled plugin starts its server - and logs in to Discord as the bot - in EVERY
-# Claude Code session. Keep it off for ordinary sessions; private-bot.settings.json turns
-# it on for the bot session only.
-$null = (& claude plugin disable discord@claude-plugins-official --scope user 2>&1)
+# Discord and Telegram channel plugins. An enabled plugin starts its server - and logs in
+# to Discord or Telegram as the bot - in EVERY Claude Code session. Keep both off for
+# ordinary sessions; private-bot.settings.json turns them on for the bot session only.
 $userSettings = Join-Path $env:USERPROFILE '.claude\settings.json'
-$enabled = $null
-if (Test-Path $userSettings) { $enabled = (Get-Content -Raw -Path $userSettings | ConvertFrom-Json).enabledPlugins.'discord@claude-plugins-official' }
-if ($enabled -eq $false) { Say OK 'Plugin disabled for ordinary sessions (enabled only by the bot settings)' }
-else { Say STOP 'Could not disable the plugin for ordinary sessions: run  claude plugin disable discord@claude-plugins-official --scope user'; exit 1 }
+foreach ($plugin in @('discord@claude-plugins-official', 'telegram@claude-plugins-official')) {
+    & claude plugin install $plugin --scope user
+    if ($LASTEXITCODE -eq 0) { Say OK "$plugin installed (user scope)" }
+    else { Say STOP "Plugin install failed for $plugin - see the message above"; exit 1 }
+    $null = (& claude plugin disable $plugin --scope user 2>&1)
+    $enabled = $null
+    if (Test-Path $userSettings) { $enabled = (Get-Content -Raw -Path $userSettings | ConvertFrom-Json).enabledPlugins.$plugin }
+    if ($enabled -eq $false) { Say OK "$plugin disabled for ordinary sessions (enabled only by the bot settings)" }
+    else { Say STOP "Could not disable $plugin for ordinary sessions: run  claude plugin disable $plugin --scope user"; exit 1 }
+}
 
 Write-Host ''
 Write-Host '=== 3. Logon task ===' -ForegroundColor Cyan
@@ -141,6 +143,9 @@ Say TODO 'Discord Developer Portal: New Application -> Bot -> Reset Token (copy 
 Say TODO 'OAuth2 -> URL Generator: scope "bot", permissions View Channels, Send Messages, Read Message History, Attach Files, Add Reactions; open the URL and add the bot to a server you are in'
 Say TODO 'Discord app: User Settings -> Advanced -> Developer Mode on; right-click your avatar -> Copy User ID'
 Say TODO 'Here:  .\configure-discord.ps1 -UserId <your ID>   and paste the token at the hidden prompt (never paste it into Claude)'
+Say TODO 'Telegram: @BotFather -> /newbot (copy the token); @userinfobot -> your numeric user ID'
+Say TODO 'Here:  .\configure-telegram.ps1 -UserId <your Telegram ID>   and paste the token at the hidden prompt'
+Say TODO 'Heartbeat: .\install-heartbeat.ps1 (script check every 2 h, Claude review every 3 h)'
 Say TODO 'Start the bot: sign out and in, or run  Start-ScheduledTask BotBoxPrivateClaude'
 Say TODO 'Test: DM the bot "status". If the reply is denied, run /mcp in the bot session and check the Discord server name matches mcp__plugin_discord_discord in private-bot.settings.json'
 exit 0

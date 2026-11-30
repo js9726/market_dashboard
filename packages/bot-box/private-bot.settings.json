@@ -1,6 +1,7 @@
 {
   "enabledPlugins": {
-    "discord@claude-plugins-official": true
+    "discord@claude-plugins-official": true,
+    "telegram@claude-plugins-official": true
   },
   "statusLine": {
     "type": "command",
@@ -19,7 +20,8 @@
       "Bash(\"C:/Python314/python.exe\" -I \"C:/Users/jiesh/AI codes hub/market_dashboard/packages/bot-box/lib/botrun.py\" *)",
       "Bash('C:/Python314/python.exe' -I 'C:/Users/jiesh/AI codes hub/market_dashboard/packages/bot-box/lib/botrun.py' *)",
       "mcp__claude-in-chrome",
-      "mcp__plugin_discord_discord"
+      "mcp__plugin_discord_discord",
+      "mcp__plugin_telegram_telegram"
     ],
     "deny": [
       "Bash(git push:*)",
@@ -71,6 +73,7 @@
       "Read(~/AppData/Local/Jie/secrets/**)",
       "Read(~/AppData/Local/Walplus/secrets/**)",
       "Read(~/.claude/channels/discord/.env)",
+      "Read(~/.claude/channels/telegram/.env)",
       "Read(~/.config/dashboard-bridge.toml)",
       "Read(**/.env)",
       "Read(**/.env.local)",

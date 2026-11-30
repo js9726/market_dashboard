@@ -130,6 +130,51 @@ class SettingsPolicy(unittest.TestCase):
         self.assertNotIn(b"\r", raw)
         self.assertTrue(all(b < 128 for b in raw))
 
+    # 2026-11-30: Telegram joins the same private bot (Jie only).
+    def test_both_channel_plugins_enabled_only_here(self):
+        self.assertEqual(SETTINGS["enabledPlugins"], {
+            "discord@claude-plugins-official": True,
+            "telegram@claude-plugins-official": True,
+        })
+        self.assertIn("mcp__plugin_telegram_telegram", ALLOW)
+
+    def test_channel_token_files_are_unreadable(self):
+        for f in ("Read(~/.claude/channels/discord/.env)", "Read(~/.claude/channels/telegram/.env)"):
+            self.assertIn(f, DENY)
+
+
+REVIEW = json.loads((KIT / "heartbeat-review.settings.json").read_text(encoding="utf-8"))
+
+
+class HeartbeatReviewPolicyTests(unittest.TestCase):
+    """The 3-hourly Claude review is weaker than the chat bot and can never log in a bot."""
+
+    def test_channel_plugins_are_off(self):
+        self.assertEqual(REVIEW["enabledPlugins"], {
+            "discord@claude-plugins-official": False,
+            "telegram@claude-plugins-official": False,
+        })
+        for t in ("mcp__plugin_discord_discord", "mcp__plugin_telegram_telegram", "mcp__claude-in-chrome"):
+            self.assertIn(t, REVIEW["permissions"]["deny"])
+
+    def test_read_only_plus_the_trusted_runner(self):
+        allow = REVIEW["permissions"]["allow"]
+        self.assertEqual(allow[:3], ["Read", "Glob", "Grep"])
+        self.assertEqual([a for a in allow if a.startswith("Bash(")], [a for a in ALLOW if a.startswith("Bash(")])
+        self.assertEqual(len(allow), 5)
+        for w in ("Write", "Edit", "WebSearch", "WebFetch"):
+            self.assertIn(w, REVIEW["permissions"]["deny"])
+
+    def test_keeps_every_chat_bot_deny_rule(self):
+        self.assertEqual(REVIEW["permissions"]["defaultMode"], "dontAsk")
+        missing = [d for d in DENY if d not in REVIEW["permissions"]["deny"]]
+        self.assertEqual(missing, [])
+
+    def test_json_is_lf_ascii(self):
+        raw = (KIT / "heartbeat-review.settings.json").read_bytes()
+        self.assertNotIn(b"\r", raw)
+        self.assertTrue(all(b < 128 for b in raw))
+
 
 if __name__ == "__main__":
     unittest.main()
