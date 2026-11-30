@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-11-27T23:21:54.553883Z",
+  "built_at": "2026-11-30T13:45:22.608368Z",
   "groups": {
     "Indices": [
       {
@@ -42,7 +42,7 @@
         "20d": -9.0,
         "atr_pct": 3.3,
         "dist_sma50_atr": -2.38,
-        "rs": 0.0,
+        "rs": 5.0,
         "rs_chart": "data/charts/QQQ.png",
         "long": [
           "TQQQ"
@@ -57,7 +57,7 @@
       {
         "ticker": "IBIT",
         "daily": -0.62,
-        "intra": -2.43,
+        "intra": -2.42,
         "5d": -3.48,
         "20d": -25.92,
         "atr_pct": 4.7,
@@ -175,7 +175,7 @@
       {
         "ticker": "ETHA",
         "daily": -1.07,
-        "intra": -3.01,
+        "intra": -2.99,
         "5d": -4.98,
         "20d": -28.46,
         "atr_pct": 6.1,
@@ -291,7 +291,7 @@
         "5d": 1.67,
         "20d": 1.37,
         "atr_pct": 1.4,
-        "dist_sma50_atr": 2.87,
+        "dist_sma50_atr": 2.86,
         "rs": 95.0,
         "rs_chart": "data/charts/XLU.png",
         "long": [
@@ -521,7 +521,7 @@
       {
         "ticker": "SMH",
         "daily": 4.17,
-        "intra": 1.16,
+        "intra": 1.09,
         "5d": -1.66,
         "20d": -21.65,
         "atr_pct": 6.7,
@@ -541,7 +541,7 @@
       {
         "ticker": "CIBR",
         "daily": 3.02,
-        "intra": 1.76,
+        "intra": 1.64,
         "5d": 1.38,
         "20d": -6.96,
         "atr_pct": 3.9,
@@ -561,7 +561,7 @@
         "5d": 0.65,
         "20d": -1.36,
         "atr_pct": 1.9,
-        "dist_sma50_atr": 0.59,
+        "dist_sma50_atr": 0.58,
         "rs": 90.0,
         "rs_chart": "data/charts/UTES.png",
         "long": [],
@@ -663,7 +663,7 @@
         "5d": -1.07,
         "20d": -17.54,
         "atr_pct": 5.3,
-        "dist_sma50_atr": -3.37,
+        "dist_sma50_atr": -3.36,
         "rs": 45.0,
         "rs_chart": "data/charts/BLOK.png",
         "long": [],
@@ -675,7 +675,7 @@
       {
         "ticker": "AIQ",
         "daily": 3.74,
-        "intra": 1.31,
+        "intra": 1.1,
         "5d": 1.95,
         "20d": -11.85,
         "atr_pct": 3.8,
@@ -707,9 +707,9 @@
       {
         "ticker": "PEJ",
         "daily": 1.04,
-        "intra": 0.3,
+        "intra": 0.29,
         "5d": 3.84,
-        "20d": 1.8,
+        "20d": 1.79,
         "atr_pct": 1.9,
         "dist_sma50_atr": 2.46,
         "rs": 100.0,
@@ -719,7 +719,7 @@
         ],
         "short": [],
         "abc": "A",
-        "rvol": 0.15,
+        "rvol": 0.14,
         "off_52w_high_pct": -1.81
       },
       {
@@ -730,7 +730,7 @@
         "20d": -6.86,
         "atr_pct": 3.1,
         "dist_sma50_atr": -2.49,
-        "rs": 20.0,
+        "rs": 15.0,
         "rs_chart": "data/charts/FDN.png",
         "long": [
           "WEBL"
@@ -833,7 +833,7 @@
       {
         "ticker": "IBIT",
         "daily": -0.62,
-        "intra": -2.43,
+        "intra": -2.42,
         "5d": -3.48,
         "20d": -25.92,
         "atr_pct": 4.7,
@@ -877,7 +877,7 @@
         "5d": 3.36,
         "20d": 3.99,
         "atr_pct": 2.2,
-        "dist_sma50_atr": 2.8,
+        "dist_sma50_atr": 2.79,
         "rs": 95.0,
         "rs_chart": "data/charts/IHI.png",
         "long": [],
@@ -924,10 +924,10 @@
       },
       {
         "ticker": "SOCL",
-        "daily": 2.61,
-        "intra": -0.24,
-        "5d": 3.65,
-        "20d": -3.97,
+        "daily": 2.63,
+        "intra": 1.14,
+        "5d": 3.66,
+        "20d": -3.96,
         "atr_pct": 2.4,
         "dist_sma50_atr": -2.9,
         "rs": 60.0,
@@ -936,7 +936,7 @@
         "short": [],
         "abc": "C",
         "rvol": 0.46,
-        "off_52w_high_pct": -33.1
+        "off_52w_high_pct": -33.09
       },
       {
         "ticker": "XLU",
@@ -945,7 +945,7 @@
         "5d": 1.67,
         "20d": 1.37,
         "atr_pct": 1.4,
-        "dist_sma50_atr": 2.87,
+        "dist_sma50_atr": 2.86,
         "rs": 95.0,
         "rs_chart": "data/charts/XLU.png",
         "long": [
@@ -977,16 +977,16 @@
         "daily": 2.99,
         "intra": 1.09,
         "5d": 2.65,
-        "20d": -8.07,
+        "20d": -8.08,
         "atr_pct": 2.6,
         "dist_sma50_atr": -2.7,
-        "rs": 45.0,
+        "rs": 40.0,
         "rs_chart": "data/charts/SLX.png",
         "long": [],
         "short": [],
         "abc": "C",
         "rvol": 0.5,
-        "off_52w_high_pct": -18.0
+        "off_52w_high_pct": -18.01
       },
       {
         "ticker": "ARKK",
@@ -1085,7 +1085,7 @@
         "5d": 1.72,
         "20d": -2.55,
         "atr_pct": 1.8,
-        "dist_sma50_atr": -3.0,
+        "dist_sma50_atr": -2.96,
         "rs": 90.0,
         "rs_chart": "data/charts/GXC.png",
         "long": [],
@@ -1263,7 +1263,7 @@
         "5d": 10.06,
         "20d": -9.26,
         "atr_pct": 6.0,
-        "dist_sma50_atr": -2.16,
+        "dist_sma50_atr": -2.15,
         "rs": 75.0,
         "rs_chart": "data/charts/SILJ.png",
         "long": [],
@@ -1279,7 +1279,7 @@
         "5d": 3.81,
         "20d": 6.3,
         "atr_pct": 1.5,
-        "dist_sma50_atr": 3.58,
+        "dist_sma50_atr": 3.57,
         "rs": 100.0,
         "rs_chart": "data/charts/REZ.png",
         "long": [],
@@ -1307,12 +1307,12 @@
       {
         "ticker": "SLV",
         "daily": 6.2,
-        "intra": -0.42,
+        "intra": -0.43,
         "5d": -0.61,
         "20d": -16.67,
         "atr_pct": 4.8,
         "dist_sma50_atr": -4.21,
-        "rs": 30.0,
+        "rs": 25.0,
         "rs_chart": "data/charts/SLV.png",
         "long": [
           "AGQ"
@@ -1349,7 +1349,7 @@
         "5d": 4.47,
         "20d": 0.09,
         "atr_pct": 2.3,
-        "dist_sma50_atr": 1.36,
+        "dist_sma50_atr": 1.35,
         "rs": 95.0,
         "rs_chart": "data/charts/XHE.png",
         "long": [],
@@ -1418,7 +1418,7 @@
         "20d": -12.06,
         "atr_pct": 2.7,
         "dist_sma50_atr": -1.8,
-        "rs": 65.0,
+        "rs": 60.0,
         "rs_chart": "data/charts/FCG.png",
         "long": [],
         "short": [],
@@ -1551,12 +1551,12 @@
       {
         "ticker": "URA",
         "daily": 5.27,
-        "intra": 0.26,
+        "intra": 0.24,
         "5d": 1.74,
         "20d": -18.34,
         "atr_pct": 5.2,
-        "dist_sma50_atr": -3.41,
-        "rs": 85.0,
+        "dist_sma50_atr": -3.4,
+        "rs": 80.0,
         "rs_chart": "data/charts/URA.png",
         "long": [],
         "short": [],
@@ -1621,7 +1621,7 @@
         "5d": 4.91,
         "20d": -14.3,
         "atr_pct": 3.5,
-        "dist_sma50_atr": -4.07,
+        "dist_sma50_atr": -4.02,
         "rs": 60.0,
         "rs_chart": "data/charts/ARGT.png",
         "long": [],
@@ -1638,7 +1638,7 @@
         "20d": -5.91,
         "atr_pct": 1.6,
         "dist_sma50_atr": -1.75,
-        "rs": 70.0,
+        "rs": 75.0,
         "rs_chart": "data/charts/EWA.png",
         "long": [],
         "short": [],
@@ -1654,7 +1654,7 @@
         "20d": -7.15,
         "atr_pct": 1.4,
         "dist_sma50_atr": -4.86,
-        "rs": 25.0,
+        "rs": 30.0,
         "rs_chart": "data/charts/THD.png",
         "long": [],
         "short": [],
@@ -1696,10 +1696,10 @@
       },
       {
         "ticker": "GREK",
-        "daily": 2.19,
-        "intra": 0.66,
-        "5d": -1.74,
-        "20d": -4.86,
+        "daily": 2.2,
+        "intra": 0.67,
+        "5d": -1.73,
+        "20d": -4.85,
         "atr_pct": 2.3,
         "dist_sma50_atr": -2.26,
         "rs": 30.0,
@@ -1749,7 +1749,7 @@
         "5d": 2.48,
         "20d": -0.17,
         "atr_pct": 1.3,
-        "dist_sma50_atr": 2.12,
+        "dist_sma50_atr": 2.09,
         "rs": 95.0,
         "rs_chart": "data/charts/EWL.png",
         "long": [],
@@ -1761,12 +1761,12 @@
       {
         "ticker": "EUFN",
         "daily": 1.69,
-        "intra": 0.24,
+        "intra": 0.5,
         "5d": 1.28,
         "20d": -0.55,
         "atr_pct": 1.9,
         "dist_sma50_atr": -1.27,
-        "rs": 80.0,
+        "rs": 85.0,
         "rs_chart": "data/charts/EUFN.png",
         "long": [],
         "short": [],
@@ -1816,7 +1816,7 @@
         "20d": -3.67,
         "atr_pct": 1.6,
         "dist_sma50_atr": -1.62,
-        "rs": 90.0,
+        "rs": 95.0,
         "rs_chart": "data/charts/EFA.png",
         "long": [],
         "short": [],
@@ -1832,7 +1832,7 @@
         "20d": -5.18,
         "atr_pct": 2.0,
         "dist_sma50_atr": -2.01,
-        "rs": 60.0,
+        "rs": 70.0,
         "rs_chart": "data/charts/ACWI.png",
         "long": [],
         "short": [],
@@ -1882,7 +1882,7 @@
         "20d": -1.05,
         "atr_pct": 1.8,
         "dist_sma50_atr": -1.29,
-        "rs": 70.0,
+        "rs": 65.0,
         "rs_chart": "data/charts/EWI.png",
         "long": [],
         "short": [],
@@ -1933,7 +1933,7 @@
         "5d": 2.25,
         "20d": -2.68,
         "atr_pct": 2.5,
-        "dist_sma50_atr": -2.18,
+        "dist_sma50_atr": -2.17,
         "rs": 90.0,
         "rs_chart": "data/charts/ECH.png",
         "long": [],
@@ -1984,7 +1984,7 @@
         "20d": -7.64,
         "atr_pct": 1.5,
         "dist_sma50_atr": -5.45,
-        "rs": 50.0,
+        "rs": 55.0,
         "rs_chart": "data/charts/EWS.png",
         "long": [],
         "short": [],
@@ -2015,7 +2015,7 @@
         "5d": 1.46,
         "20d": 11.31,
         "atr_pct": 1.2,
-        "dist_sma50_atr": 6.69,
+        "dist_sma50_atr": 6.68,
         "rs": 85.0,
         "rs_chart": "data/charts/INDA.png",
         "long": [
@@ -2088,7 +2088,7 @@
         "20d": 1.82,
         "atr_pct": 1.4,
         "dist_sma50_atr": 0.21,
-        "rs": 70.0,
+        "rs": 75.0,
         "rs_chart": "data/charts/EWH.png",
         "long": [],
         "short": [],
@@ -2099,12 +2099,12 @@
       {
         "ticker": "EWT",
         "daily": 3.85,
-        "intra": 0.32,
+        "intra": 0.31,
         "5d": 3.25,
         "20d": -18.21,
         "atr_pct": 6.2,
         "dist_sma50_atr": -2.61,
-        "rs": 5.0,
+        "rs": 10.0,
         "rs_chart": "data/charts/EWT.png",
         "long": [],
         "short": [],
@@ -2114,19 +2114,19 @@
       },
       {
         "ticker": "MCHI",
-        "daily": 3.35,
-        "intra": 0.24,
-        "5d": 2.05,
-        "20d": -1.99,
+        "daily": 3.36,
+        "intra": 0.25,
+        "5d": 2.06,
+        "20d": -1.98,
         "atr_pct": 1.8,
-        "dist_sma50_atr": -2.82,
+        "dist_sma50_atr": -2.81,
         "rs": 90.0,
         "rs_chart": "data/charts/MCHI.png",
         "long": [],
         "short": [],
         "abc": "C",
         "rvol": 1.42,
-        "off_52w_high_pct": -24.83
+        "off_52w_high_pct": -24.82
       }
     ]
   },
@@ -2137,7 +2137,7 @@
         2.69
       ],
       "intra": [
-        -3.01,
+        -2.99,
         0.87
       ],
       "5d": [
@@ -2173,7 +2173,7 @@
         8.79
       ],
       "intra": [
-        -2.43,
+        -2.42,
         5.45
       ],
       "5d": [
@@ -2216,10 +2216,10 @@
     "tickers_sampled": 79
   },
   "fear_greed": {
-    "value": 24.9,
-    "label": "extreme fear",
+    "value": 30.0,
+    "label": "fear",
     "status": "ok",
     "source": "cnn",
-    "as_of": "2026-11-27T23:03:12+00:00"
+    "as_of": "2026-11-30T13:23:37+00:00"
   }
 }
