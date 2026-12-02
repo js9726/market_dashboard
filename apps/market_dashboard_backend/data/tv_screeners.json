@@ -1,8 +1,8 @@
 {
-  "fetched_at": "2026-12-02T11:45:49.212827+00:00",
-  "scored": true,
-  "score_top": 10,
-  "deepseek_scored_at": "2026-12-02T11:45:49.212819+00:00",
+  "fetched_at": "2026-12-02T11:59:20.104001+00:00",
+  "scored": false,
+  "score_top": 0,
+  "deepseek_scored_at": null,
   "market_was_open": false,
   "session_volume_fraction": 1.0,
   "screeners": [
@@ -40,7 +40,7 @@
           "score": 59,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear breakout/reversal with strong close but low RVOL and premarket fade risks exhaustion; semis tailwind supports but setup lacks confirmation.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 27,
@@ -48,9 +48,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -70,7 +69,7 @@
           "industry": "Packaged Software",
           "Perf.W": 8.655943293347866,
           "Perf.1M": 30.053842388644142,
-          "premarket_change": null,
+          "premarket_change": -0.025090954710821758,
           "ATRP": 3.8288204932159564,
           "type": "stock",
           "typespecs": [
@@ -79,10 +78,10 @@
           "rvol_raw": 1.390508279807201,
           "rvol_effective": 1.390508279807201,
           "rvol_adjusted": false,
-          "score": 64,
+          "score": 67,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear extended SaaS breakout after a 30% monthly run; wait for a proper base or 21dma pullback, risking chase reversal.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 27,
@@ -90,9 +89,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -121,20 +119,19 @@
           "rvol_raw": 1.3531167703119151,
           "rvol_effective": 1.3531167703119151,
           "rvol_adjusted": false,
-          "score": 64,
+          "score": 67,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Extended parabolic move in major pharma with premarket fade; risk of mean reversion after 25% weekly gain.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
-            "setup": 12,
+            "setup": 14,
             "entry": 27,
             "theme": 20,
-            "sentiment": 5
+            "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -166,7 +163,7 @@
           "score": 47,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "No valid momentum setup—unclear base with weak RVOL rebound; key risk is failed breakout and fade from intraday highs.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 22,
@@ -174,9 +171,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -208,7 +204,7 @@
           "score": 56,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear breakout attempt with strong close but low RVOL and premarket fade; key risk is failed breakout in semis.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 22,
@@ -216,9 +212,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -247,10 +242,10 @@
           "rvol_raw": 0.7676474795432592,
           "rvol_effective": 0.7676474795432592,
           "rvol_adjusted": false,
-          "score": 73,
+          "score": 74,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup closing near highs, but weak RVOL and cyclical diversified chemicals exposure are key follow-through risks.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
             "entry": 22,
@@ -258,9 +253,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -280,7 +274,7 @@
           "industry": "Packaged Software",
           "Perf.W": 14.591061886458894,
           "Perf.1M": 76.72670191672172,
-          "premarket_change": -0.7713524379411929,
+          "premarket_change": -0.19166939367023356,
           "ATRP": 5.624647981501397,
           "type": "stock",
           "typespecs": [
@@ -292,7 +286,7 @@
           "score": 45,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Parabolic adtech extension after a 77% monthly run; premarket fade and weak RVOL flag exhaustion risk.",
+          "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 2,
             "entry": 22,
@@ -300,9 +294,8 @@
             "sentiment": 6
           },
           "pattern": "PARABOLIC",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -331,20 +324,19 @@
           "rvol_raw": 0.956589907100527,
           "rvol_effective": 0.956589907100527,
           "rvol_adjusted": false,
-          "score": 48,
+          "score": 47,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear base with a strong HoD-close bounce day, but flat 1M action and premarket fade in a mega-cap industrial name offer no defined EP or 21dma pullback trigger.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 22,
-            "theme": 12,
+            "theme": 11,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -373,10 +365,10 @@
           "rvol_raw": 2.2614162244549254,
           "rvol_effective": 2.2614162244549254,
           "rvol_adjusted": false,
-          "score": 62,
+          "score": 59,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear base with strong RVOL and defense tailwind, but setup lacks clarity; risk of failed breakout if volume fades.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 22,
@@ -384,9 +376,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -406,7 +397,7 @@
           "industry": "Packaged Software",
           "Perf.W": 13.870008496176723,
           "Perf.1M": 41.975635593220346,
-          "premarket_change": -0.8207423988061886,
+          "premarket_change": -0.7088229807871713,
           "ATRP": 5.349258462423177,
           "type": "stock",
           "typespecs": [
@@ -415,10 +406,10 @@
           "rvol_raw": 0.924490276213028,
           "rvol_effective": 0.924490276213028,
           "rvol_adjusted": false,
-          "score": 73,
+          "score": 76,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback continuation after a 42% run, but low RVOL and premarket fade raise chase risk; needs volume confirmation.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
             "entry": 22,
@@ -426,9 +417,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -469,7 +459,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -510,7 +500,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -551,7 +541,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -571,7 +561,7 @@
           "industry": "Semiconductors",
           "Perf.W": 6.3676353933799765,
           "Perf.1M": -4.106516531061356,
-          "premarket_change": -1.6203389830508383,
+          "premarket_change": -1.5288135593220307,
           "ATRP": 5.526416741444799,
           "type": "stock",
           "typespecs": [
@@ -592,7 +582,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -633,7 +623,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -674,7 +664,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -715,7 +705,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -756,7 +746,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -797,7 +787,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -817,7 +807,7 @@
           "industry": "Hotels/Resorts/Cruise lines",
           "Perf.W": 7.886250366461442,
           "Perf.1M": 7.637309067273319,
-          "premarket_change": 0,
+          "premarket_change": -0.07548309178743962,
           "ATRP": 3.7261620919879923,
           "type": "stock",
           "typespecs": [
@@ -838,7 +828,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -879,7 +869,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -899,7 +889,7 @@
           "industry": "Finance/Rental/Leasing",
           "Perf.W": 8.417266187050359,
           "Perf.1M": 19.936331078392367,
-          "premarket_change": 6.303915063039146,
+          "premarket_change": 6.635700066357001,
           "ATRP": 4.336585502312168,
           "type": "stock",
           "typespecs": [
@@ -920,7 +910,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -961,7 +951,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1002,7 +992,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1043,7 +1033,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:38:08.863084+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.336645+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
@@ -1071,7 +1061,7 @@
           "industry": "Electronic Production Equipment",
           "Perf.W": 39.66439240272912,
           "Perf.1M": 11.669738297088097,
-          "premarket_change": -6.504709092509462,
+          "premarket_change": -6.293460082739201,
           "ATRP": 10.050998970761976,
           "type": "stock",
           "typespecs": [
@@ -1083,7 +1073,7 @@
           "score": 69,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Breakout in fuel-cell/power equipment on AI data-center demand, but extended +18% intraday and premarket fade make entry chase-prone.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
             "entry": 12,
@@ -1091,9 +1081,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1122,10 +1111,10 @@
           "rvol_raw": 1.4500198664560688,
           "rvol_effective": 1.4500198664560688,
           "rvol_adjusted": false,
-          "score": 48,
-          "verdict": "PASS",
+          "score": 51,
+          "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear setup with premarket fade and poor entry, though alternative power theme is strong; chasing a utility spike is risky.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 12,
@@ -1133,9 +1122,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1155,7 +1143,7 @@
           "industry": "Biotechnology",
           "Perf.W": 127.51937984496124,
           "Perf.1M": 46.47535870243293,
-          "premarket_change": -1.1925042589437866,
+          "premarket_change": -2.001703577512772,
           "ATRP": 8.227056220201593,
           "type": "stock",
           "typespecs": [
@@ -1164,10 +1152,10 @@
           "rvol_raw": 1.6979294952560242,
           "rvol_effective": 1.6979294952560242,
           "rvol_adjusted": false,
-          "score": 66,
+          "score": 68,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Breakout in binary biotech is extended after a +127% week; key risk is post-event gap fade and poor entry.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
             "entry": 12,
@@ -1175,9 +1163,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1209,7 +1196,7 @@
           "score": 47,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear extended momentum spike, not a valid breakout; low RVOL and premarket fade risk reversal.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 18,
@@ -1217,9 +1204,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1248,20 +1234,19 @@
           "rvol_raw": 1.1241041317121772,
           "rvol_effective": 1.1241041317121772,
           "rvol_adjusted": false,
-          "score": 57,
+          "score": 55,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear breakout/EP base with defense-space tailwind, but premarket fade and soft RVOL raise failed-breakout risk.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 18,
-            "theme": 19,
+            "theme": 17,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1290,10 +1275,10 @@
           "rvol_raw": 1.1764347234725663,
           "rvol_effective": 1.1764347234725663,
           "rvol_adjusted": false,
-          "score": 49,
-          "verdict": "PASS",
+          "score": 52,
+          "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "No valid setup: low-volume +11% spike in ad-dependent software, extended after +22% week; key risk is gap-fade reversal.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 18,
@@ -1301,9 +1286,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1332,20 +1316,19 @@
           "rvol_raw": 2.5424338062918697,
           "rvol_effective": 2.5424338062918697,
           "rvol_adjusted": false,
-          "score": 76,
+          "score": 74,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Breakout on 2.5x RVOL with a strong close, but the extended entry and premarket fade raise chase risk.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
             "entry": 18,
-            "theme": 19,
+            "theme": 17,
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1374,20 +1357,19 @@
           "rvol_raw": 0.8551141355932781,
           "rvol_effective": 0.8551141355932781,
           "rvol_adjusted": false,
-          "score": 50,
-          "verdict": "WATCH",
+          "score": 49,
+          "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear breakout attempt with strong electrification tailwind but low RVOL and premarket fade raise failure risk.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 18,
-            "theme": 18,
+            "theme": 17,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1416,10 +1398,10 @@
           "rvol_raw": 1.4526807408096802,
           "rvol_effective": 1.4526807408096802,
           "rvol_adjusted": false,
-          "score": 58,
+          "score": 60,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear oilfield-services setup with strong entry but extended weekly move; key risk is commodity-driven reversal and premarket fade.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 27,
@@ -1427,9 +1409,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1449,7 +1430,7 @@
           "industry": "Semiconductors",
           "Perf.W": 26.251305916991164,
           "Perf.1M": 22.437137330754368,
-          "premarket_change": -5.965545775972321,
+          "premarket_change": -5.529225908372834,
           "ATRP": 9.67087416937817,
           "type": "stock",
           "typespecs": [
@@ -1458,10 +1439,10 @@
           "rvol_raw": 1.0084306282635576,
           "rvol_effective": 1.0084306282635576,
           "rvol_adjusted": false,
-          "score": 63,
+          "score": 65,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Extended momentum continuation after a +26% week; RVOL 1.01 and -15.5pp premarket fade signal chase risk, so wait for consolidation.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 27,
@@ -1469,9 +1450,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1512,7 +1492,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1553,7 +1533,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1594,7 +1574,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1635,7 +1615,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1676,7 +1656,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1717,7 +1697,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1758,7 +1738,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1799,7 +1779,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1840,7 +1820,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1881,7 +1861,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1922,7 +1902,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -1942,7 +1922,7 @@
           "industry": "Computer Peripherals",
           "Perf.W": 12.882480173035333,
           "Perf.1M": 12.75566054041598,
-          "premarket_change": -2.151141995810131,
+          "premarket_change": -1.85989474222064,
           "ATRP": 6.680311139790679,
           "type": "stock",
           "typespecs": [
@@ -1963,7 +1943,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2004,7 +1984,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2045,7 +2025,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2086,7 +2066,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2127,7 +2107,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2168,7 +2148,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2188,7 +2168,7 @@
           "industry": "Biotechnology",
           "Perf.W": 19.30870083432657,
           "Perf.1M": -12.26993865030675,
-          "premarket_change": -4.4955044955044885,
+          "premarket_change": -1.3986013986014043,
           "ATRP": 9.737405259717418,
           "type": "stock",
           "typespecs": [
@@ -2209,7 +2189,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2229,7 +2209,7 @@
           "industry": "Electronic Equipment/Instruments",
           "Perf.W": 17.862047111017212,
           "Perf.1M": 25.554180263305945,
-          "premarket_change": -0.07169743681663228,
+          "premarket_change": 0.38537372288941285,
           "ATRP": 4.493628114177143,
           "type": "stock",
           "typespecs": [
@@ -2250,7 +2230,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2291,7 +2271,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2311,7 +2291,7 @@
           "industry": "Packaged Software",
           "Perf.W": 15.111530003141699,
           "Perf.1M": 14.357053682896384,
-          "premarket_change": -1.1902292576419302,
+          "premarket_change": -1.118995633187783,
           "ATRP": 6.320195390261328,
           "type": "stock",
           "typespecs": [
@@ -2332,7 +2312,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2373,7 +2353,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2414,7 +2394,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2455,7 +2435,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2496,7 +2476,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2537,7 +2517,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2557,7 +2537,7 @@
           "industry": "Internet Software/Services",
           "Perf.W": 24.721734036321024,
           "Perf.1M": 13.546666666666662,
-          "premarket_change": 0.5166744950681045,
+          "premarket_change": 0.8924377642085547,
           "ATRP": 5.010077669347883,
           "type": "stock",
           "typespecs": [
@@ -2578,7 +2558,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2619,7 +2599,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2660,7 +2640,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2701,7 +2681,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2742,7 +2722,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2783,7 +2763,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2824,7 +2804,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2844,7 +2824,7 @@
           "industry": "Electronic Components",
           "Perf.W": 10.145879879090549,
           "Perf.1M": 6.216336100373868,
-          "premarket_change": -2.744302589189831,
+          "premarket_change": -2.159646820188524,
           "ATRP": 5.348118500427498,
           "type": "stock",
           "typespecs": [
@@ -2865,7 +2845,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2906,7 +2886,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2947,7 +2927,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -2988,7 +2968,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3008,7 +2988,7 @@
           "industry": "Packaged Software",
           "Perf.W": 8.655943293347866,
           "Perf.1M": 30.053842388644142,
-          "premarket_change": null,
+          "premarket_change": -0.025090954710821758,
           "ATRP": 3.8288204932159564,
           "type": "stock",
           "typespecs": [
@@ -3029,7 +3009,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3049,7 +3029,7 @@
           "industry": "Information Technology Services",
           "Perf.W": 18.041543026706222,
           "Perf.1M": 54.42546583850931,
-          "premarket_change": -2.8657616892911024,
+          "premarket_change": -2.815485168426356,
           "ATRP": 8.074117790388058,
           "type": "stock",
           "typespecs": [
@@ -3070,7 +3050,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3111,7 +3091,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:39:37.239476+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.489176+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
@@ -3139,7 +3119,7 @@
           "industry": "Semiconductors",
           "Perf.W": 125.44937544429776,
           "Perf.1M": 48.99328859060404,
-          "premarket_change": -2.702702702702705,
+          "premarket_change": -1.8018018018018032,
           "ATRP": 9.925986052526078,
           "type": "stock",
           "typespecs": [
@@ -3151,7 +3131,7 @@
           "score": 42,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Parabolic semiconductor squeeze with severe premarket fade; chasing after a +125% week risks distribution.",
+          "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 12,
             "entry": 7,
@@ -3159,9 +3139,8 @@
             "sentiment": 6
           },
           "pattern": "PARABOLIC",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3181,7 +3160,7 @@
           "industry": "Electronic Production Equipment",
           "Perf.W": 39.66439240272912,
           "Perf.1M": 11.669738297088097,
-          "premarket_change": -6.478302966288179,
+          "premarket_change": -6.293460082739201,
           "ATRP": 10.050998970761976,
           "type": "stock",
           "typespecs": [
@@ -3190,10 +3169,10 @@
           "rvol_raw": 2.3588115299876984,
           "rvol_effective": 2.3588115299876984,
           "rvol_adjusted": false,
-          "score": 65,
+          "score": 69,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Extended breakout in fuel-cell power theme; key risk is chasing after a +40% week and sharp premarket fade.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
             "entry": 12,
@@ -3201,9 +3180,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3235,7 +3213,7 @@
           "score": 51,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear breakout attempt in alternative power, but extreme premarket fade and poor entry make chasing risky; wait for tight base or 21dma pullback.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 12,
@@ -3243,9 +3221,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3274,20 +3251,19 @@
           "rvol_raw": 1.4888084010480624,
           "rvol_effective": 1.4888084010480624,
           "rvol_adjusted": false,
-          "score": 51,
-          "verdict": "WATCH",
+          "score": 49,
+          "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Extended post-spike momentum attempt with strong close, but risk is chasing after a +50% week on only 1.5x RVOL.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 12,
-            "theme": 19,
+            "theme": 17,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3319,7 +3295,7 @@
           "score": 48,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Extended momentum spike with unclear base and premarket fade, high risk of reversal after 51% weekly run.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 12,
@@ -3327,9 +3303,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3358,10 +3333,10 @@
           "rvol_raw": 2.2891642395400065,
           "rvol_effective": 2.2891642395400065,
           "rvol_adjusted": false,
-          "score": 38,
+          "score": 41,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear extended biotech bounce after a +45% week; key risk is failed breakout and sharp reversal.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 12,
@@ -3369,9 +3344,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3391,7 +3365,7 @@
           "industry": "Biotechnology",
           "Perf.W": 127.51937984496124,
           "Perf.1M": 46.47535870243293,
-          "premarket_change": -1.1925042589437866,
+          "premarket_change": -2.001703577512772,
           "ATRP": 8.227056220201593,
           "type": "stock",
           "typespecs": [
@@ -3400,10 +3374,10 @@
           "rvol_raw": 1.6979294952560242,
           "rvol_effective": 1.6979294952560242,
           "rvol_adjusted": false,
-          "score": 64,
+          "score": 68,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Breakout is theme-strong but parabolic and entry-extended; key risk is post-spike biotech fade/mean reversion.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
             "entry": 12,
@@ -3411,9 +3385,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3442,10 +3415,10 @@
           "rvol_raw": 1.5738863110084078,
           "rvol_effective": 1.5738863110084078,
           "rvol_adjusted": false,
-          "score": 66,
+          "score": 69,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Low-RVOL penny breakout closing strong at highs, but heavy premarket fade and weak liquidity demand volume confirmation above $5 before sizing.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
             "entry": 18,
@@ -3453,9 +3426,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3487,7 +3459,7 @@
           "score": 47,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear low-volume breakout attempt in solar BOS; key risk is failed breakout amid policy/rate headwinds.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 18,
@@ -3495,9 +3467,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3529,7 +3500,7 @@
           "score": 45,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear extended momentum spike in a legacy broadcaster; key risk is a parabolic 1M run with only modest RVOL and no base.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 10,
             "entry": 18,
@@ -3537,9 +3508,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3580,7 +3550,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3621,7 +3591,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3641,7 +3611,7 @@
           "industry": "Packaged Software",
           "Perf.W": 21.72131147540985,
           "Perf.1M": 8.791208791208799,
-          "premarket_change": -0.673400673400674,
+          "premarket_change": -0.8417508417508537,
           "ATRP": 6.501366396940199,
           "type": "stock",
           "typespecs": [
@@ -3662,7 +3632,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3703,7 +3673,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3744,7 +3714,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3785,7 +3755,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3826,7 +3796,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3867,7 +3837,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3887,7 +3857,7 @@
           "industry": "Semiconductors",
           "Perf.W": 26.251305916991164,
           "Perf.1M": 22.437137330754368,
-          "premarket_change": -5.589407959076211,
+          "premarket_change": -5.529225908372834,
           "ATRP": 9.67087416937817,
           "type": "stock",
           "typespecs": [
@@ -3908,7 +3878,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3949,7 +3919,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -3990,7 +3960,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4031,7 +4001,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4051,7 +4021,7 @@
           "industry": "Pharmaceuticals: Major",
           "Perf.W": 18.787878787878793,
           "Perf.1M": 33.333333333333336,
-          "premarket_change": null,
+          "premarket_change": -1.5306122448979604,
           "ATRP": 6.61098723920574,
           "type": "stock",
           "typespecs": [
@@ -4072,7 +4042,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4113,7 +4083,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4154,7 +4124,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4195,7 +4165,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4236,7 +4206,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4277,7 +4247,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4318,7 +4288,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4359,7 +4329,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4400,7 +4370,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4441,7 +4411,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4482,7 +4452,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4523,7 +4493,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4564,7 +4534,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4605,7 +4575,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4646,7 +4616,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4666,7 +4636,7 @@
           "industry": "Computer Peripherals",
           "Perf.W": 12.882480173035333,
           "Perf.1M": 12.75566054041598,
-          "premarket_change": -2.151141995810131,
+          "premarket_change": -1.85989474222064,
           "ATRP": 6.680311139790679,
           "type": "stock",
           "typespecs": [
@@ -4687,7 +4657,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4728,7 +4698,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4769,7 +4739,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4810,7 +4780,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4851,7 +4821,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4871,7 +4841,7 @@
           "industry": "Biotechnology",
           "Perf.W": 19.30870083432657,
           "Perf.1M": -12.26993865030675,
-          "premarket_change": -4.4955044955044885,
+          "premarket_change": -1.3986013986014043,
           "ATRP": 9.737405259717418,
           "type": "stock",
           "typespecs": [
@@ -4892,7 +4862,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4933,7 +4903,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -4953,7 +4923,7 @@
           "industry": "Packaged Software",
           "Perf.W": 15.111530003141699,
           "Perf.1M": 14.357053682896384,
-          "premarket_change": -1.1902292576419302,
+          "premarket_change": -1.118995633187783,
           "ATRP": 6.320195390261328,
           "type": "stock",
           "typespecs": [
@@ -4974,7 +4944,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5015,7 +4985,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5056,7 +5026,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5097,7 +5067,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5138,7 +5108,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5179,7 +5149,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:41:03.395019+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.608538+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
@@ -5207,7 +5177,7 @@
           "industry": "Packaged Software",
           "Perf.W": 9.130534526267484,
           "Perf.1M": -15.09147701918786,
-          "premarket_change": 26.27706537733866,
+          "premarket_change": 26.445238595753622,
           "ATRP": 5.114845812800088,
           "type": "stock",
           "typespecs": [
@@ -5216,20 +5186,19 @@
           "rvol_raw": 3.407643114600106,
           "rvol_effective": 3.407643114600106,
           "rvol_adjusted": false,
-          "score": 39,
+          "score": 44,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Stage-4 bounce with a massive premarket gap fade; risk is trapped-gap supply overwhelming the rebound and failing breakout.",
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 16,
             "theme": 8,
-            "sentiment": 1
+            "sentiment": 6
           },
           "pattern": "STAGE4-BOUNCE",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5249,7 +5218,7 @@
           "industry": "Pharmaceuticals: Major",
           "Perf.W": 2.6740749989594965,
           "Perf.1M": 10.03467924486223,
-          "premarket_change": 15.49788200004054,
+          "premarket_change": 16.53560064046698,
           "ATRP": 2.9737427296667027,
           "type": "dr",
           "typespecs": [
@@ -5258,10 +5227,10 @@
           "rvol_raw": 0.8974256594218568,
           "rvol_effective": 0.8974256594218568,
           "rvol_adjusted": false,
-          "score": 69,
+          "score": 74,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup, but 16.6pp premarket fade and weak close raise gap-and-fail risk despite strong pharma theme.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
             "entry": 22,
@@ -5269,9 +5238,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5303,7 +5271,7 @@
           "score": 49,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "No clear Minervini/EP setup; weak RVOL and premarket fade leave binary biotech risk.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 18,
@@ -5311,9 +5279,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5342,10 +5309,10 @@
           "rvol_raw": 1.4964725048513903,
           "rvol_effective": 1.4964725048513903,
           "rvol_adjusted": false,
-          "score": 40,
+          "score": 42,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Stage-4 bounce attempt, not a valid base; key risk is the +7% premarket pop fully fading into a weak close.",
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 22,
@@ -5353,9 +5320,8 @@
             "sentiment": 6
           },
           "pattern": "STAGE4-BOUNCE",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5375,7 +5341,7 @@
           "industry": "Finance/Rental/Leasing",
           "Perf.W": 8.417266187050359,
           "Perf.1M": 19.936331078392367,
-          "premarket_change": 6.5693430656934195,
+          "premarket_change": 6.635700066357001,
           "ATRP": 4.336585502312168,
           "type": "stock",
           "typespecs": [
@@ -5387,7 +5353,7 @@
           "score": 76,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Breakout with strong volume and close, but key risk is premarket fade and rate-sensitive mortgage demand.",
+          "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
             "entry": 22,
@@ -5395,9 +5361,8 @@
             "sentiment": 6
           },
           "pattern": "BREAKOUT",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5429,7 +5394,7 @@
           "score": 40,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Stage-4 bounce in integrated oil with weak close and 35% monthly decline; key risk is a failed rally.",
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 22,
@@ -5437,9 +5402,90 @@
             "sentiment": 6
           },
           "pattern": "STAGE4-BOUNCE",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "UMAC",
+          "exchange": "AMEX",
+          "name": "UMAC",
+          "open": 10.32,
+          "high": 11.07,
+          "low": 10.12,
+          "close": 10.98,
+          "change": 10.020040080160319,
+          "volume": 2604236,
+          "relative_volume_10d_calc": 0.8619915410015758,
+          "market_cap_basic": 569990497,
+          "sector": "Electronic Technology",
+          "industry": "Electronic Equipment/Instruments",
+          "Perf.W": 15.7617290458619,
+          "Perf.1M": -32.92608430054978,
+          "premarket_change": 5.464480874316936,
+          "ATRP": 11.617465741798275,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 0.8619915410015758,
+          "rvol_effective": 0.8619915410015758,
+          "rvol_adjusted": false,
+          "score": 30,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
+          "stages": {
+            "setup": 2,
+            "entry": 18,
+            "theme": 4,
+            "sentiment": 6
+          },
+          "pattern": "STAGE4-BOUNCE",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "MGTX",
+          "exchange": "NASDAQ",
+          "name": "MGTX",
+          "open": 9.01,
+          "high": 9.17,
+          "low": 8.885,
+          "close": 9,
+          "change": 0,
+          "volume": 930230,
+          "relative_volume_10d_calc": 1.205083365320602,
+          "market_cap_basic": 879574837,
+          "sector": "Health Technology",
+          "industry": "Biotechnology",
+          "Perf.W": 5.386416861826708,
+          "Perf.1M": -6.73575129533679,
+          "premarket_change": 5.444444444444447,
+          "ATRP": 5.625016624656273,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 1.205083365320602,
+          "rvol_effective": 1.205083365320602,
+          "rvol_adjusted": false,
+          "score": 39,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "UNCLEAR setup; algorithmic score only.",
+          "stages": {
+            "setup": 14,
+            "entry": 13,
+            "theme": 6,
+            "sentiment": 6
+          },
+          "pattern": "UNCLEAR",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5471,7 +5517,7 @@
           "score": 26,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Stage-4 bounce in a distressed steel name failed at premarket highs and closed on lows; key risk is continued downtrend and illiquidity.",
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 2,
             "entry": 12,
@@ -5479,9 +5525,49 @@
             "sentiment": 6
           },
           "pattern": "STAGE4-BOUNCE",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "NWL",
+          "exchange": "NASDAQ",
+          "name": "NWL",
+          "open": 5.93,
+          "high": 5.99,
+          "low": 5.82,
+          "close": 5.86,
+          "change": -1.5126050420168042,
+          "volume": 6379314,
+          "relative_volume_10d_calc": 1.1096098265368106,
+          "market_cap_basic": 2496360056.9999995,
+          "sector": "Producer Manufacturing",
+          "industry": "Industrial Machinery",
+          "Perf.W": 5.776173285198561,
+          "Perf.1M": 18.984771573604075,
+          "premarket_change": 4.948805460750854,
+          "ATRP": 4.5978016948407525,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 1.1096098265368106,
+          "rvol_effective": 1.1096098265368106,
+          "rvol_adjusted": false,
+          "score": 71,
+          "verdict": "WATCH",
+          "bar_complete": false,
+          "thesis": "PULLBACK setup; algorithmic score only.",
+          "stages": {
+            "setup": 26,
+            "entry": 22,
+            "theme": 17,
+            "sentiment": 6
+          },
+          "pattern": "PULLBACK",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5513,7 +5599,7 @@
           "score": 60,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear momentum breakout with strong entry but premarket fade and no clean base; utility rate sensitivity is key risk.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
             "entry": 27,
@@ -5521,9 +5607,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5555,7 +5640,7 @@
           "score": 71,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "PULLBACK continuation near highs on strong volume; key risk is extended one-month move and ad-spend cyclicality.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 22,
@@ -5563,9 +5648,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5594,10 +5678,10 @@
           "rvol_raw": 0.9442735552468386,
           "rvol_effective": 0.9442735552468386,
           "rvol_adjusted": false,
-          "score": 22,
+          "score": 25,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Stage-4 bounce after a -28% month with low RVOL and weak close; key risk is a failed bounce and further distribution.",
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 2,
             "entry": 13,
@@ -5605,91 +5689,8 @@
             "sentiment": 6
           },
           "pattern": "STAGE4-BOUNCE",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
-          "bar_finality_basis": "source-bar-date-unavailable",
-          "session_volume_fraction": 1.0
-        },
-        {
-          "ticker": "UMAC",
-          "exchange": "AMEX",
-          "name": "UMAC",
-          "open": 10.32,
-          "high": 11.07,
-          "low": 10.12,
-          "close": 10.98,
-          "change": 10.020040080160319,
-          "volume": 2604236,
-          "relative_volume_10d_calc": 0.8619915410015758,
-          "market_cap_basic": 569990497,
-          "sector": "Electronic Technology",
-          "industry": "Electronic Equipment/Instruments",
-          "Perf.W": 15.7617290458619,
-          "Perf.1M": -32.92608430054978,
-          "premarket_change": 4.280510018214926,
-          "ATRP": 11.617465741798275,
-          "type": "stock",
-          "typespecs": [
-            "common"
-          ],
-          "rvol_raw": 0.8619915410015758,
-          "rvol_effective": 0.8619915410015758,
-          "rvol_adjusted": false,
-          "score": 30,
-          "verdict": "PASS",
-          "bar_complete": false,
-          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
-          "stages": {
-            "setup": 2,
-            "entry": 18,
-            "theme": 4,
-            "sentiment": 6
-          },
-          "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
-          "bar_finality_basis": "source-bar-date-unavailable",
-          "session_volume_fraction": 1.0
-        },
-        {
-          "ticker": "NWL",
-          "exchange": "NASDAQ",
-          "name": "NWL",
-          "open": 5.93,
-          "high": 5.99,
-          "low": 5.82,
-          "close": 5.86,
-          "change": -1.5126050420168042,
-          "volume": 6379314,
-          "relative_volume_10d_calc": 1.1096098265368106,
-          "market_cap_basic": 2496360056.9999995,
-          "sector": "Producer Manufacturing",
-          "industry": "Industrial Machinery",
-          "Perf.W": 5.776173285198561,
-          "Perf.1M": 18.984771573604075,
-          "premarket_change": 4.095563139931729,
-          "ATRP": 4.5978016948407525,
-          "type": "stock",
-          "typespecs": [
-            "common"
-          ],
-          "rvol_raw": 1.1096098265368106,
-          "rvol_effective": 1.1096098265368106,
-          "rvol_adjusted": false,
-          "score": 71,
-          "verdict": "WATCH",
-          "bar_complete": false,
-          "thesis": "PULLBACK setup; algorithmic score only.",
-          "stages": {
-            "setup": 26,
-            "entry": 22,
-            "theme": 17,
-            "sentiment": 6
-          },
-          "pattern": "PULLBACK",
-          "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5709,7 +5710,7 @@
           "industry": "Information Technology Services",
           "Perf.W": 0.19745502413339933,
           "Perf.1M": 4.651695692025667,
-          "premarket_change": 4.02496168162908,
+          "premarket_change": 4.007006787825702,
           "ATRP": 3.186620593495762,
           "type": "stock",
           "typespecs": [
@@ -5730,7 +5731,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5771,7 +5772,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5812,7 +5813,171 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "KEN",
+          "exchange": "NYSE",
+          "name": "KEN",
+          "open": 61.65,
+          "high": 61.97,
+          "low": 61.1,
+          "close": 61.1,
+          "change": 4.230638007505978,
+          "volume": 14332,
+          "relative_volume_10d_calc": 0.9361385265550598,
+          "market_cap_basic": 3183823064.9999995,
+          "sector": "Utilities",
+          "industry": "Electric Utilities",
+          "Perf.W": 8.103326256192494,
+          "Perf.1M": -5.855161787365184,
+          "premarket_change": 3.584288052373155,
+          "ATRP": 3.833154981783383,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 0.9361385265550598,
+          "rvol_effective": 0.9361385265550598,
+          "rvol_adjusted": false,
+          "score": 44,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "UNCLEAR setup; algorithmic score only.",
+          "stages": {
+            "setup": 8,
+            "entry": 22,
+            "theme": 8,
+            "sentiment": 6
+          },
+          "pattern": "UNCLEAR",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "IRWD",
+          "exchange": "NASDAQ",
+          "name": "IRWD",
+          "open": 5.4,
+          "high": 5.465,
+          "low": 5.28,
+          "close": 5.41,
+          "change": 0.5576208178438709,
+          "volume": 8449899,
+          "relative_volume_10d_calc": 2.7476168934740426,
+          "market_cap_basic": 895629619,
+          "sector": "Health Technology",
+          "industry": "Pharmaceuticals: Major",
+          "Perf.W": 9.292929292929292,
+          "Perf.1M": 50.696378830083574,
+          "premarket_change": 3.512014787430675,
+          "ATRP": 4.489778489030475,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 2.7476168934740426,
+          "rvol_effective": 2.7476168934740426,
+          "rvol_adjusted": false,
+          "score": 48,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "UNCLEAR setup; algorithmic score only.",
+          "stages": {
+            "setup": 17,
+            "entry": 13,
+            "theme": 12,
+            "sentiment": 6
+          },
+          "pattern": "UNCLEAR",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "CRML",
+          "exchange": "NASDAQ",
+          "name": "CRML",
+          "open": 3.15,
+          "high": 3.42,
+          "low": 3.11,
+          "close": 3.18,
+          "change": 5.647840531561474,
+          "volume": 11867631,
+          "relative_volume_10d_calc": 1.3427274908547604,
+          "market_cap_basic": 617618404,
+          "sector": "Non-Energy Minerals",
+          "industry": "Precious Metals",
+          "Perf.W": 4.605263157894741,
+          "Perf.1M": -57.6,
+          "premarket_change": 3.4591194968553416,
+          "ATRP": 16.096094369464076,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 1.3427274908547604,
+          "rvol_effective": 1.3427274908547604,
+          "rvol_adjusted": false,
+          "score": 39,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
+          "stages": {
+            "setup": 8,
+            "entry": 21,
+            "theme": 4,
+            "sentiment": 6
+          },
+          "pattern": "STAGE4-BOUNCE",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "BKD",
+          "exchange": "NYSE",
+          "name": "BKD",
+          "open": 9.47,
+          "high": 9.54,
+          "low": 9.06,
+          "close": 9.07,
+          "change": -4.021164021164011,
+          "volume": 6036349,
+          "relative_volume_10d_calc": 0.9520592840609523,
+          "market_cap_basic": 2170596410,
+          "sector": "Health Services",
+          "industry": "Hospital/Nursing Management",
+          "Perf.W": -1.7334777898158193,
+          "Perf.1M": -11.941747572815537,
+          "premarket_change": 3.417861080485121,
+          "ATRP": 4.8195007817981175,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 0.9520592840609523,
+          "rvol_effective": 0.9520592840609523,
+          "rvol_adjusted": false,
+          "score": 44,
+          "verdict": "PASS",
+          "bar_complete": false,
+          "thesis": "UNCLEAR setup; algorithmic score only.",
+          "stages": {
+            "setup": 8,
+            "entry": 22,
+            "theme": 8,
+            "sentiment": 6
+          },
+          "pattern": "UNCLEAR",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5853,7 +6018,48 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
+          "session_volume_fraction": 1.0
+        },
+        {
+          "ticker": "ASAN",
+          "exchange": "NYSE",
+          "name": "ASAN",
+          "open": 9.36,
+          "high": 9.72,
+          "low": 9.32,
+          "close": 9.63,
+          "change": 1.3684210526315872,
+          "volume": 5925809,
+          "relative_volume_10d_calc": 1.415355738536533,
+          "market_cap_basic": 2204982284.0000005,
+          "sector": "Technology Services",
+          "industry": "Packaged Software",
+          "Perf.W": 4.787812840043539,
+          "Perf.1M": -14.476021314387202,
+          "premarket_change": 3.219106957424701,
+          "ATRP": 5.866998074225294,
+          "type": "stock",
+          "typespecs": [
+            "common"
+          ],
+          "rvol_raw": 1.415355738536533,
+          "rvol_effective": 1.415355738536533,
+          "rvol_adjusted": false,
+          "score": 50,
+          "verdict": "WATCH",
+          "bar_complete": false,
+          "thesis": "UNCLEAR setup; algorithmic score only.",
+          "stages": {
+            "setup": 14,
+            "entry": 22,
+            "theme": 8,
+            "sentiment": 6
+          },
+          "pattern": "UNCLEAR",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5894,7 +6100,7 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5935,7 +6141,7 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -5976,48 +6182,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
-          "bar_finality_basis": "source-bar-date-unavailable",
-          "session_volume_fraction": 1.0
-        },
-        {
-          "ticker": "ASAN",
-          "exchange": "NYSE",
-          "name": "ASAN",
-          "open": 9.36,
-          "high": 9.72,
-          "low": 9.32,
-          "close": 9.63,
-          "change": 1.3684210526315872,
-          "volume": 5925809,
-          "relative_volume_10d_calc": 1.415355738536533,
-          "market_cap_basic": 2204982284.0000005,
-          "sector": "Technology Services",
-          "industry": "Packaged Software",
-          "Perf.W": 4.787812840043539,
-          "Perf.1M": -14.476021314387202,
-          "premarket_change": 3.0114226375908526,
-          "ATRP": 5.866998074225294,
-          "type": "stock",
-          "typespecs": [
-            "common"
-          ],
-          "rvol_raw": 1.415355738536533,
-          "rvol_effective": 1.415355738536533,
-          "rvol_adjusted": false,
-          "score": 50,
-          "verdict": "WATCH",
-          "bar_complete": false,
-          "thesis": "UNCLEAR setup; algorithmic score only.",
-          "stages": {
-            "setup": 14,
-            "entry": 22,
-            "theme": 8,
-            "sentiment": 6
-          },
-          "pattern": "UNCLEAR",
-          "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:42:23.863440+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.741219+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
@@ -6057,7 +6222,7 @@
           "score": 66,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear breakout attempt on high RVOL; premarket fade and low sentiment pose risk of failure.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 22,
@@ -6065,9 +6230,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6096,10 +6260,10 @@
           "rvol_raw": 8.04377683044996,
           "rvol_effective": 8.04377683044996,
           "rvol_adjusted": false,
-          "score": 62,
+          "score": 65,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Extended drugstore-chain momentum name printing a high-volume (-3%, 8x RVOL) weak close near lows after a +23% month — unconfirmed breakout risking distribution; wait for a tight 21dma hold.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 22,
@@ -6107,9 +6271,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6141,7 +6304,7 @@
           "score": 52,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear base with elevated RVOL but mid-range close; defensive insurance tape lacks momentum, risk is false volume spike and failed breakout.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 13,
@@ -6149,9 +6312,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6171,7 +6333,7 @@
           "industry": "Medical/Nursing Services",
           "Perf.W": 15.527950310559005,
           "Perf.1M": 12.048192771084349,
-          "premarket_change": -0.5376344086021511,
+          "premarket_change": -0.9247311827957044,
           "ATRP": 4.944373337148213,
           "type": "stock",
           "typespecs": [
@@ -6183,7 +6345,7 @@
           "score": 63,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "No clear Minervini/Qullamaggie setup; risk of failed breakout given weak close and fade.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 22,
@@ -6191,9 +6353,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6222,20 +6383,19 @@
           "rvol_raw": 4.028168631255716,
           "rvol_effective": 4.028168631255716,
           "rvol_adjusted": false,
-          "score": 60,
+          "score": 58,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear high-volume breakout attempt in oil/gas pipelines; key risk is a failed breakout amid commodity and sector sensitivity.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 22,
-            "theme": 12,
+            "theme": 10,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6267,7 +6427,7 @@
           "score": 66,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "High-volume momentum breakout attempt in renewable yieldco; key risk is chasing an extended, rate-sensitive utility after a +15% week.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 22,
@@ -6275,9 +6435,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6306,20 +6465,19 @@
           "rvol_raw": 3.0261160550695885,
           "rvol_effective": 3.0261160550695885,
           "rvol_adjusted": false,
-          "score": 48,
+          "score": 49,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "Unclear base with weak close and negative weekly action; high RVOL looks like distribution rather than a breakout, with healthcare services sector offering no tailwind.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 20,
             "entry": 13,
             "theme": 10,
-            "sentiment": 5
+            "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6348,10 +6506,10 @@
           "rvol_raw": 2.7398851188047333,
           "rvol_effective": 2.7398851188047333,
           "rvol_adjusted": false,
-          "score": 53,
+          "score": 56,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear setup with weak close near low on high RVOL, suggesting distribution risk in a non-hot pharma sector.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 22,
@@ -6359,9 +6517,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6390,10 +6547,10 @@
           "rvol_raw": 2.681992505422938,
           "rvol_effective": 2.681992505422938,
           "rvol_adjusted": false,
-          "score": 57,
+          "score": 59,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear high-volume breakout attempt; key risk is intraday fade and weak close strength signaling supply.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 22,
@@ -6401,9 +6558,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6432,20 +6588,19 @@
           "rvol_raw": 2.6103784945056736,
           "rvol_effective": 2.6103784945056736,
           "rvol_adjusted": false,
-          "score": 61,
+          "score": 63,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear event-driven volume pop, not a clean base breakout; key risk is failed move after premarket fade in soft apparel/uniform demand.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 27,
-            "theme": 11,
+            "theme": 13,
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6486,7 +6641,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6527,7 +6682,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6568,7 +6723,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6609,7 +6764,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6650,7 +6805,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6691,7 +6846,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6732,7 +6887,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6752,7 +6907,7 @@
           "industry": "Specialty Stores",
           "Perf.W": -1.2957229675495878,
           "Perf.1M": 4.282512568901807,
-          "premarket_change": null,
+          "premarket_change": 0.0232342007434898,
           "ATRP": 2.295914940327367,
           "type": "stock",
           "typespecs": [
@@ -6773,7 +6928,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6814,7 +6969,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6855,7 +7010,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6896,7 +7051,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6937,7 +7092,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6978,7 +7133,7 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -6998,7 +7153,7 @@
           "industry": "Information Technology Services",
           "Perf.W": 0.19745502413339933,
           "Perf.1M": 4.651695692025667,
-          "premarket_change": 4.02496168162908,
+          "premarket_change": 4.007006787825702,
           "ATRP": 3.186620593495762,
           "type": "stock",
           "typespecs": [
@@ -7019,7 +7174,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7060,7 +7215,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:43:20.254749+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:19.899258+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
@@ -7088,7 +7243,7 @@
           "industry": "Biotechnology",
           "Perf.W": 3.179657269209507,
           "Perf.1M": -0.7486972242901163,
-          "premarket_change": 1.6865610869425465,
+          "premarket_change": 1.5794098107708474,
           "ATRP": 2.6656603101424663,
           "type": "stock",
           "typespecs": [
@@ -7097,20 +7252,19 @@
           "rvol_raw": 0.9198424754985597,
           "rvol_effective": 0.9198424754985597,
           "rvol_adjusted": false,
-          "score": 36,
+          "score": 38,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "No valid setup — large-cap biotech drifting with sub-1 RVOL, weak 0.18 close strength and a premarket fade; risk is a failed bounce off the 21dma without volume confirmation.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 13,
             "theme": 11,
-            "sentiment": 4
+            "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7130,7 +7284,7 @@
           "industry": "Movies/Entertainment",
           "Perf.W": 9.368737474949887,
           "Perf.1M": 17.134680736898584,
-          "premarket_change": 0.6947625591693363,
+          "premarket_change": 0.7253015727592129,
           "ATRP": 2.3584915510687936,
           "type": "stock",
           "typespecs": [
@@ -7139,10 +7293,10 @@
           "rvol_raw": 1.094007816717804,
           "rvol_effective": 1.094007816717804,
           "rvol_adjusted": false,
-          "score": 70,
+          "score": 72,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup in mega-cap entertainment; key risk is low RVOL and premarket fade after a +17% monthly run.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 22,
@@ -7150,9 +7304,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7181,10 +7334,10 @@
           "rvol_raw": 0.9092846049135013,
           "rvol_effective": 0.9092846049135013,
           "rvol_adjusted": false,
-          "score": 43,
+          "score": 45,
           "verdict": "PASS",
           "bar_complete": false,
-          "thesis": "No clean breakout or pullback setup; weak close and fading premarket risk further downside in oil-gas production.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
             "entry": 22,
@@ -7192,9 +7345,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7214,7 +7366,7 @@
           "industry": "Pharmaceuticals: Major",
           "Perf.W": 7.699950322901143,
           "Perf.1M": 20.92815707273539,
-          "premarket_change": 0.7933579335793353,
+          "premarket_change": 0.8302583025830179,
           "ATRP": 2.4898928205393576,
           "type": "dr",
           "typespecs": [
@@ -7226,7 +7378,7 @@
           "score": 63,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup in major pharma has strong theme but weak close and extended one-month run; key risk is failed breakout without volume.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 13,
@@ -7234,9 +7386,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7268,7 +7419,7 @@
           "score": 61,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup is constructive, but low RVOL and weak entry warrant waiting; key risk is a failed breakout/fade.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
             "entry": 13,
@@ -7276,9 +7427,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7307,10 +7457,10 @@
           "rvol_raw": 1.0016028232859169,
           "rvol_effective": 1.0016028232859169,
           "rvol_adjusted": false,
-          "score": 61,
+          "score": 63,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup in AI-edge security has strong theme, but extended weekly run and premarket fade make entry risk high; wait for volume-backed reclaim.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 13,
@@ -7318,9 +7468,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7352,7 +7501,7 @@
           "score": 59,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup in exchange operator; muted RVOL and low entry score leave need for tighter trigger, with risk of failed reclaim.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 13,
@@ -7360,9 +7509,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7391,10 +7539,10 @@
           "rvol_raw": 1.1390285796279416,
           "rvol_effective": 1.1390285796279416,
           "rvol_adjusted": false,
-          "score": 70,
+          "score": 72,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Trend pullback reclaim with strong close; key risk is low RVOL and consumer travel-spend sensitivity.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
             "entry": 22,
@@ -7402,9 +7550,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7424,7 +7571,7 @@
           "industry": "Packaged Software",
           "Perf.W": 10.420542671357794,
           "Perf.1M": -4.319233838786903,
-          "premarket_change": -1.5814760443080236,
+          "premarket_change": -1.4580274923261725,
           "ATRP": 5.4835823616757775,
           "type": "stock",
           "typespecs": [
@@ -7433,10 +7580,10 @@
           "rvol_raw": 2.1235144811783044,
           "rvol_effective": 2.1235144811783044,
           "rvol_adjusted": false,
-          "score": 54,
+          "score": 56,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Unclear high-volume bounce; key risk is a failed breakout after premarket fade and overhead supply in software.",
+          "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
             "entry": 22,
@@ -7444,9 +7591,8 @@
             "sentiment": 6
           },
           "pattern": "UNCLEAR",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7478,7 +7624,7 @@
           "score": 61,
           "verdict": "WATCH",
           "bar_complete": false,
-          "thesis": "Pullback setup in exchange/data name, but weak RVOL and soft entry signal leave it needing a volume-backed trigger.",
+          "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
             "entry": 13,
@@ -7486,9 +7632,8 @@
             "sentiment": 6
           },
           "pattern": "PULLBACK",
-          "score_source": "deepseek",
-          "ai_status": "ok",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "score_source": "algorithmic",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7529,7 +7674,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7570,7 +7715,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7590,7 +7735,7 @@
           "industry": "Specialty Stores",
           "Perf.W": 0.16960056143633664,
           "Perf.1M": 10.731833462632528,
-          "premarket_change": -1.0392340028024294,
+          "premarket_change": -0.747314339093882,
           "ATRP": 3.0764571330502863,
           "type": "stock",
           "typespecs": [
@@ -7611,7 +7756,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7652,7 +7797,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7693,7 +7838,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7734,7 +7879,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7775,7 +7920,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7816,7 +7961,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7857,7 +8002,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7898,7 +8043,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7939,7 +8084,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -7980,7 +8125,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -8021,7 +8166,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -8062,7 +8207,7 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
@@ -8103,7 +8248,7 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-02T11:44:52.688960+00:00",
+          "bar_finality_as_of": "2026-12-02T11:59:20.103766+00:00",
           "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
