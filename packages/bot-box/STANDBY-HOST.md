@@ -8,22 +8,44 @@ Decided with Jie on 2026-11-30 (task `jie_wiki/agent-system/work/bot-box-standby
 - Heartbeat: a no-AI check every 2 hours plus one Claude review every 3 hours; alerts go to
   both Telegram and Discord.
 
+Added with Jie on 2026-12-03 (task `jie_wiki/agent-system/work/content-station-20261203/`):
+
+- The standby PC is signed in with its **own Claude subscription**, not Jie's main account.
+- It is also the **content station**: a Claude desktop session that stays open, with screen
+  control (CapCut), Chrome and that account's connectors. The bot hands content jobs to it.
+  Approved Telegram IDs and Discord friends may use it, so the standby holds **no Walplus
+  secrets**, and screen control is **never** granted to TWS or moomoo.
+- **Brokers are installed on both PCs.** The six broker tasks run enabled on the standby
+  only. WALPLUS-ASUS keeps OpenD, TWS and the tasks installed but **disabled**, for manual
+  checks (see "Manual broker runs on WALPLUS-ASUS").
+- Jie works on both PCs at the same time. Keep them in step with
+  `jie_wiki/scripts/sync-workspace.ps1` (see "Working on both PCs").
+
 Do the phases in order. Two rules decide everything: **only one machine runs the six broker
 tasks**, and **only one machine runs the bot token** (two would answer every message
 twice). Disable on the old machine *before* enabling on the new one.
 
 ## Phase 0 - on WALPLUS-ASUS, before touching the standby
 
-1. Commit and push `jie_wiki` and `market_dashboard` (the bootstrap clones from GitHub).
-2. Export a fresh migration bundle (an old kit folder goes stale):
-   `jie_wiki/scripts/migration/export-migration-bundle.ps1` - see that folder's README.
-3. Note what only you can do on the new PC: moomoo and IBKR logins, the Claude sign-in,
-   and the two bot tokens.
+1. Commit and push every repository (the bootstrap clones from GitHub). Check with
+   `powershell -NoProfile -ExecutionPolicy Bypass -File jie_wiki\scripts\sync-workspace.ps1 -Mode end`:
+   every row must show Ahead 0. Unsaved files stay behind on this PC.
+2. Export a fresh migration bundle **without Walplus secrets** (an old kit folder goes stale):
+   `powershell -NoProfile -ExecutionPolicy Bypass -File jie_wiki\scripts\migration\export-migration-bundle.ps1 -Profile content-station`.
+   Leave `-IncludeAgentAuth` off: the standby signs in with its own Claude subscription.
+   Move the `.jiebundle` and the `-kit` folder by USB, never through Drive or chat, and send
+   the passphrase separately.
+3. Note what only you can do on the new PC: moomoo and IBKR logins, the Claude sign-in
+   (the standby's own subscription), and the two bot tokens.
 
 ## Phase 1 - prepare the standby PC (nothing live yet)
 
-1. Bootstrap from the migration kit: `bootstrap-new-pc.ps1` (repositories, Python, Node,
-   Bun, Claude Code, secrets bundle). Do **not** run `-Only tasks` yet.
+1. Install Git (`winget install Git.Git`), then bootstrap from the migration kit without
+   the broker tasks:
+   `powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap-new-pc.ps1 -BundlePath <bundle> -Skip tasks`,
+   then the content-station tools (Claude desktop, Chrome, ffmpeg, CapCut, Google Drive):
+   `powershell -NoProfile -ExecutionPolicy Bypass -File .\bootstrap-new-pc.ps1 -Only tools -InstallDeps`.
+   Do **not** run `-Only tasks` yet.
 2. Claude Code: sign in, then make the sign-in suitable for unattended use:
    `claude setup-token` (a normal sign-in expires every few weeks and the bot would go
    silent; the heartbeat review now warns when it is close).
@@ -44,9 +66,9 @@ twice). Disable on the old machine *before* enabling on the new one.
 Full procedure: `jie_wiki/agent-system/archive/new-pc-migration/second-machine-brief.md`,
 "Failover". In short:
 
-1. **On WALPLUS-ASUS:** disable the six tasks `DashboardBridge`, `DashboardOpenDWatchdog`,
-   `IBKRBridge`, `IBKRFlexDaily`, `PaperTraderDaily`, `MarketDashboardRefresh`; close
-   OpenD and TWS.
+1. **On WALPLUS-ASUS:** disable (do not delete) the six tasks `DashboardBridge`,
+   `DashboardOpenDWatchdog`, `IBKRBridge`, `IBKRFlexDaily`, `PaperTraderDaily`,
+   `MarketDashboardRefresh`; close OpenD and TWS. They stay installed for manual runs.
 2. **On the standby:** install OpenD and TWS, sign in, enable the TWS API on 7496
    (read-only is enough), confirm `~/.config/dashboard-bridge.toml`, then
    `bootstrap-new-pc.ps1 -Only deps -InstallDeps` and `-Only tasks -InstallScheduledTasks`.
@@ -74,6 +96,53 @@ Full procedure: `jie_wiki/agent-system/archive/new-pc-migration/second-machine-b
   within 3 hours you get the first Claude review.
 - `heartbeat-check.ps1 -NoSend` prints every check on demand.
 - Logs: `%USERPROFILE%\.claude\bot-box\logs\` (`private-bot-*.log`, `heartbeat-*.log`).
+
+## Phase 5 - content station (after Phase 3 works)
+
+1. **Claude desktop app:** sign in with the standby's own subscription. Connect only what
+   content work needs (for example Higgsfield, Magnific, Google Drive). Do not connect Jie's
+   work Gmail, Notion or BigQuery on this account: friends can drive it.
+2. **Chrome:** create a profile called `Content Bot` with no personal sign-ins, and add the
+   Claude in Chrome extension signed in with the standby's account.
+3. **CapCut:** sign in once. CapCut updates itself; `winget upgrade ByteDance.CapCut` also
+   works. Screen control may be granted to CapCut and File Explorer only, never to TWS,
+   moomoo, a terminal or a password manager.
+4. **Google Drive for desktop:** sign in and mirror a `Content Studio` folder with `Inbox`,
+   `People/<telegram-or-discord-id>`, `Out`, `Music` (royalty-free only) and `Templates`.
+   Mirror the same folder on WALPLUS-ASUS.
+5. **Windows:** screen control needs the desktop signed in and unlocked (no lock screen, no
+   screen-saver lock). Keep the PC somewhere private.
+6. Open Claude Code in `AI codes hub\jie_wiki` and say: "Read
+   `agent-system/work/content-station-20261203/handoff.md` and continue." The content lane
+   (Telegram/Discord -> bot -> desktop session -> CapCut) is built there, from that task.
+
+## Working on both PCs
+
+- **Start of every session, on either PC:**
+  `powershell -NoProfile -ExecutionPolicy Bypass -File jie_wiki\scripts\sync-workspace.ps1 -Mode start`.
+  It fast-forwards clean repositories, records the session guard and lists the task records
+  the other PC holds. Do not edit those paths.
+- **Claiming work:** put `machine: <COMPUTERNAME>` and `paths: <exact paths>` in the task's
+  front matter, then commit and push the task record before editing anything else. The
+  runtime claims in `agent_control.py` are per machine; the pushed record is what the other
+  PC sees.
+- **End of every session:** commit, then
+  `powershell -NoProfile -ExecutionPolicy Bypass -File jie_wiki\scripts\sync-workspace.ps1 -Mode end -Push`.
+  Unsaved files and unpushed commits are invisible to the other PC.
+- **Media** (photos, videos, outputs, music) lives in Google Drive `Content Studio`, never in
+  git. **Secrets** move only in a re-exported bundle.
+- Claude memory, connectors and artifacts belong to each Claude account and are not shared
+  between the two subscriptions.
+
+## Manual broker runs on WALPLUS-ASUS
+
+OpenD and TWS stay installed on WALPLUS-ASUS for checks. moomoo allows one OpenD session per
+account, and two bridges would post duplicate state, so:
+
+- Read-only checks (the OpenD client, the TWS window, the dashboard) are always fine.
+- To run a broker task here by hand: disable it on the standby first, then here
+  `Enable-ScheduledTask <name>`, `Start-ScheduledTask <name>`, wait for it to finish,
+  `Disable-ScheduledTask <name>`; then re-enable it on the standby. Never leave both enabled.
 
 ## What the heartbeat watches
 
