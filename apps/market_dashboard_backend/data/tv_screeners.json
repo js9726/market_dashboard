@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-08T04:12:13.762710+00:00",
+  "fetched_at": "2026-12-08T06:54:18.835188+00:00",
   "scored": false,
   "score_top": 0,
   "deepseek_scored_at": null,
@@ -38,8 +38,8 @@
           "rvol_effective": 2.5284367549032183,
           "rvol_adjusted": false,
           "score": 86,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -49,8 +49,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.075560+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.268711+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -79,8 +79,8 @@
           "rvol_effective": 1.2728894425633122,
           "rvol_adjusted": false,
           "score": 67,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -90,8 +90,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.075560+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.268711+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -120,8 +120,8 @@
           "rvol_effective": 1.0334763267660432,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -131,8 +131,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.075560+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.268711+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -161,8 +161,8 @@
           "rvol_effective": 0.8947202722809302,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -172,8 +172,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.075560+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.268711+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -202,8 +202,8 @@
           "rvol_effective": 2.749218927672645,
           "rvol_adjusted": false,
           "score": 79,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -213,8 +213,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.075560+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.268711+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
@@ -252,7 +252,7 @@
           "rvol_adjusted": false,
           "score": 21,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -262,8 +262,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -292,8 +292,8 @@
           "rvol_effective": 3.0396951790036733,
           "rvol_adjusted": false,
           "score": 77,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 36,
@@ -303,8 +303,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -333,8 +333,8 @@
           "rvol_effective": 4.387519966513146,
           "rvol_adjusted": false,
           "score": 81,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "EP setup; algorithmic score only.",
           "stages": {
             "setup": 38,
@@ -344,8 +344,8 @@
           },
           "pattern": "EP",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -374,8 +374,8 @@
           "rvol_effective": 2.4302991475980655,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -385,8 +385,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -415,8 +415,8 @@
           "rvol_effective": 2.701648570964371,
           "rvol_adjusted": false,
           "score": 57,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -426,8 +426,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -456,8 +456,8 @@
           "rvol_effective": 2.5156867969676546,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -467,8 +467,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -497,8 +497,8 @@
           "rvol_effective": 2.217818622460742,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -508,8 +508,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -538,8 +538,8 @@
           "rvol_effective": 2.397596508473714,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -549,8 +549,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -579,8 +579,8 @@
           "rvol_effective": 1.4748331815579279,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -590,8 +590,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -620,8 +620,8 @@
           "rvol_effective": 1.2243067097727116,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -631,8 +631,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -661,8 +661,8 @@
           "rvol_effective": 2.5284367549032183,
           "rvol_adjusted": false,
           "score": 86,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -672,8 +672,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -702,8 +702,8 @@
           "rvol_effective": 2.7539496265937373,
           "rvol_adjusted": false,
           "score": 80,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -713,8 +713,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -743,8 +743,8 @@
           "rvol_effective": 1.2728894425633122,
           "rvol_adjusted": false,
           "score": 67,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -754,8 +754,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -784,8 +784,8 @@
           "rvol_effective": 1.0192703435252264,
           "rvol_adjusted": false,
           "score": 57,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -795,8 +795,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -825,8 +825,8 @@
           "rvol_effective": 1.3318987890784744,
           "rvol_adjusted": false,
           "score": 60,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -836,8 +836,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -866,8 +866,8 @@
           "rvol_effective": 1.2889457653892156,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -877,8 +877,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -907,8 +907,8 @@
           "rvol_effective": 0.9756743200734517,
           "rvol_adjusted": false,
           "score": 54,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -918,8 +918,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -948,8 +948,8 @@
           "rvol_effective": 2.4304316394527863,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -959,8 +959,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -989,8 +989,8 @@
           "rvol_effective": 0.7702743298243943,
           "rvol_adjusted": false,
           "score": 54,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -1000,8 +1000,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1030,8 +1030,8 @@
           "rvol_effective": 1.0567950551494376,
           "rvol_adjusted": false,
           "score": 64,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1041,8 +1041,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1071,8 +1071,8 @@
           "rvol_effective": 0.9585134987126821,
           "rvol_adjusted": false,
           "score": 52,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -1082,8 +1082,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1112,8 +1112,8 @@
           "rvol_effective": 1.872962591058391,
           "rvol_adjusted": false,
           "score": 78,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -1123,8 +1123,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1153,8 +1153,8 @@
           "rvol_effective": 2.7556174560625477,
           "rvol_adjusted": false,
           "score": 78,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -1164,8 +1164,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1194,8 +1194,8 @@
           "rvol_effective": 1.0536435179879617,
           "rvol_adjusted": false,
           "score": 69,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1205,8 +1205,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1235,8 +1235,8 @@
           "rvol_effective": 1.130418107705884,
           "rvol_adjusted": false,
           "score": 69,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1246,8 +1246,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1276,8 +1276,8 @@
           "rvol_effective": 1.1358351944897032,
           "rvol_adjusted": false,
           "score": 72,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1287,8 +1287,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1318,7 +1318,7 @@
           "rvol_adjusted": false,
           "score": 48,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1328,8 +1328,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1358,8 +1358,8 @@
           "rvol_effective": 1.1255909345606274,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1369,8 +1369,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1399,8 +1399,8 @@
           "rvol_effective": 0.76414987598478,
           "rvol_adjusted": false,
           "score": 71,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -1410,8 +1410,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1441,7 +1441,7 @@
           "rvol_adjusted": false,
           "score": 38,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -1451,8 +1451,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1481,8 +1481,8 @@
           "rvol_effective": 2.308209522780841,
           "rvol_adjusted": false,
           "score": 80,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -1492,8 +1492,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1522,8 +1522,8 @@
           "rvol_effective": 1.409070406238223,
           "rvol_adjusted": false,
           "score": 71,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1533,8 +1533,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1563,8 +1563,8 @@
           "rvol_effective": 1.3102183664871534,
           "rvol_adjusted": false,
           "score": 52,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1574,8 +1574,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1604,8 +1604,8 @@
           "rvol_effective": 1.3894766734975839,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1615,8 +1615,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1645,8 +1645,8 @@
           "rvol_effective": 1.5538041857884246,
           "rvol_adjusted": false,
           "score": 77,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -1656,8 +1656,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1686,8 +1686,8 @@
           "rvol_effective": 0.988720425382671,
           "rvol_adjusted": false,
           "score": 66,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 24,
@@ -1697,8 +1697,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1727,8 +1727,8 @@
           "rvol_effective": 0.9314138455799634,
           "rvol_adjusted": false,
           "score": 74,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -1738,8 +1738,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1768,8 +1768,8 @@
           "rvol_effective": 1.5484958417567238,
           "rvol_adjusted": false,
           "score": 52,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1779,8 +1779,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1809,8 +1809,8 @@
           "rvol_effective": 0.842877430448954,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -1820,8 +1820,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1850,8 +1850,8 @@
           "rvol_effective": 1.1872549171188658,
           "rvol_adjusted": false,
           "score": 71,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -1861,8 +1861,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1891,8 +1891,8 @@
           "rvol_effective": 1.27235193027113,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1902,8 +1902,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1933,7 +1933,7 @@
           "rvol_adjusted": false,
           "score": 44,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -1943,8 +1943,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -1973,8 +1973,8 @@
           "rvol_effective": 1.0334763267660432,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -1984,8 +1984,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2014,8 +2014,8 @@
           "rvol_effective": 0.8484556098549549,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -2025,8 +2025,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2056,7 +2056,7 @@
           "rvol_adjusted": false,
           "score": 44,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -2066,8 +2066,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2096,8 +2096,8 @@
           "rvol_effective": 0.8947202722809302,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -2107,8 +2107,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2137,8 +2137,8 @@
           "rvol_effective": 1.0040771647530957,
           "rvol_adjusted": false,
           "score": 65,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -2148,8 +2148,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2178,8 +2178,8 @@
           "rvol_effective": 2.749218927672645,
           "rvol_adjusted": false,
           "score": 79,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -2189,8 +2189,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2219,8 +2219,8 @@
           "rvol_effective": 1.6213533727978449,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -2230,8 +2230,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2260,8 +2260,8 @@
           "rvol_effective": 0.8773033588240872,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -2271,8 +2271,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.149149+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.349461+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
@@ -2310,7 +2310,7 @@
           "rvol_adjusted": false,
           "score": 21,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -2320,8 +2320,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2351,7 +2351,7 @@
           "rvol_adjusted": false,
           "score": 21,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -2361,8 +2361,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2391,8 +2391,8 @@
           "rvol_effective": 3.0396951790036733,
           "rvol_adjusted": false,
           "score": 77,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 36,
@@ -2402,8 +2402,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2433,7 +2433,7 @@
           "rvol_adjusted": false,
           "score": 48,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -2443,8 +2443,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2474,7 +2474,7 @@
           "rvol_adjusted": false,
           "score": 32,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -2484,8 +2484,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2514,8 +2514,8 @@
           "rvol_effective": 4.387519966513146,
           "rvol_adjusted": false,
           "score": 81,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "EP setup; algorithmic score only.",
           "stages": {
             "setup": 38,
@@ -2525,8 +2525,8 @@
           },
           "pattern": "EP",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2555,8 +2555,8 @@
           "rvol_effective": 1.4748331815579279,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2566,8 +2566,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2596,8 +2596,8 @@
           "rvol_effective": 1.2243067097727116,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2607,8 +2607,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2637,8 +2637,8 @@
           "rvol_effective": 2.5284367549032183,
           "rvol_adjusted": false,
           "score": 86,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -2648,8 +2648,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2678,8 +2678,8 @@
           "rvol_effective": 0.8505744747456193,
           "rvol_adjusted": false,
           "score": 56,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -2689,8 +2689,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2719,8 +2719,8 @@
           "rvol_effective": 1.946824233403246,
           "rvol_adjusted": false,
           "score": 79,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -2730,8 +2730,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2760,8 +2760,8 @@
           "rvol_effective": 1.2728894425633122,
           "rvol_adjusted": false,
           "score": 67,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2771,8 +2771,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2801,8 +2801,8 @@
           "rvol_effective": 1.0192703435252264,
           "rvol_adjusted": false,
           "score": 57,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2812,8 +2812,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2842,8 +2842,8 @@
           "rvol_effective": 1.3318987890784744,
           "rvol_adjusted": false,
           "score": 60,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2853,8 +2853,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2883,8 +2883,8 @@
           "rvol_effective": 1.2889457653892156,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -2894,8 +2894,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2924,8 +2924,8 @@
           "rvol_effective": 0.9756743200734517,
           "rvol_adjusted": false,
           "score": 54,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -2935,8 +2935,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -2965,8 +2965,8 @@
           "rvol_effective": 0.7635206404186805,
           "rvol_adjusted": false,
           "score": 57,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -2976,8 +2976,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3006,8 +3006,8 @@
           "rvol_effective": 2.4304316394527863,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -3017,8 +3017,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3047,8 +3047,8 @@
           "rvol_effective": 0.7702743298243943,
           "rvol_adjusted": false,
           "score": 54,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -3058,8 +3058,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3088,8 +3088,8 @@
           "rvol_effective": 1.0567950551494376,
           "rvol_adjusted": false,
           "score": 64,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -3099,8 +3099,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3129,8 +3129,8 @@
           "rvol_effective": 0.9585134987126821,
           "rvol_adjusted": false,
           "score": 52,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -3140,8 +3140,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3171,7 +3171,7 @@
           "rvol_adjusted": false,
           "score": 47,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -3181,8 +3181,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3212,7 +3212,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -3222,8 +3222,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3252,8 +3252,8 @@
           "rvol_effective": 1.0380714573868055,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -3263,8 +3263,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3293,8 +3293,8 @@
           "rvol_effective": 2.7556174560625477,
           "rvol_adjusted": false,
           "score": 78,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -3304,8 +3304,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3334,8 +3334,8 @@
           "rvol_effective": 1.0536435179879617,
           "rvol_adjusted": false,
           "score": 69,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3345,8 +3345,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3375,8 +3375,8 @@
           "rvol_effective": 2.8573029116532003,
           "rvol_adjusted": false,
           "score": 76,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -3386,8 +3386,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3416,8 +3416,8 @@
           "rvol_effective": 1.1296933372430273,
           "rvol_adjusted": false,
           "score": 70,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3427,8 +3427,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3457,8 +3457,8 @@
           "rvol_effective": 1.130418107705884,
           "rvol_adjusted": false,
           "score": 69,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3468,8 +3468,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3498,8 +3498,8 @@
           "rvol_effective": 1.1358351944897032,
           "rvol_adjusted": false,
           "score": 72,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3509,8 +3509,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3539,8 +3539,8 @@
           "rvol_effective": 1.2223052987264722,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -3550,8 +3550,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3581,7 +3581,7 @@
           "rvol_adjusted": false,
           "score": 38,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -3591,8 +3591,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3621,8 +3621,8 @@
           "rvol_effective": 2.308209522780841,
           "rvol_adjusted": false,
           "score": 80,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -3632,8 +3632,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3662,8 +3662,8 @@
           "rvol_effective": 1.3102183664871534,
           "rvol_adjusted": false,
           "score": 52,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -3673,8 +3673,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3703,8 +3703,8 @@
           "rvol_effective": 1.3894766734975839,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3714,8 +3714,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3744,8 +3744,8 @@
           "rvol_effective": 1.5538041857884246,
           "rvol_adjusted": false,
           "score": 77,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -3755,8 +3755,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3786,7 +3786,7 @@
           "rvol_adjusted": false,
           "score": 35,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -3796,8 +3796,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3826,8 +3826,8 @@
           "rvol_effective": 0.988720425382671,
           "rvol_adjusted": false,
           "score": 66,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 24,
@@ -3837,8 +3837,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3867,8 +3867,8 @@
           "rvol_effective": 0.9314138455799634,
           "rvol_adjusted": false,
           "score": 74,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -3878,8 +3878,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3908,8 +3908,8 @@
           "rvol_effective": 0.842877430448954,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -3919,8 +3919,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3949,8 +3949,8 @@
           "rvol_effective": 1.1872549171188658,
           "rvol_adjusted": false,
           "score": 71,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -3960,8 +3960,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -3991,7 +3991,7 @@
           "rvol_adjusted": false,
           "score": 43,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -4001,8 +4001,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4031,8 +4031,8 @@
           "rvol_effective": 1.27235193027113,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4042,8 +4042,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4072,8 +4072,8 @@
           "rvol_effective": 1.0334763267660432,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4083,8 +4083,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4113,8 +4113,8 @@
           "rvol_effective": 1.180255692528452,
           "rvol_adjusted": false,
           "score": 65,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -4124,8 +4124,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4154,8 +4154,8 @@
           "rvol_effective": 0.8484556098549549,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -4165,8 +4165,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4196,7 +4196,7 @@
           "rvol_adjusted": false,
           "score": 44,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -4206,8 +4206,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4236,8 +4236,8 @@
           "rvol_effective": 0.8947202722809302,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -4247,8 +4247,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4277,8 +4277,8 @@
           "rvol_effective": 1.0040771647530957,
           "rvol_adjusted": false,
           "score": 65,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -4288,8 +4288,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4318,8 +4318,8 @@
           "rvol_effective": 2.749218927672645,
           "rvol_adjusted": false,
           "score": 79,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -4329,8 +4329,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.297122+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.455986+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
@@ -4368,7 +4368,7 @@
           "rvol_adjusted": false,
           "score": 21,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 4,
@@ -4378,8 +4378,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4409,7 +4409,7 @@
           "rvol_adjusted": false,
           "score": 31,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -4419,8 +4419,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4449,8 +4449,8 @@
           "rvol_effective": 2.5284367549032183,
           "rvol_adjusted": false,
           "score": 86,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -4460,8 +4460,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4490,8 +4490,8 @@
           "rvol_effective": 1.3930731846526665,
           "rvol_adjusted": false,
           "score": 62,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4501,8 +4501,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4531,8 +4531,8 @@
           "rvol_effective": 1.1249895868755029,
           "rvol_adjusted": false,
           "score": 65,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -4542,8 +4542,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4572,8 +4572,8 @@
           "rvol_effective": 2.397596508473714,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -4583,8 +4583,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4613,8 +4613,8 @@
           "rvol_effective": 2.7539496265937373,
           "rvol_adjusted": false,
           "score": 80,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -4624,8 +4624,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4655,7 +4655,7 @@
           "rvol_adjusted": false,
           "score": 32,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "PARABOLIC setup; algorithmic score only.",
           "stages": {
             "setup": 0,
@@ -4665,8 +4665,8 @@
           },
           "pattern": "PARABOLIC",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4695,8 +4695,8 @@
           "rvol_effective": 2.701648570964371,
           "rvol_adjusted": false,
           "score": 57,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -4706,8 +4706,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4737,7 +4737,7 @@
           "rvol_adjusted": false,
           "score": 49,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -4747,8 +4747,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4777,8 +4777,8 @@
           "rvol_effective": 1.9056249486863186,
           "rvol_adjusted": false,
           "score": 51,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4788,8 +4788,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4818,8 +4818,8 @@
           "rvol_effective": 1.2243067097727116,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4829,8 +4829,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4859,8 +4859,8 @@
           "rvol_effective": 1.126585482907306,
           "rvol_adjusted": false,
           "score": 69,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -4870,8 +4870,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4900,8 +4900,8 @@
           "rvol_effective": 2.5156867969676546,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -4911,8 +4911,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4941,8 +4941,8 @@
           "rvol_effective": 1.8204824076710617,
           "rvol_adjusted": false,
           "score": 56,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -4952,8 +4952,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -4982,8 +4982,8 @@
           "rvol_effective": 1.370857353557631,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -4993,8 +4993,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5023,8 +5023,8 @@
           "rvol_effective": 1.6947782949589631,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -5034,8 +5034,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5064,8 +5064,8 @@
           "rvol_effective": 0.8103686828742855,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -5075,8 +5075,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5106,7 +5106,7 @@
           "rvol_adjusted": false,
           "score": 31,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -5116,8 +5116,8 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5147,7 +5147,7 @@
           "rvol_adjusted": false,
           "score": 40,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -5157,8 +5157,8 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5187,8 +5187,8 @@
           "rvol_effective": 1.872962591058391,
           "rvol_adjusted": false,
           "score": 78,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -5198,8 +5198,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5228,8 +5228,8 @@
           "rvol_effective": 1.2889457653892156,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -5239,8 +5239,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5269,8 +5269,8 @@
           "rvol_effective": 0.8892014211315127,
           "rvol_adjusted": false,
           "score": 73,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -5280,8 +5280,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5311,7 +5311,7 @@
           "rvol_adjusted": false,
           "score": 42,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -5321,8 +5321,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5352,7 +5352,7 @@
           "rvol_adjusted": false,
           "score": 33,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "STAGE4-BOUNCE setup; algorithmic score only.",
           "stages": {
             "setup": 11,
@@ -5362,8 +5362,8 @@
           },
           "pattern": "STAGE4-BOUNCE",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.453747+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.568949+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
@@ -5400,8 +5400,8 @@
           "rvol_effective": 4.387519966513146,
           "rvol_adjusted": false,
           "score": 81,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "EP setup; algorithmic score only.",
           "stages": {
             "setup": 38,
@@ -5411,8 +5411,8 @@
           },
           "pattern": "EP",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5441,8 +5441,8 @@
           "rvol_effective": 2.942166950622823,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5452,8 +5452,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5482,8 +5482,8 @@
           "rvol_effective": 2.867602546617659,
           "rvol_adjusted": false,
           "score": 63,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5493,8 +5493,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5523,8 +5523,8 @@
           "rvol_effective": 2.7556174560625477,
           "rvol_adjusted": false,
           "score": 78,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -5534,8 +5534,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5564,8 +5564,8 @@
           "rvol_effective": 2.749218927672645,
           "rvol_adjusted": false,
           "score": 79,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "BREAKOUT setup; algorithmic score only.",
           "stages": {
             "setup": 33,
@@ -5575,8 +5575,8 @@
           },
           "pattern": "BREAKOUT",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5605,8 +5605,8 @@
           "rvol_effective": 2.670321645126724,
           "rvol_adjusted": false,
           "score": 54,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5616,8 +5616,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5646,8 +5646,8 @@
           "rvol_effective": 2.557889425885602,
           "rvol_adjusted": false,
           "score": 59,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5657,8 +5657,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5687,8 +5687,8 @@
           "rvol_effective": 2.4265094760473636,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5698,8 +5698,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5728,8 +5728,8 @@
           "rvol_effective": 2.4139011405886484,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5739,8 +5739,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5769,8 +5769,8 @@
           "rvol_effective": 2.2035827087887077,
           "rvol_adjusted": false,
           "score": 58,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5780,8 +5780,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5811,7 +5811,7 @@
           "rvol_adjusted": false,
           "score": 49,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5821,8 +5821,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5851,8 +5851,8 @@
           "rvol_effective": 2.051424657180894,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 17,
@@ -5862,8 +5862,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5892,8 +5892,8 @@
           "rvol_effective": 1.989354050632159,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -5903,8 +5903,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5934,7 +5934,7 @@
           "rvol_adjusted": false,
           "score": 46,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -5944,8 +5944,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -5974,8 +5974,8 @@
           "rvol_effective": 1.8243758271307944,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -5985,8 +5985,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6016,7 +6016,7 @@
           "rvol_adjusted": false,
           "score": 47,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6026,8 +6026,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6056,8 +6056,8 @@
           "rvol_effective": 1.7588798304225153,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6067,8 +6067,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6097,8 +6097,8 @@
           "rvol_effective": 1.7574719892393245,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6108,8 +6108,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6138,8 +6138,8 @@
           "rvol_effective": 1.7129094633247521,
           "rvol_adjusted": false,
           "score": 53,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6149,8 +6149,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6180,7 +6180,7 @@
           "rvol_adjusted": false,
           "score": 46,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6190,8 +6190,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6220,8 +6220,8 @@
           "rvol_effective": 1.639460822340904,
           "rvol_adjusted": false,
           "score": 51,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6231,8 +6231,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6261,8 +6261,8 @@
           "rvol_effective": 1.6196556187033981,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6272,8 +6272,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6302,8 +6302,8 @@
           "rvol_effective": 1.5993628215092184,
           "rvol_adjusted": false,
           "score": 56,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6313,8 +6313,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6344,7 +6344,7 @@
           "rvol_adjusted": false,
           "score": 46,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6354,8 +6354,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6384,8 +6384,8 @@
           "rvol_effective": 1.5859375625274654,
           "rvol_adjusted": false,
           "score": 55,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6395,8 +6395,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.556815+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.663075+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
@@ -6433,8 +6433,8 @@
           "rvol_effective": 0.9127706776689543,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6444,8 +6444,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6475,7 +6475,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6485,8 +6485,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6515,8 +6515,8 @@
           "rvol_effective": 0.8650492697019851,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6526,8 +6526,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6557,7 +6557,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6567,8 +6567,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6597,8 +6597,8 @@
           "rvol_effective": 0.7089762067229443,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6608,8 +6608,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6638,8 +6638,8 @@
           "rvol_effective": 0.9258779959690183,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6649,8 +6649,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6679,8 +6679,8 @@
           "rvol_effective": 0.805186479948188,
           "rvol_adjusted": false,
           "score": 74,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6690,8 +6690,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6720,8 +6720,8 @@
           "rvol_effective": 1.8204824076710617,
           "rvol_adjusted": false,
           "score": 56,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6731,8 +6731,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6761,8 +6761,8 @@
           "rvol_effective": 0.8125847867058429,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -6772,8 +6772,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6803,7 +6803,7 @@
           "rvol_adjusted": false,
           "score": 47,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6813,8 +6813,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6844,7 +6844,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6854,8 +6854,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6885,7 +6885,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6895,8 +6895,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6925,8 +6925,8 @@
           "rvol_effective": 1.3389634495567355,
           "rvol_adjusted": false,
           "score": 56,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -6936,8 +6936,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -6966,8 +6966,8 @@
           "rvol_effective": 0.7895419741640448,
           "rvol_adjusted": false,
           "score": 50,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -6977,8 +6977,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7007,8 +7007,8 @@
           "rvol_effective": 0.7563587435336452,
           "rvol_adjusted": false,
           "score": 70,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -7018,8 +7018,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7048,8 +7048,8 @@
           "rvol_effective": 0.39799717790305666,
           "rvol_adjusted": false,
           "score": 67,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -7059,8 +7059,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7089,8 +7089,8 @@
           "rvol_effective": 0.8609551520823288,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -7100,8 +7100,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7130,8 +7130,8 @@
           "rvol_effective": 0.7894032452303188,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -7141,8 +7141,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7172,7 +7172,7 @@
           "rvol_adjusted": false,
           "score": 47,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -7182,8 +7182,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7212,8 +7212,8 @@
           "rvol_effective": 1.330525080463413,
           "rvol_adjusted": false,
           "score": 72,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 26,
@@ -7223,8 +7223,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7253,8 +7253,8 @@
           "rvol_effective": 0.5185084393662258,
           "rvol_adjusted": false,
           "score": 72,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 30,
@@ -7264,8 +7264,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7294,8 +7294,8 @@
           "rvol_effective": 0.842335608075097,
           "rvol_adjusted": false,
           "score": 61,
-          "verdict": "WAIT",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -7305,8 +7305,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7336,7 +7336,7 @@
           "rvol_adjusted": false,
           "score": 47,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 14,
@@ -7346,8 +7346,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7377,7 +7377,7 @@
           "rvol_adjusted": false,
           "score": 41,
           "verdict": "PASS",
-          "bar_complete": true,
+          "bar_complete": false,
           "thesis": "UNCLEAR setup; algorithmic score only.",
           "stages": {
             "setup": 8,
@@ -7387,8 +7387,8 @@
           },
           "pattern": "UNCLEAR",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         },
         {
@@ -7417,8 +7417,8 @@
           "rvol_effective": 0.832143270372625,
           "rvol_adjusted": false,
           "score": 74,
-          "verdict": "PROBE",
-          "bar_complete": true,
+          "verdict": "WATCH",
+          "bar_complete": false,
           "thesis": "PULLBACK setup; algorithmic score only.",
           "stages": {
             "setup": 28,
@@ -7428,8 +7428,8 @@
           },
           "pattern": "PULLBACK",
           "score_source": "algorithmic",
-          "bar_finality_as_of": "2026-12-08T04:12:13.762594+00:00",
-          "bar_finality_basis": "fetch-started-and-completed-after-regular-close",
+          "bar_finality_as_of": "2026-12-08T06:54:18.835010+00:00",
+          "bar_finality_basis": "source-bar-date-unavailable",
           "session_volume_fraction": 1.0
         }
       ]
