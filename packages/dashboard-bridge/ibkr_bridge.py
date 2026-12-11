@@ -12,6 +12,13 @@ Quick start:
     python ibkr_bridge.py --run             # polling loop (every sync.interval_sec)
     python ibkr_bridge.py --backfill        # backfill all fills (dry)
     python ibkr_bridge.py --backfill --months 24 --post   # backfill + POST
+    python ibkr_bridge.py --flex            # Flex Web Service fills (dry; no TWS needed)
+    python ibkr_bridge.py --flex-verify --receipt ibkr_book.json
+                                            # is the IBKR book verified by a fresh Flex report?
+
+The Flex Web Service is HTTPS to IBKR, not the local TWS/Gateway socket, so --flex and
+--flex-verify run with TWS closed. Only the modes that read the socket (default sync,
+--run, --backfill, and the positions snapshot that --flex --post needs) probe it.
 
 Config file: ~/.config/dashboard-bridge.toml
     The [ibkr] section must be present (see dashboard-bridge.example.toml).
@@ -461,33 +468,195 @@ def _flex_trade_to_fill(t):
     }
 
 
-def _flex_backfill(cfg, ibkr_cfg: IBKRConfig, post: bool, out: str) -> None:
-    """Pull full trade history via the IBKR Flex Web Service and POST as fills.
+class FlexUnavailable(RuntimeError):
+    """The Flex report could not be fetched; the message names why (never the token)."""
 
-    The live socket API only returns the current day's executions, so Flex is
-    the only way to recover older trades. Needs flex_token + flex_query_id in
-    the [ibkr] config (create an Activity Flex Query with a Trades section in
-    IBKR Account Management + a Flex Web Service token). See docs/IBKR_SETUP.md.
-    """
+
+DEFAULT_FLEX_RECEIPT = Path.home() / ".ibkr-flex-receipt.json"
+
+# Jie, 2026-12-10: a Flex report counts as IBKR verification when it is under a day old.
+FLEX_MAX_AGE_HOURS = 24.0
+# A report whose data ends more than this many calendar days ago describes an old book,
+# however recently it was generated (long weekends + one holiday fit inside four days).
+FLEX_MAX_DATA_LAG_DAYS = 4
+
+
+def _download_flex(ibkr_cfg: IBKRConfig):
+    """Fetch the configured Flex query. Raises FlexUnavailable with a token-free reason."""
     if not ibkr_cfg.flex_token or not ibkr_cfg.flex_query_id:
-        sys.exit(
-            "Flex backfill needs flex_token + flex_query_id in the [ibkr] config.\n"
-            "See docs/IBKR_SETUP.md (Flex Query setup)."
-        )
+        raise FlexUnavailable(
+            "no flex_token + flex_query_id in the [ibkr] config (docs/IBKR_SETUP.md, Flex Query setup)")
     try:
         from ib_async import FlexReport
     except ImportError:
         try:
             from ib_insync import FlexReport
         except ImportError:
-            sys.exit("No IBKR client lib installed. Run: pip install ib_async")
+            raise FlexUnavailable("no IBKR client lib installed (pip install ib_async)") from None
 
     log.info("Downloading IBKR Flex report (queryId=%s) ...", ibkr_cfg.flex_query_id)
     try:
-        report = FlexReport(token=ibkr_cfg.flex_token, queryId=ibkr_cfg.flex_query_id)
-    except Exception as e:
-        log.exception("Flex download failed: %s", e)
-        sys.exit("Flex download failed — check the token, query ID, and that the query ran at least once.")
+        return FlexReport(token=ibkr_cfg.flex_token, queryId=ibkr_cfg.flex_query_id)
+    except Exception as e:  # network, IBKR error code, malformed XML
+        reason = f"{type(e).__name__}: {e}".replace(ibkr_cfg.flex_token, "***")
+        raise FlexUnavailable(f"Flex download failed ({reason})") from None
+
+
+def _flex_when_generated(raw: str | None) -> datetime.datetime | None:
+    """FlexStatement whenGenerated ("20261211;015907", New York wall clock) as UTC."""
+    if not raw:
+        return None
+    s = str(raw).replace(";", " ").replace("T", " ").strip()
+    for fmt in ("%Y%m%d %H%M%S", "%Y%m%d %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+        try:
+            d = datetime.datetime.strptime(s, fmt)
+        except ValueError:
+            continue
+        return d.replace(tzinfo=FLEX_TZ).astimezone(datetime.timezone.utc)
+    return None
+
+
+def _num(v):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def flex_verification(root, now: datetime.datetime | None = None,
+                      max_age_hours: float = FLEX_MAX_AGE_HOURS) -> dict:
+    """Does this Flex report verify the IBKR book? Returns the receipt; never raises.
+
+    Verified needs all three: the report was generated under ``max_age_hours`` ago,
+    its data ends no more than FLEX_MAX_DATA_LAG_DAYS ago, and it carries an Open
+    Positions section. Without that section the report says nothing about what is
+    held, so the book stays UNVERIFIED - an absent section is never "no positions".
+    Account identifiers are left out of the receipt on purpose.
+    """
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    statements = list(root.iter("FlexStatement"))
+    receipt: dict[str, Any] = {
+        "source": "ibkr_flex",
+        "checked_at": now.isoformat(timespec="seconds"),
+        "query_name": root.attrib.get("queryName"),
+        "query_type": root.attrib.get("type"),
+        "statements": len(statements),
+        "max_age_hours": max_age_hours,
+        "account_ids_omitted": True,
+    }
+
+    def fail(reason: str) -> dict:
+        receipt.update(verified=False, reason=reason)
+        return receipt
+
+    if not statements:
+        return fail("Flex response has no FlexStatement (query returned no account data)")
+
+    generated = [_flex_when_generated(s.attrib.get("whenGenerated")) for s in statements]
+    to_dates = [s.attrib.get("toDate") for s in statements]
+    sections = sorted({child.tag for s in statements for child in s})
+    positions_section = any(s.find("OpenPositions") is not None for s in statements)
+    positions = []
+    for s in statements:
+        for p in s.iter("OpenPosition"):
+            a = p.attrib
+            if a.get("levelOfDetail") not in (None, "", "SUMMARY"):
+                continue  # LOT rows repeat the SUMMARY row's quantity
+            positions.append({
+                "symbol": a.get("symbol"),
+                "asset_category": a.get("assetCategory"),
+                "quantity": _num(a.get("position")),
+                "mark_price": _num(a.get("markPrice")),
+                "cost_basis_price": _num(a.get("costBasisPrice")),
+                "currency": a.get("currency"),
+            })
+    receipt.update(
+        period=statements[0].attrib.get("period"),
+        from_date=statements[0].attrib.get("fromDate"),
+        to_date=min((d for d in to_dates if d), default=None),
+        when_generated_raw=[s.attrib.get("whenGenerated") for s in statements],
+        sections=sections,
+        positions_section=positions_section,
+        positions=sorted(positions, key=lambda p: str(p["symbol"])),
+        trades_in_period=sum(1 for s in statements for _ in s.iter("Trade")),
+    )
+
+    if any(g is None for g in generated):
+        return fail("whenGenerated missing or unreadable, so the report's age is unknown")
+    oldest = min(generated)
+    age_h = (now - oldest).total_seconds() / 3600.0
+    receipt.update(generated_at_utc=oldest.isoformat(timespec="seconds"), age_hours=round(age_h, 2))
+    if age_h > max_age_hours:
+        return fail(f"Flex report is {age_h:.1f} h old (limit {max_age_hours:g} h)")
+    if age_h < -1.0:
+        return fail(f"Flex report is dated {-age_h:.1f} h in the future; check the clock")
+    if not receipt["to_date"]:
+        return fail("statement has no toDate, so the data's as-of date is unknown")
+    try:
+        to_date = datetime.datetime.strptime(receipt["to_date"], "%Y%m%d").date()
+    except ValueError:
+        return fail(f"toDate {receipt['to_date']!r} is unreadable")
+    lag = (now.astimezone(FLEX_TZ).date() - to_date).days
+    receipt["data_lag_days"] = lag
+    if lag > FLEX_MAX_DATA_LAG_DAYS:
+        return fail(f"report data ends {to_date.isoformat()}, {lag} days ago "
+                    f"(limit {FLEX_MAX_DATA_LAG_DAYS})")
+    if not positions_section:
+        return fail(
+            "fresh Flex report, but the query has no Open Positions section, so it cannot "
+            "show what is held. Jie: add 'Open Positions' to Flex Query "
+            f"'{receipt['query_name']}' (Client Portal > Performance & Reports > Flex Queries)")
+    receipt.update(verified=True,
+                   reason=f"Flex report {age_h:.1f} h old, data to {to_date.isoformat()}, "
+                          f"{len(positions)} open position(s)")
+    return receipt
+
+
+def write_flex_receipt(receipt: dict, path: str | Path) -> Path:
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(receipt, indent=2, default=str) + "\n", encoding="utf-8")
+    return p
+
+
+def _flex_verify(ibkr_cfg: IBKRConfig, receipt_path: str | Path) -> int:
+    """--flex-verify: write the receipt; exit 0 when verified, 3 when not."""
+    try:
+        report = _download_flex(ibkr_cfg)
+        rec = flex_verification(report.root)
+    except FlexUnavailable as e:
+        rec = {"source": "ibkr_flex", "verified": False, "reason": str(e),
+               "checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+               "account_ids_omitted": True}
+    write_flex_receipt(rec, receipt_path)
+    (log.info if rec["verified"] else log.error)(
+        "[flex-verify] IBKR book %s: %s (receipt %s)",
+        "VERIFIED" if rec["verified"] else "UNVERIFIED", rec["reason"], receipt_path)
+    return 0 if rec["verified"] else 3
+
+
+def _flex_backfill(cfg, ibkr_cfg: IBKRConfig, post: bool, out: str,
+                   receipt_path: str | Path | None = None) -> None:
+    """Pull full trade history via the IBKR Flex Web Service and POST as fills.
+
+    The live socket API only returns the current day's executions, so Flex is
+    the only way to recover older trades. Needs flex_token + flex_query_id in
+    the [ibkr] config (create an Activity Flex Query with a Trades section in
+    IBKR Account Management + a Flex Web Service token). See docs/IBKR_SETUP.md.
+
+    The download never needs TWS. Posting does: the sync endpoint replaces the
+    account's positions, so fills go up only with a live positions snapshot.
+    """
+    try:
+        report = _download_flex(ibkr_cfg)
+    except FlexUnavailable as e:
+        log.error("%s", e)
+        sys.exit(f"{e}")
+    if receipt_path:
+        rec = flex_verification(report.root)
+        write_flex_receipt(rec, receipt_path)
+        log.info("[flex] verification receipt %s: %s - %s", receipt_path,
+                 "VERIFIED" if rec["verified"] else "UNVERIFIED", rec["reason"])
 
     try:
         topics = set(report.topics())
@@ -528,6 +697,13 @@ def _flex_backfill(cfg, ibkr_cfg: IBKRConfig, post: bool, out: str) -> None:
 
     # Include current positions + equity so the server's position "full replace"
     # doesn't wipe the live snapshot. Requires the gateway to be up.
+    probe = diagnose_ibkr_endpoint(ibkr_cfg.host, ibkr_cfg.port)
+    if not probe["ok"]:
+        log.error("[flex] %d fill(s) parsed but NOT posted: the sync endpoint replaces "
+                  "positions, and no live positions snapshot is available. %s",
+                  len(rows), probe["detail"])
+        log.error("ACTION: %s", probe["action"])
+        sys.exit(2)
     from bridge.ibkr_adapter import IBKRSync
     from bridge.client import DashboardClient
     _attach_ibkr(cfg, ibkr_cfg)
@@ -631,7 +807,7 @@ def diagnose_ibkr_endpoint(host: str, port: int, timeout: float = 2.0) -> dict:
     }
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     setup_logging()
 
     ap = argparse.ArgumentParser(
@@ -658,6 +834,17 @@ def main() -> None:
              "trades older than the current day.",
     )
     ap.add_argument(
+        "--flex-verify", action="store_true",
+        help="Download the Flex report and write a verification receipt: exit 0 when it "
+             f"verifies the IBKR book (under {FLEX_MAX_AGE_HOURS:g} h old, with an Open "
+             "Positions section), 3 when it does not. Never posts; never needs TWS.",
+    )
+    ap.add_argument(
+        "--receipt", default=str(DEFAULT_FLEX_RECEIPT),
+        help=f"Where --flex / --flex-verify write the verification receipt "
+             f"(default: {DEFAULT_FLEX_RECEIPT})",
+    )
+    ap.add_argument(
         "--months", type=int, default=3,
         help="How many months back to backfill (default: 3)",
     )
@@ -665,9 +852,17 @@ def main() -> None:
         "--out", default="ibkr_backfill.json",
         help="Output file for backfill dry run (default: ibkr_backfill.json)",
     )
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     cfg, ibkr_cfg = _load_config_with_ibkr()
+
+    # The Flex Web Service is HTTPS to IBKR; it does not use the TWS/Gateway socket,
+    # so the socket probe must not stand in front of it (it used to exit 2 here first).
+    if args.flex_verify:
+        sys.exit(_flex_verify(ibkr_cfg, args.receipt))
+    if args.flex:
+        _flex_backfill(cfg, ibkr_cfg, post=args.post, out=args.out, receipt_path=args.receipt)
+        return
 
     probe = diagnose_ibkr_endpoint(ibkr_cfg.host, ibkr_cfg.port)
     if not probe["ok"]:
@@ -676,10 +871,6 @@ def main() -> None:
         log.error("IBKR book state: UNVERIFIED (not empty, not unprotected - unknown).")
         sys.exit(2)
     log.info("IBKR endpoint OK: %s", probe["detail"])
-
-    if args.flex:
-        _flex_backfill(cfg, ibkr_cfg, post=args.post, out=args.out)
-        return
 
     if args.backfill:
         _backfill(cfg, ibkr_cfg, months=args.months, post=args.post, out=args.out)

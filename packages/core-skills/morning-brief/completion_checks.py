@@ -36,11 +36,23 @@ Status vocabulary
 
 `not_attempted` is deliberately distinct from `completed` with an empty result. A check
 that was never run must never read as a cleared check.
+
+Scheduled checks and silence
+----------------------------
+A check with `due_weekdays` is only owed on those session weekdays (the trend radar runs
+on Mondays: Jie, 2026-12-10). On any other day it is recorded `not_applicable` and
+restricts nothing; on its due day `not_applicable` still restricts, like any other check.
+
+The run-level gates (`publish_partial_report`, `workflow_complete`, `new_portfolio_risk`)
+treat silence as GO does: a run-level check that restricts the gate, is due this
+session, and was never recorded at all is a blocker (`not_attempted`, "never recorded
+for this run"). Before 2026-12-11 a run that skipped recording a check read as complete,
+and a ledger with no IBKR row allowed new risk.
 """
 from __future__ import annotations
 
 import json
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 # ----------------------------------------------------------------- vocabulary
@@ -96,7 +108,9 @@ CHECK_REGISTRY: dict[str, dict] = {
     },
     "trend_radar": {
         "gates": (WORKFLOW_COMPLETE,),
-        "label": "Pop-up trend radar sweep",
+        "label": "Pop-up trend radar sweep (weekly, Mondays)",
+        # Jie, 2026-12-10: weekly on Mondays; every other session records not_applicable.
+        "due_weekdays": (0,),
     },
     "carry_forward_reviewed": {
         "gates": (WORKFLOW_COMPLETE,),
@@ -108,6 +122,28 @@ CHECK_REGISTRY: dict[str, dict] = {
     },
 }
 
+_WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+def is_due(check: str, session_date: str) -> bool:
+    """Is `check` owed in the session dated `session_date` (YYYY-MM-DD)?"""
+    days = CHECK_REGISTRY[check].get("due_weekdays")
+    if not days:
+        return True
+    return _session_day(session_date).weekday() in days
+
+
+def _session_day(session_date: str) -> date:
+    """The calendar date of a session label; "2026-09-14-pm" is still 2026-09-14."""
+    return date.fromisoformat(session_date[:10])
+
+
+def schedule_note(check: str, session_date: str) -> str:
+    days = CHECK_REGISTRY[check].get("due_weekdays") or range(7)
+    due = "/".join(_WEEKDAYS[d] + "s" for d in days)
+    today = _WEEKDAYS[_session_day(session_date).weekday()]
+    return f"weekly check, due {due} (Jie 2026-12-10); {session_date} is a {today}"
+
 
 class CheckLedger:
     """Records what was attempted, what it proved, and what that restricts."""
@@ -116,6 +152,25 @@ class CheckLedger:
         self.session_date = session_date
         self.run_dir = run_dir
         self.entries: list[dict] = []
+
+    @classmethod
+    def resume(cls, path: str | Path) -> "CheckLedger":
+        """Continue a saved ledger (the collector writes it; the analyst adds to it)."""
+        data = cls.load(path)
+        led = cls(data["session_date"], data.get("run_dir"))
+        led.entries = list(data.get("entries") or [])
+        return led
+
+    def record_schedule_exemptions(self) -> list[dict]:
+        """Record `not_applicable` for every scheduled check that is not due today."""
+        out = []
+        for check in CHECK_REGISTRY:
+            if not is_due(check, self.session_date):
+                already = any(e["check"] == check and e["candidate"] is None for e in self.entries)
+                if not already:
+                    out.append(self.record(check, NOT_APPLICABLE,
+                                           reason=schedule_note(check, self.session_date)))
+        return out
 
     # -------------------------------------------------------------- recording
     def record(self, check: str, status: str, *, evidence: str = "",
@@ -130,6 +185,9 @@ class CheckLedger:
             raise ValueError(f"check {check!r} marked completed without evidence")
         if status == FAILED and not reason:
             raise ValueError(f"check {check!r} marked failed without a reason")
+        # A scheduled check on a day it is not due restricts nothing, whatever happened.
+        restricts = (list(CHECK_REGISTRY[check]["gates"])
+                     if status != COMPLETED and is_due(check, self.session_date) else [])
         entry = {
             "check": check,
             "label": CHECK_REGISTRY[check]["label"],
@@ -137,7 +195,7 @@ class CheckLedger:
             "candidate": candidate,
             "evidence": evidence,
             "reason": reason,
-            "restricts": list(CHECK_REGISTRY[check]["gates"]) if status != COMPLETED else [],
+            "restricts": restricts,
             "timestamp": timestamp or datetime.now().isoformat(timespec="seconds"),
         }
         self.entries.append(entry)
@@ -168,6 +226,16 @@ class CheckLedger:
                     blockers.append({"check": check, "status": NOT_ATTEMPTED,
                                      "candidate": candidate,
                                      "reason": "never recorded for this candidate"})
+        # Same rule for the run-level gates: a due run-level check that restricts this
+        # gate and was never recorded is not a pass (an empty ledger allows nothing).
+        if name != GO_ELIGIBLE and candidate is None:
+            seen = {e["check"] for e in self.entries if e["candidate"] is None}
+            for check, meta in CHECK_REGISTRY.items():
+                if (name in meta["gates"] and not meta.get("per_candidate")
+                        and check not in seen and is_due(check, self.session_date)):
+                    blockers.append({"check": check, "status": NOT_ATTEMPTED,
+                                     "candidate": None,
+                                     "reason": "never recorded for this run"})
         return {"gate": name, "candidate": candidate,
                 "allowed": not blockers, "blockers": blockers}
 

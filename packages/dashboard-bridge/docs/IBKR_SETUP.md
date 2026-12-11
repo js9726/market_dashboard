@@ -173,6 +173,28 @@ back) you need a **Flex Query** — the only IBKR API that exposes historical tr
 > The older `--backfill` mode (reqExecutions) only sees the current day and cannot
 > retrieve prior days — prefer `--flex`.
 
+The Flex download itself never needs TWS or IB Gateway (it is HTTPS to IBKR), so
+`--flex` runs with TWS closed. Until 2026-12-11 the socket probe ran first and exited 2
+before reaching it; the `IBKRFlexDaily` task failed that way every day. With TWS
+closed, `--flex --post` now downloads, parses and writes the receipt below, then exits 2
+without posting when there are fills to send (a POST without the live positions
+snapshot would wipe the dashboard's IBKR positions).
+
+### Flex verification for the dailies (Jie, 2026-12-10)
+
+A Flex report counts as IBKR book verification when it is under 24 hours old:
+
+```powershell
+.\.venv\Scripts\python.exe ibkr_bridge.py --flex-verify --receipt <run folder>\ibkr_book.json
+```
+
+Exit 0 = verified, 3 = not verified (the receipt's `reason` names why). Verified also
+needs the report's data to end within 4 days and an **Open Positions** section: without
+it the report cannot say what is held, so the book stays UNVERIFIED, never "empty".
+One-time step: add **Open Positions** (Summary level) to the Activity Flex Query. The
+receipt leaves out account identifiers. `--flex` writes the same receipt to
+`~/.ibkr-flex-receipt.json` unless `--receipt` says otherwise.
+
 ---
 
 ## Step 9 — Run as a polling loop

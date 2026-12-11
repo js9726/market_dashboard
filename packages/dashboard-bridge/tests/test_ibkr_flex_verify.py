@@ -1,0 +1,186 @@
+"""--flex and --flex-verify must not need TWS; a Flex report verifies the IBKR book only
+when it is fresh and actually lists open positions (Jie, 2026-12-10)."""
+from __future__ import annotations
+
+import datetime
+import json
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from types import SimpleNamespace
+from unittest import mock
+
+import ibkr_bridge
+
+UTC = datetime.timezone.utc
+# 2026-12-11 02:00 ET == 07:00 UTC (EST, UTC-5)
+NOW = datetime.datetime(2026, 12, 11, 7, 0, tzinfo=UTC)
+
+POSITIONS = """
+  <OpenPositions>
+    <OpenPosition accountId="U0000000" symbol="RBRK" assetCategory="STK" position="40"
+                  markPrice="80.5" costBasisPrice="71.2" currency="USD" levelOfDetail="SUMMARY"/>
+    <OpenPosition accountId="U0000000" symbol="RBRK" assetCategory="STK" position="40"
+                  markPrice="80.5" costBasisPrice="71.2" currency="USD" levelOfDetail="LOT"/>
+  </OpenPositions>"""
+
+
+def flex_xml(when="20261211;015907", to_date="20261210", positions=True, trades=1):
+    trade = '<Trade accountId="U0000000" symbol="RBRK" buySell="BUY" quantity="10"/>'
+    return ET.fromstring(f"""
+<FlexQueryResponse queryName="market_dashboard" type="AF">
+ <FlexStatements count="1">
+  <FlexStatement accountId="U0000000" fromDate="{to_date}" toDate="{to_date}"
+                 period="LastBusinessDay" whenGenerated="{when}">
+   <AccountInformation accountId="U0000000"/>
+   <EquitySummaryInBase/>
+   <Trades>{trade * trades}</Trades>
+   {POSITIONS if positions else ""}
+  </FlexStatement>
+ </FlexStatements>
+</FlexQueryResponse>""")
+
+
+class FlexVerificationTests(unittest.TestCase):
+    def test_fresh_report_with_positions_verifies(self):
+        r = ibkr_bridge.flex_verification(flex_xml(), now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual(r["age_hours"], 0.01)          # 01:59:07 ET -> 02:00 ET (53 s)
+        self.assertEqual(r["positions"], [{
+            "symbol": "RBRK", "asset_category": "STK", "quantity": 40.0,
+            "mark_price": 80.5, "cost_basis_price": 71.2, "currency": "USD"}])
+        self.assertEqual(r["trades_in_period"], 1)
+        self.assertNotIn("U0000000", json.dumps(r))      # account id never in the receipt
+
+    def test_missing_positions_section_is_unverified_not_empty(self):
+        r = ibkr_bridge.flex_verification(flex_xml(positions=False), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertFalse(r["positions_section"])
+        self.assertEqual(r["positions"], [])
+        self.assertIn("Open Positions", r["reason"])
+        self.assertIn("market_dashboard", r["reason"])
+
+    def test_report_older_than_a_day_fails(self):
+        r = ibkr_bridge.flex_verification(flex_xml(when="20261210;015000"), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("24 h", r["reason"])
+
+    def test_report_just_under_a_day_passes(self):
+        r = ibkr_bridge.flex_verification(flex_xml(when="20261210;021000"), now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+
+    def test_when_generated_is_new_york_time_not_utc(self):
+        # 01:59:07 read as UTC would look 5 h old at 07:00 UTC; it is two minutes old.
+        r = ibkr_bridge.flex_verification(flex_xml(), now=NOW)
+        self.assertEqual(r["generated_at_utc"], "2026-12-11T06:59:07+00:00")
+
+    def test_monday_report_covering_friday_passes(self):
+        monday_08_et = datetime.datetime(2026, 12, 14, 13, 0, tzinfo=UTC)
+        r = ibkr_bridge.flex_verification(
+            flex_xml(when="20261214;075500", to_date="20261211"), now=monday_08_et)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual(r["data_lag_days"], 3)
+
+    def test_old_data_fails_even_when_generated_now(self):
+        r = ibkr_bridge.flex_verification(flex_xml(to_date="20261201"), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("2026-12-01", r["reason"])
+
+    def test_missing_when_generated_fails(self):
+        r = ibkr_bridge.flex_verification(flex_xml(when=""), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("age is unknown", r["reason"])
+
+    def test_no_statement_fails(self):
+        r = ibkr_bridge.flex_verification(ET.fromstring("<FlexQueryResponse/>"), now=NOW)
+        self.assertFalse(r["verified"])
+
+
+class FlexRoutingTests(unittest.TestCase):
+    """The socket probe used to run first and exit 2 before --flex was reached."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.cfg = SimpleNamespace()
+        self.ibkr_cfg = ibkr_bridge.IBKRConfig(
+            host="127.0.0.1", port=7496, client_id=10, fill_lookback_days=1,
+            flex_token="secret-token", flex_query_id="123")
+        patches = [
+            mock.patch.object(ibkr_bridge, "setup_logging"),
+            mock.patch.object(ibkr_bridge, "_load_config_with_ibkr",
+                              return_value=(self.cfg, self.ibkr_cfg)),
+            mock.patch.object(ibkr_bridge, "diagnose_ibkr_endpoint",
+                              return_value={"ok": False, "detail": "TWS not running",
+                                            "action": "start TWS"}),
+        ]
+        self.mocks = [p.start() for p in patches]
+        self.addCleanup(mock.patch.stopall)
+        self.probe = self.mocks[2]
+
+    def path(self, name):
+        return str(Path(self.tmp.name) / name)
+
+    def test_flex_dry_run_reaches_flex_without_tws(self):
+        report = SimpleNamespace(root=flex_xml(), topics=lambda: ["Trade"],
+                                 extract=lambda *a, **k: [])
+        with mock.patch.object(ibkr_bridge, "_download_flex", return_value=report):
+            ibkr_bridge.main(["--flex", "--out", self.path("fills.json"),
+                              "--receipt", self.path("receipt.json")])
+        self.probe.assert_not_called()
+        self.assertTrue(Path(self.path("fills.json")).exists())
+        self.assertIn("verified", json.loads(Path(self.path("receipt.json")).read_text()))
+
+    def test_flex_verify_exits_0_when_verified_without_tws(self):
+        report = SimpleNamespace(root=flex_xml())
+        real = ibkr_bridge.flex_verification
+        with mock.patch.object(ibkr_bridge, "_download_flex", return_value=report), \
+             mock.patch.object(ibkr_bridge, "flex_verification",
+                               side_effect=lambda root: real(root, now=NOW)):
+            with self.assertRaises(SystemExit) as cm:
+                ibkr_bridge.main(["--flex-verify", "--receipt", self.path("book.json")])
+        self.assertEqual(cm.exception.code, 0)
+        self.probe.assert_not_called()
+        self.assertTrue(json.loads(Path(self.path("book.json")).read_text())["verified"])
+
+    def test_flex_verify_exits_3_and_names_download_failure(self):
+        err = ibkr_bridge.FlexUnavailable("Flex download failed (FlexError: 1019: try again)")
+        with mock.patch.object(ibkr_bridge, "_download_flex", side_effect=err):
+            with self.assertRaises(SystemExit) as cm:
+                ibkr_bridge.main(["--flex-verify", "--receipt", self.path("book.json")])
+        self.assertEqual(cm.exception.code, 3)
+        rec = json.loads(Path(self.path("book.json")).read_text())
+        self.assertFalse(rec["verified"])
+        self.assertIn("1019", rec["reason"])
+
+    def test_flex_post_without_tws_downloads_then_refuses_to_post(self):
+        trade = SimpleNamespace(symbol="RBRK", buySell="BUY", quantity=10, tradePrice=70.0,
+                                ibCommission=-1.0, ibExecID="x1", currency="USD",
+                                dateTime="20261210;101500")
+        report = SimpleNamespace(root=flex_xml(), topics=lambda: ["Trade"],
+                                 extract=lambda *a, **k: [trade])
+        with mock.patch.object(ibkr_bridge, "_download_flex", return_value=report):
+            with self.assertRaises(SystemExit) as cm:
+                ibkr_bridge.main(["--flex", "--post", "--receipt", self.path("r.json")])
+        self.assertEqual(cm.exception.code, 2)          # no positions snapshot -> no POST
+        self.assertTrue(Path(self.path("r.json")).exists())  # but the receipt was written
+
+    def test_socket_modes_still_probe(self):
+        with self.assertRaises(SystemExit) as cm:
+            ibkr_bridge.main([])
+        self.assertEqual(cm.exception.code, 2)
+        self.probe.assert_called_once()
+
+    def test_download_failure_never_leaks_the_token(self):
+        class Boom(Exception):
+            pass
+        fake = mock.Mock(side_effect=Boom("bad url ?t=secret-token&q=123"))
+        with mock.patch.dict("sys.modules", {"ib_async": SimpleNamespace(FlexReport=fake)}):
+            with self.assertRaises(ibkr_bridge.FlexUnavailable) as cm:
+                ibkr_bridge._download_flex(self.ibkr_cfg)
+        self.assertNotIn("secret-token", str(cm.exception))
+
+
+if __name__ == "__main__":
+    unittest.main()

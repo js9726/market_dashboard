@@ -134,7 +134,41 @@ def check_watchlist(focus: dict) -> dict:
     }
 
 
-def check_themes() -> dict:
+# Browser read of the same Finviz groups page, for when Cloudflare blocks the script
+# fetch (every run since 2026-10-20). The browser passes the challenge; this JavaScript,
+# run on finviz.com/groups.ashx?g=industry&v=210, keeps exactly the fields that
+# finviz_classify.GROUP_ROW parses and nothing else. Save its return value verbatim.
+THEMES_CAPTURE_JS = r"""(() => {
+  const t = [...document.scripts].map(s => s.textContent)
+    .find(x => x.includes('FinvizInitGroupsPerformance(')) || '';
+  const re = /\{"ticker":"([^"]+)","label":"([^"]+)".*?"perfT":(-?[\d.]+),"perfW":(-?[\d.]+),"perfM":(-?[\d.]+),"perfQ":(-?[\d.]+)/g;
+  const rows = [...t.matchAll(re)].map(m => `{"ticker":"${m[1]}","label":"${m[2]}","perfT":${m[3]},"perfW":${m[4]},"perfM":${m[5]},"perfQ":${m[6]}}`);
+  return `<!-- finviz groups capture ${location.href} ${new Date().toISOString()} -->\nFinvizInitGroupsPerformance([${rows.join(',\n')}])`;
+})()"""
+THEMES_CAPTURE_MAX_AGE_HOURS = 6.0
+
+
+def _themes_from_capture(path: Path) -> tuple[list[dict] | None, str]:
+    """Rows from a saved browser read of the groups page, or (None, why not)."""
+    try:
+        age_h = (datetime.now().timestamp() - path.stat().st_mtime) / 3600.0
+        text = path.read_text(encoding="utf-8")
+    except OSError as e:
+        return None, f"capture {path} unreadable: {e}"
+    if age_h > THEMES_CAPTURE_MAX_AGE_HOURS:
+        return None, f"capture {path.name} is {age_h:.1f} h old (limit {THEMES_CAPTURE_MAX_AGE_HOURS:g} h)"
+    if "finviz.com/groups" not in text:
+        return None, f"capture {path.name} does not name a finviz.com/groups page"
+    try:
+        sys.path.insert(0, str(HERE))
+        from finviz_classify import parse_industry_performance
+        return parse_industry_performance(text), f"browser capture {path.name}, {age_h:.1f} h old"
+    except Exception as e:
+        return None, f"capture {path.name} did not parse: {e}"
+
+
+def check_themes(capture: Path | str | None = None) -> dict:
+    source = "live Finviz fetch"
     try:
         sys.path.insert(0, str(HERE))
         from finviz_classify import industry_performance
@@ -142,18 +176,27 @@ def check_themes() -> dict:
     except Exception as e:
         # FinvizUnavailable.kind: bot_check / http / network / markup / dependency
         kind = getattr(e, "kind", "error")
-        return {"ok": False, "hard": True, "count": 0, "reason": kind,
-                "detail": f"Finviz themes unavailable [{kind}]: {e} "
-                          f"This is NOT a flat market."}
+        if capture is None:
+            return {"ok": False, "hard": True, "count": 0, "reason": kind,
+                    "detail": f"Finviz themes unavailable [{kind}]: {e} "
+                              f"This is NOT a flat market. Read the page in the browser and "
+                              f"rerun with --themes-capture (preflight.THEMES_CAPTURE_JS)."}
+        rows, why = _themes_from_capture(Path(capture))
+        if rows is None:
+            return {"ok": False, "hard": True, "count": 0, "reason": kind,
+                    "detail": f"Finviz themes unavailable [{kind}] and the browser capture is "
+                              f"not usable: {why}. This is NOT a flat market."}
+        source = f"{why} (live fetch failed: {kind})"
     n = len(rows)
     if n < MIN_INDUSTRIES:
-        return {"ok": False, "hard": True, "count": n,
-                "detail": f"only {n} industries parsed (expect >{MIN_INDUSTRIES}). "
+        return {"ok": False, "hard": True, "count": n, "source": source,
+                "detail": f"only {n} industries parsed from {source} (expect >{MIN_INDUSTRIES}). "
                           f"SCRAPER BROKEN — escalate to Chrome MCP. This is NOT a flat market."}
     top = rows[:5]
-    return {"ok": True, "hard": True, "count": n,
+    return {"ok": True, "hard": True, "count": n, "source": source,
             "top": [{"industry": r["industry"], "perf_1m": r["perf_1m"]} for r in top],
-            "detail": f"{n} industries; leader {top[0]['industry']} {top[0]['perf_1m']:+.1f}% 1M"}
+            "detail": f"{n} industries ({source}); leader {top[0]['industry']} "
+                      f"{top[0]['perf_1m']:+.1f}% 1M"}
 
 
 def check_universe(focus: dict) -> dict:
@@ -354,12 +397,13 @@ def validate_receipt_for_publication(
     return True, "publication gate passed"
 
 
-def run_preflight(wiki: Path | None, broker_mode: str = "auto") -> dict:
+def run_preflight(wiki: Path | None, broker_mode: str = "auto",
+                  themes_capture: Path | str | None = None) -> dict:
     focus = check_focus_list(wiki)
     checks = {
         "focus_list": focus,
         "watchlist": check_watchlist(focus),
-        "themes": check_themes(),
+        "themes": check_themes(themes_capture),
         "universe": check_universe(focus),
         "empty_go": check_empty_go(wiki),
         "broker_protection": check_broker_protection(broker_mode),
@@ -404,10 +448,14 @@ def main() -> int:
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--wiki")
     ap.add_argument("--broker-mode", choices=("auto", "local", "unavailable"), default="auto")
+    ap.add_argument("--themes-capture",
+                    help="browser read of the Finviz groups page (THEMES_CAPTURE_JS output), "
+                         "used only when the live fetch fails; must be under "
+                         f"{THEMES_CAPTURE_MAX_AGE_HOURS:g} h old")
     a = ap.parse_args()
 
     wiki = _wiki(a.wiki)
-    receipt = run_preflight(wiki, a.broker_mode)
+    receipt = run_preflight(wiki, a.broker_mode, a.themes_capture)
     checks = receipt["checks"]
     hard_fail = receipt["hard_failures"]
     warn = receipt["warnings"]

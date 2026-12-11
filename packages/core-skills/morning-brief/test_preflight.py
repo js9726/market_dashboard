@@ -110,5 +110,85 @@ class PublicationReceiptTests(unittest.TestCase):
         self.assertIn("new_risk_block=True", block)
 
 
+def _capture_text(n: int, url: str = "https://finviz.com/groups?g=industry&v=210&o=name&st=d1") -> str:
+    """What THEMES_CAPTURE_JS returns from the live page, with n industries."""
+    rows = ",\n".join(
+        f'{{"ticker":"ind{i}","label":"Industry {i}","perfT":0.1,"perfW":{i / 10:.2f},'
+        f'"perfM":{i / 5:.2f},"perfQ":1.5}}' for i in range(n))
+    return f"<!-- finviz groups capture {url} 2026-12-11T07:30:00Z -->\nFinvizInitGroupsPerformance([{rows}])"
+
+
+class ThemesCaptureTests(unittest.TestCase):
+    """Cloudflare blocks the script fetch; a fresh browser read of the same page counts."""
+
+    def setUp(self):
+        import tempfile
+        from finviz_classify import FinvizUnavailable
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        blocked = mock.patch("finviz_classify.industry_performance",
+                             side_effect=FinvizUnavailable("bot_check", "Just a moment..."))
+        self.live = blocked.start()
+        self.addCleanup(blocked.stop)
+
+    def capture(self, text: str, age_hours: float = 0.0):
+        import os
+        import time
+        from pathlib import Path
+        p = Path(self.tmp.name) / "finviz_groups_capture.txt"
+        p.write_text(text, encoding="utf-8")
+        t = time.time() - age_hours * 3600
+        os.utime(p, (t, t))
+        return p
+
+    def test_blocked_fetch_without_capture_fails_and_names_the_way_out(self):
+        r = preflight.check_themes()
+        self.assertFalse(r["ok"])
+        self.assertIn("--themes-capture", r["detail"])
+
+    def test_fresh_capture_passes_and_says_where_it_came_from(self):
+        r = preflight.check_themes(self.capture(_capture_text(144)))
+        self.assertTrue(r["ok"], r["detail"])
+        self.assertEqual(r["count"], 144)
+        self.assertIn("browser capture", r["source"])
+        self.assertIn("live fetch failed: bot_check", r["source"])
+        self.assertEqual(r["top"][0]["industry"], "Industry 143")   # ranked by 1M perf
+
+    def test_stale_capture_fails(self):
+        r = preflight.check_themes(self.capture(_capture_text(144), age_hours=7))
+        self.assertFalse(r["ok"])
+        self.assertIn("h old", r["detail"])
+
+    def test_short_capture_fails_as_broken_not_flat(self):
+        r = preflight.check_themes(self.capture(_capture_text(40)))
+        self.assertFalse(r["ok"])
+        self.assertIn("NOT a flat market", r["detail"])
+
+    def test_capture_of_another_page_fails(self):
+        r = preflight.check_themes(self.capture(_capture_text(144, url="https://example.com/x")))
+        self.assertFalse(r["ok"])
+        self.assertIn("finviz.com/groups", r["detail"])
+
+    def test_missing_capture_file_fails(self):
+        from pathlib import Path
+        r = preflight.check_themes(Path(self.tmp.name) / "absent.txt")
+        self.assertFalse(r["ok"])
+        self.assertIn("unreadable", r["detail"])
+
+    def test_live_fetch_wins_when_it_works(self):
+        self.live.side_effect = None
+        self.live.return_value = [{"industry": f"I{i}", "perf_1m": float(i)} for i in range(120)]
+        r = preflight.check_themes(self.capture(_capture_text(144)))
+        self.assertTrue(r["ok"])
+        self.assertEqual(r["source"], "live Finviz fetch")
+        self.assertEqual(r["count"], 120)
+
+    def test_capture_js_matches_the_python_parser(self):
+        """The JS keeps the fields in the order finviz_classify.GROUP_ROW expects."""
+        for key in ('"ticker"', '"label"', '"perfT"', '"perfW"', '"perfM"', '"perfQ"',
+                    "FinvizInitGroupsPerformance(", "finviz groups capture", "location.href"):
+            self.assertIn(key, preflight.THEMES_CAPTURE_JS)
+
+
 if __name__ == "__main__":
     unittest.main()

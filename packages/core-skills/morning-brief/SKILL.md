@@ -71,7 +71,20 @@ PATH D: codex_brief_runner.mjs (Codex subscription, populates Codex tab)
 
 ```bash
 python preflight.py --broker-mode local    # operator PC; exit 1 = publication BLOCKED
+python preflight.py --broker-mode local --themes-capture <run folder>/finviz_groups_capture.txt
 ```
+
+In a full daily run, `collect_daily_run.py` (tradingview-daily-screener skill) runs
+preflight for you and records `preflight_receipt` in the run's completion ledger; the
+scheduled weekday 21:00 MYT run starts there.
+
+**Finviz bot check (since 2026-10-20).** Finviz serves a Cloudflare challenge to Python,
+so the live `themes` fetch fails with `bot_check`. Open
+`https://finviz.com/groups?g=industry&v=210&o=name&st=d1` in a browser, run
+`THEMES_CAPTURE_JS` from `preflight.py` on that page, save the returned text as
+`finviz_groups_capture.txt` and pass it with `--themes-capture`. Preflight uses it only
+when the live fetch fails, the file is under 6 h old and it came from `finviz.com/groups`;
+the receipt names the capture and its age. Never hand-type the table.
 
 Everything below used to be prose, and prose is advice an agent skips under time
 pressure — which is how six consecutive empty GO lists shipped while cybersecurity was
@@ -304,6 +317,14 @@ ordering can change when accounts are added or closed.
   `cd "C:\Users\jiesh\AI codes hub\market_dashboard\packages\dashboard-bridge"; & ".venv\Scripts\python.exe" ibkr_bridge.py`
   (no `--post` = dry run; needs TWS at 127.0.0.1:7496). If TWS is down, fail-closed:
   report the IBKR book as UNVERIFIED — never state "no other positions".
+- **IBKR Flex verification (Jie, 2026-12-10).** A Flex report under 24 h old counts as
+  IBKR verification, and Flex needs no TWS:
+  `& ".venv\Scripts\python.exe" ibkr_bridge.py --flex-verify --receipt <run folder>\ibkr_book.json`
+  exits 0 only when the report is fresh, its data reaches within 4 days and the query has
+  an Open Positions section (exit 3 names what is missing; account IDs are omitted from
+  the receipt). Record the result as `ibkr_verification`. Before 2026-12-11 `--flex` exited
+  2 at the TWS probe before downloading anything; it no longer probes, and `--flex --post`
+  without TWS still refuses to post fills (a positions-less sync would wipe the dashboard).
 - **CI / GitHub Actions / SaaS has no broker.** Do not skip the state: run preflight in
   `unavailable` mode and surface `ORDER-FEED-UNVERIFIED`; never infer protection.
 - If any holding is `CUT` / `CUT-ON-OPEN` / `WARN`, or you want the full per-holding
