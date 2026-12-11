@@ -39,9 +39,18 @@ that was never run must never read as a cleared check.
 
 Scheduled checks and silence
 ----------------------------
-A check with `due_weekdays` is only owed on those session weekdays (the trend radar runs
-on Mondays: Jie, 2026-12-10). On any other day it is recorded `not_applicable` and
-restricts nothing; on its due day `not_applicable` still restricts, like any other check.
+A check with `due_weekdays` is only owed on those session weekdays. On any other day it
+is recorded `not_applicable` and restricts nothing.
+
+The trend radar is weekly, on Mondays (Jie, 2026-12-10: "Other days record 'not
+applicable', and it no longer blocks `workflow_complete`"). It gates nothing on any
+day, Mondays included: a Monday without a radar is listed by `unrecorded_due()` and
+counted by `workflow_defects()`, so the miss stays visible without blocking the run.
+
+What a row restricts is always recomputed from CHECK_REGISTRY and the session date
+(`restricts_for`), never trusted from a saved file: a ledger written under an older
+registry (a Friday radar row that once restricted `workflow_complete`) is read under
+today's rules.
 
 The run-level gates (`publish_partial_report`, `workflow_complete`, `new_portfolio_risk`)
 treat silence as GO does: a run-level check that restricts the gate, is due this
@@ -107,9 +116,10 @@ CHECK_REGISTRY: dict[str, dict] = {
         "label": "McClellan Oscillator / Summation read",
     },
     "trend_radar": {
-        "gates": (WORKFLOW_COMPLETE,),
+        # Jie, 2026-12-10: weekly on Mondays; every other session records not_applicable,
+        # and it no longer blocks workflow_complete (on any day).
+        "gates": (),
         "label": "Pop-up trend radar sweep (weekly, Mondays)",
-        # Jie, 2026-12-10: weekly on Mondays; every other session records not_applicable.
         "due_weekdays": (0,),
     },
     "carry_forward_reviewed": {
@@ -123,6 +133,19 @@ CHECK_REGISTRY: dict[str, dict] = {
 }
 
 _WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+
+RUN_LEVEL_GATES = (PUBLISH_PARTIAL, WORKFLOW_COMPLETE, NEW_RISK)
+
+
+def restricts_for(check: str, status: str, session_date: str) -> list[str]:
+    """The gates a row restricts under today's registry: none once `completed`, none
+    for a scheduled check on a day it is not due, none for a check the registry no
+    longer knows."""
+    meta = CHECK_REGISTRY.get(check)
+    if meta is None or status == COMPLETED or not is_due(check, session_date):
+        return []
+    return list(meta["gates"])
 
 
 def is_due(check: str, session_date: str) -> bool:
@@ -158,7 +181,9 @@ class CheckLedger:
         """Continue a saved ledger (the collector writes it; the analyst adds to it)."""
         data = cls.load(path)
         led = cls(data["session_date"], data.get("run_dir"))
-        led.entries = list(data.get("entries") or [])
+        led.entries = [dict(e) for e in data.get("entries") or []]
+        for e in led.entries:  # re-derive under today's registry; never trust the file
+            e["restricts"] = restricts_for(e.get("check"), e.get("status"), led.session_date)
         return led
 
     def record_schedule_exemptions(self) -> list[dict]:
@@ -186,8 +211,7 @@ class CheckLedger:
         if status == FAILED and not reason:
             raise ValueError(f"check {check!r} marked failed without a reason")
         # A scheduled check on a day it is not due restricts nothing, whatever happened.
-        restricts = (list(CHECK_REGISTRY[check]["gates"])
-                     if status != COMPLETED and is_due(check, self.session_date) else [])
+        restricts = restricts_for(check, status, self.session_date)
         entry = {
             "check": check,
             "label": CHECK_REGISTRY[check]["label"],
@@ -211,15 +235,21 @@ class CheckLedger:
         """Is `name` permitted? Returns the decision and everything blocking it."""
         if name not in GATES:
             raise ValueError(f"unknown gate {name!r}")
+        # A candidate turns a run-level question into a different one (and used to skip
+        # the silence check below), so the two forms are not interchangeable.
+        if name == GO_ELIGIBLE and not candidate:
+            raise ValueError(f"{GO_ELIGIBLE} is decided per candidate; pass the ticker")
+        if name != GO_ELIGIBLE and candidate is not None:
+            raise ValueError(f"{name} is a run-level gate; it takes no candidate")
         blockers = [
             {"check": e["check"], "status": e["status"],
              "candidate": e["candidate"], "reason": e["reason"] or e["evidence"]}
             for e in self._for(candidate)
-            if name in e["restricts"]
+            if name in restricts_for(e["check"], e["status"], self.session_date)
         ]
         # A per-candidate check that was never recorded at all is itself a blocker:
         # silence is not a pass.
-        if name == GO_ELIGIBLE and candidate:
+        if name == GO_ELIGIBLE:
             seen = {e["check"] for e in self.entries if e["candidate"] == candidate}
             for check, meta in CHECK_REGISTRY.items():
                 if meta.get("per_candidate") and GO_ELIGIBLE in meta["gates"] and check not in seen:
@@ -228,7 +258,7 @@ class CheckLedger:
                                      "reason": "never recorded for this candidate"})
         # Same rule for the run-level gates: a due run-level check that restricts this
         # gate and was never recorded is not a pass (an empty ledger allows nothing).
-        if name != GO_ELIGIBLE and candidate is None:
+        else:
             seen = {e["check"] for e in self.entries if e["candidate"] is None}
             for check, meta in CHECK_REGISTRY.items():
                 if (name in meta["gates"] and not meta.get("per_candidate")
@@ -240,6 +270,14 @@ class CheckLedger:
                 "allowed": not blockers, "blockers": blockers}
 
     # ------------------------------------------------------------- reporting
+    def unrecorded_due(self) -> list[str]:
+        """Run-level checks owed this session that have no row at all, gated or not
+        (a Monday without a trend radar shows up here, not as a blocker)."""
+        seen = {e["check"] for e in self.entries if e["candidate"] is None}
+        return [c for c, meta in CHECK_REGISTRY.items()
+                if not meta.get("per_candidate") and c not in seen
+                and is_due(c, self.session_date)]
+
     def go_absence_reason(self, candidates: list[str]) -> dict:
         """Why is the GO list empty? The two reasons are not interchangeable.
 
@@ -318,7 +356,8 @@ class CheckLedger:
             "run_dir": self.run_dir,
             "generated_at": datetime.now().isoformat(timespec="seconds"),
             "counts": by_status,
-            "gates": {g: self.gate(g) for g in (PUBLISH_PARTIAL, WORKFLOW_COMPLETE, NEW_RISK)},
+            "gates": {g: self.gate(g) for g in RUN_LEVEL_GATES},
+            "unrecorded_due": self.unrecorded_due(),
             "entries": self.entries,
         }
 
@@ -340,14 +379,17 @@ class CheckLedger:
         lines = ["| Check | Candidate | Status | Evidence / reason | Restricts |",
                  "|---|---|---|---|---|"]
         for e in self.entries:
-            restricts = ", ".join(e["restricts"]) or "-"
+            restricts = ", ".join(restricts_for(e["check"], e["status"], self.session_date)) or "-"
             detail = e["evidence"] or e["reason"] or "-"
             lines.append(
                 f"| {e['label']} | {e['candidate'] or '-'} | **{mark[e['status']]}** "
                 f"| {detail} | {restricts} |"
             )
         lines.append("")
-        for g in (PUBLISH_PARTIAL, WORKFLOW_COMPLETE, NEW_RISK):
+        owed = self.unrecorded_due()
+        if owed:
+            lines.append(f"- Owed this session and never recorded: {', '.join(owed)}")
+        for g in RUN_LEVEL_GATES:
             d = self.gate(g)
             state = "ALLOWED" if d["allowed"] else "BLOCKED"
             why = "" if d["allowed"] else (

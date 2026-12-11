@@ -34,6 +34,7 @@ import datetime
 import json
 import logging
 import logging.handlers
+import re
 import signal
 import sys
 import time
@@ -47,7 +48,12 @@ LOG_PATH = Path.home() / ".ibkr-bridge.log"
 
 # ── Logging ───────────────────────────────────────────────────────────────────
 
-def setup_logging() -> None:
+def setup_logging(file_log: bool = True) -> None:
+    """stderr always; the rotating home-folder log only when `file_log` (daemon modes).
+
+    --flex-verify passes file_log=False: the dailies collector captures stderr in the
+    run folder, and a verification run must not write outside the paths it claimed.
+    """
     root = logging.getLogger()
     root.setLevel(logging.INFO)
     fmt = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -56,6 +62,8 @@ def setup_logging() -> None:
     sh.setFormatter(fmt)
     root.addHandler(sh)
 
+    if not file_log:
+        return
     try:
         fh = logging.handlers.RotatingFileHandler(LOG_PATH, maxBytes=1_000_000, backupCount=3)
         fh.setFormatter(fmt)
@@ -494,12 +502,49 @@ def _download_flex(ibkr_cfg: IBKRConfig):
         except ImportError:
             raise FlexUnavailable("no IBKR client lib installed (pip install ib_async)") from None
 
-    log.info("Downloading IBKR Flex report (queryId=%s) ...", ibkr_cfg.flex_query_id)
+    # The query ID and token identify Jie's account setup: neither goes in a log line.
+    log.info("Downloading the configured IBKR Flex report ...")
     try:
         return FlexReport(token=ibkr_cfg.flex_token, queryId=ibkr_cfg.flex_query_id)
     except Exception as e:  # network, IBKR error code, malformed XML
-        reason = f"{type(e).__name__}: {e}".replace(ibkr_cfg.flex_token, "***")
-        raise FlexUnavailable(f"Flex download failed ({reason})") from None
+        raise FlexUnavailable(f"Flex download failed ({_flex_error_reason(e)})") from None
+
+
+# IBKR Flex Web Service error codes (Flex Web Service guide). Only these codes and their
+# fixed wording reach a receipt or log; the SDK's own message text never does, because it
+# can echo the request URL, the token, the query ID or account details.
+FLEX_ERROR_CODES = {
+    "1001": "statement could not be generated at this time",
+    "1003": "statement is not available",
+    "1004": "statement is incomplete at this time",
+    "1005": "settlement data is not ready at this time",
+    "1006": "FIFO P/L data is not ready at this time",
+    "1007": "MTM P/L data is not ready at this time",
+    "1008": "MTM and FIFO P/L data is not ready at this time",
+    "1009": "the server is under heavy load",
+    "1010": "legacy Flex queries are no longer supported",
+    "1011": "service account is inactive",
+    "1012": "token has expired",
+    "1013": "IP restriction",
+    "1014": "query is invalid",
+    "1015": "token is invalid",
+    "1016": "account is invalid",
+    "1017": "reference code is invalid",
+    "1018": "too many requests",
+    "1019": "statement generation in progress, try again shortly",
+    "1020": "invalid request or unable to validate request",
+    "1021": "statement could not be retrieved at this time",
+}
+
+
+def _flex_error_reason(e: BaseException) -> str:
+    """An allowlisted, identifier-free reason for a Flex download failure."""
+    found = re.findall(r"(?<!\d)(10\d\d)(?!\d)", str(e))
+    for code in found:
+        if code in FLEX_ERROR_CODES:
+            return f"IBKR error {code}: {FLEX_ERROR_CODES[code]}"
+    # Only the exception's class name: a safe, fixed identifier (TimeoutError, ...).
+    return f"{type(e).__name__}; IBKR message withheld"
 
 
 def _flex_when_generated(raw: str | None) -> datetime.datetime | None:
@@ -527,11 +572,19 @@ def flex_verification(root, now: datetime.datetime | None = None,
                       max_age_hours: float = FLEX_MAX_AGE_HOURS) -> dict:
     """Does this Flex report verify the IBKR book? Returns the receipt; never raises.
 
-    Verified needs all three: the report was generated under ``max_age_hours`` ago,
-    its data ends no more than FLEX_MAX_DATA_LAG_DAYS ago, and it carries an Open
-    Positions section. Without that section the report says nothing about what is
-    held, so the book stays UNVERIFIED - an absent section is never "no positions".
-    Account identifiers are left out of the receipt on purpose.
+    Verified needs all of these, for EVERY FlexStatement (one per account):
+
+    - generated strictly under ``max_age_hours`` ago;
+    - data ending no more than FLEX_MAX_DATA_LAG_DAYS ago;
+    - its own Open Positions section (one account's section never covers another);
+    - that section at Summary level: a book of LOT rows only, or rows without a symbol
+      and a numeric position, is unreadable, not empty;
+    - every row that carries a reportDate dated no later than the statement and inside
+      the lag limit.
+
+    Without its section an account says nothing about what it holds, so the book stays
+    UNVERIFIED - an absent section is never "no positions". Account identifiers are
+    left out of the receipt on purpose.
     """
     now = now or datetime.datetime.now(datetime.timezone.utc)
     statements = list(root.iter("FlexStatement"))
@@ -555,29 +608,16 @@ def flex_verification(root, now: datetime.datetime | None = None,
     generated = [_flex_when_generated(s.attrib.get("whenGenerated")) for s in statements]
     to_dates = [s.attrib.get("toDate") for s in statements]
     sections = sorted({child.tag for s in statements for child in s})
-    positions_section = any(s.find("OpenPositions") is not None for s in statements)
-    positions = []
-    for s in statements:
-        for p in s.iter("OpenPosition"):
-            a = p.attrib
-            if a.get("levelOfDetail") not in (None, "", "SUMMARY"):
-                continue  # LOT rows repeat the SUMMARY row's quantity
-            positions.append({
-                "symbol": a.get("symbol"),
-                "asset_category": a.get("assetCategory"),
-                "quantity": _num(a.get("position")),
-                "mark_price": _num(a.get("markPrice")),
-                "cost_basis_price": _num(a.get("costBasisPrice")),
-                "currency": a.get("currency"),
-            })
+    with_section = [s.find("OpenPositions") is not None for s in statements]
     receipt.update(
         period=statements[0].attrib.get("period"),
         from_date=statements[0].attrib.get("fromDate"),
         to_date=min((d for d in to_dates if d), default=None),
         when_generated_raw=[s.attrib.get("whenGenerated") for s in statements],
         sections=sections,
-        positions_section=positions_section,
-        positions=sorted(positions, key=lambda p: str(p["symbol"])),
+        positions_section=all(with_section),
+        statements_with_positions_section=sum(with_section),
+        positions=[],
         trades_in_period=sum(1 for s in statements for _ in s.iter("Trade")),
     )
 
@@ -586,30 +626,79 @@ def flex_verification(root, now: datetime.datetime | None = None,
     oldest = min(generated)
     age_h = (now - oldest).total_seconds() / 3600.0
     receipt.update(generated_at_utc=oldest.isoformat(timespec="seconds"), age_hours=round(age_h, 2))
-    if age_h > max_age_hours:
-        return fail(f"Flex report is {age_h:.1f} h old (limit {max_age_hours:g} h)")
+    if age_h >= max_age_hours:  # "under a day old" (Jie): exactly 24 h is not under
+        return fail(f"Flex report is {age_h:.1f} h old (must be under {max_age_hours:g} h)")
     if age_h < -1.0:
         return fail(f"Flex report is dated {-age_h:.1f} h in the future; check the clock")
-    if not receipt["to_date"]:
-        return fail("statement has no toDate, so the data's as-of date is unknown")
-    try:
-        to_date = datetime.datetime.strptime(receipt["to_date"], "%Y%m%d").date()
-    except ValueError:
-        return fail(f"toDate {receipt['to_date']!r} is unreadable")
-    lag = (now.astimezone(FLEX_TZ).date() - to_date).days
-    receipt["data_lag_days"] = lag
+
+    today_ny = now.astimezone(FLEX_TZ).date()
+    stmt_dates = []
+    for n, raw in enumerate(to_dates, 1):
+        d = _flex_date(raw)
+        if d is None:
+            return fail(f"statement {n} of {len(statements)} has no readable toDate, "
+                        "so its data's as-of date is unknown")
+        stmt_dates.append(d)
+    to_date = min(stmt_dates)
+    lag = (today_ny - to_date).days
+    receipt.update(to_date=to_date.strftime("%Y%m%d"), data_lag_days=lag)
     if lag > FLEX_MAX_DATA_LAG_DAYS:
         return fail(f"report data ends {to_date.isoformat()}, {lag} days ago "
                     f"(limit {FLEX_MAX_DATA_LAG_DAYS})")
-    if not positions_section:
+
+    if not any(with_section):
         return fail(
             "fresh Flex report, but the query has no Open Positions section, so it cannot "
             "show what is held. Jie: add 'Open Positions' to Flex Query "
             f"'{receipt['query_name']}' (Client Portal > Performance & Reports > Flex Queries)")
+    if not all(with_section):
+        return fail(
+            f"only {sum(with_section)} of {len(statements)} account statements carry an Open "
+            "Positions section; an account without one is unverified, not empty")
+
+    positions = []
+    for n, (s, stmt_date) in enumerate(zip(statements, stmt_dates), 1):
+        rows = list(s.find("OpenPositions").iter("OpenPosition"))
+        summary = [p.attrib for p in rows
+                   if p.attrib.get("levelOfDetail") in (None, "", "SUMMARY")]
+        if rows and not summary:
+            return fail(
+                f"statement {n}'s Open Positions has only LOT rows; set the section's level "
+                "of detail to Summary (a lot-only book cannot be read as positions)")
+        for a in summary:
+            qty = _num(a.get("position"))
+            if not a.get("symbol") or qty is None:
+                return fail(f"statement {n} has an Open Positions row without a symbol and a "
+                            "numeric position")
+            if a.get("reportDate"):
+                rd = _flex_date(a.get("reportDate"))
+                if rd is None or rd > stmt_date or (today_ny - rd).days > FLEX_MAX_DATA_LAG_DAYS:
+                    return fail(f"statement {n} has an Open Positions row dated "
+                                f"{a.get('reportDate')!r}, outside the statement window")
+            positions.append({
+                "symbol": a.get("symbol"),
+                "asset_category": a.get("assetCategory"),
+                "quantity": qty,
+                "mark_price": _num(a.get("markPrice")),
+                "cost_basis_price": _num(a.get("costBasisPrice")),
+                "currency": a.get("currency"),
+            })
+    receipt["positions"] = sorted(positions, key=lambda p: str(p["symbol"]))
     receipt.update(verified=True,
                    reason=f"Flex report {age_h:.1f} h old, data to {to_date.isoformat()}, "
-                          f"{len(positions)} open position(s)")
+                          f"{len(statements)} statement(s), {len(positions)} open position(s)")
     return receipt
+
+
+def _flex_date(raw: str | None) -> datetime.date | None:
+    """A Flex date ("20261210" or "2026-12-10"; a ";time" suffix is ignored)."""
+    s = str(raw or "").split(";")[0].strip()
+    for fmt in ("%Y%m%d", "%Y-%m-%d"):
+        try:
+            return datetime.datetime.strptime(s, fmt).date()
+        except ValueError:
+            continue
+    return None
 
 
 def write_flex_receipt(receipt: dict, path: str | Path) -> Path:
@@ -808,8 +897,6 @@ def diagnose_ibkr_endpoint(host: str, port: int, timeout: float = 2.0) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
-    setup_logging()
-
     ap = argparse.ArgumentParser(
         prog="ibkr_bridge",
         description=__doc__,
@@ -853,6 +940,7 @@ def main(argv: list[str] | None = None) -> None:
         help="Output file for backfill dry run (default: ibkr_backfill.json)",
     )
     args = ap.parse_args(argv)
+    setup_logging(file_log=not args.flex_verify)
 
     cfg, ibkr_cfg = _load_config_with_ibkr()
 

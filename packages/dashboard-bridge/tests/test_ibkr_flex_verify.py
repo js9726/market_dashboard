@@ -97,6 +97,120 @@ class FlexVerificationTests(unittest.TestCase):
         self.assertFalse(r["verified"])
 
 
+def statement(acct="U0000000", to_date="20261210", when="20261211;015907", rows=None):
+    body = "" if rows is None else f"<OpenPositions>{rows}</OpenPositions>"
+    return (f'<FlexStatement accountId="{acct}" fromDate="{to_date}" toDate="{to_date}" '
+            f'period="LastBusinessDay" whenGenerated="{when}">{body}</FlexStatement>')
+
+
+def row(symbol="RBRK", qty="40", detail="SUMMARY", report_date=None):
+    rd = f' reportDate="{report_date}"' if report_date else ""
+    return (f'<OpenPosition accountId="U0000000" symbol="{symbol}" assetCategory="STK" '
+            f'position="{qty}" markPrice="1" costBasisPrice="1" currency="USD" '
+            f'levelOfDetail="{detail}"{rd}/>')
+
+
+def report(*statements):
+    return ET.fromstring('<FlexQueryResponse queryName="market_dashboard" type="AF">'
+                         f'<FlexStatements>{"".join(statements)}</FlexStatements>'
+                         '</FlexQueryResponse>')
+
+
+class FlexCoverageTests(unittest.TestCase):
+    """Codex round 2: every account needs its own readable, dated Open Positions."""
+
+    def test_one_account_without_positions_section_fails_the_whole_book(self):
+        r = ibkr_bridge.flex_verification(
+            report(statement(rows=row()), statement(acct="U0000001")), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("1 of 2", r["reason"])
+        self.assertNotIn("U000000", json.dumps(r))
+
+    def test_every_account_with_a_section_verifies(self):
+        r = ibkr_bridge.flex_verification(
+            report(statement(rows=row()), statement(acct="U0000001", rows=row("NVDA"))), now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual([p["symbol"] for p in r["positions"]], ["NVDA", "RBRK"])
+
+    def test_empty_section_is_a_verified_empty_book(self):
+        r = ibkr_bridge.flex_verification(report(statement(rows="")), now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual(r["positions"], [])
+
+    def test_lot_only_rows_are_unreadable_not_empty(self):
+        r = ibkr_bridge.flex_verification(report(statement(rows=row(detail="LOT"))), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("LOT", r["reason"])
+
+    def test_row_without_numeric_position_fails(self):
+        r = ibkr_bridge.flex_verification(report(statement(rows=row(qty=""))), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("numeric position", r["reason"])
+
+    def test_row_dated_after_its_statement_fails(self):
+        r = ibkr_bridge.flex_verification(
+            report(statement(rows=row(report_date="20261211"))), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("outside the statement window", r["reason"])
+
+    def test_row_dated_on_its_statement_passes(self):
+        r = ibkr_bridge.flex_verification(
+            report(statement(rows=row(report_date="20261210"))), now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+
+    def test_one_stale_account_fails_the_book(self):
+        r = ibkr_bridge.flex_verification(
+            report(statement(rows=row()), statement(acct="U0000001", to_date="20261201",
+                                                    rows=row("NVDA"))), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("2026-12-01", r["reason"])
+
+    def test_exactly_24_hours_is_not_under_a_day(self):
+        r = ibkr_bridge.flex_verification(flex_xml(when="20261210;020000"), now=NOW)
+        self.assertFalse(r["verified"])
+        self.assertIn("under 24 h", r["reason"])
+
+
+class FlexPrivacyTests(unittest.TestCase):
+    """Codex round 2: no query ID and no raw SDK text in logs or receipts."""
+
+    def setUp(self):
+        self.cfg = ibkr_bridge.IBKRConfig(
+            host="127.0.0.1", port=7496, client_id=10, fill_lookback_days=1,
+            flex_token="secret-token", flex_query_id="987654")
+
+    def download_error(self, message):
+        fake = mock.Mock(side_effect=RuntimeError(message))
+        with mock.patch.dict("sys.modules", {"ib_async": SimpleNamespace(FlexReport=fake)}), \
+             self.assertLogs("ibkr_bridge", level="INFO") as logs, \
+             self.assertRaises(ibkr_bridge.FlexUnavailable) as cm:
+            ibkr_bridge._download_flex(self.cfg)
+        return str(cm.exception), "\n".join(logs.output)
+
+    def test_known_ibkr_code_keeps_only_the_fixed_wording(self):
+        reason, logs = self.download_error("Error 1019 for account U7777777: in progress")
+        self.assertIn("IBKR error 1019", reason)
+        for secret in ("U7777777", "987654", "secret-token"):
+            self.assertNotIn(secret, reason + logs)
+
+    def test_unknown_error_keeps_only_the_class_name(self):
+        reason, logs = self.download_error("GET https://x/?t=secret-token&q=987654 acct U7777777")
+        self.assertIn("RuntimeError", reason)
+        for secret in ("U7777777", "987654", "secret-token", "https://"):
+            self.assertNotIn(secret, reason + logs)
+
+    def test_flex_verify_writes_no_home_folder_log(self):
+        with mock.patch.object(ibkr_bridge, "setup_logging") as setup, \
+             mock.patch.object(ibkr_bridge, "_load_config_with_ibkr",
+                               return_value=(SimpleNamespace(), self.cfg)), \
+             mock.patch.object(ibkr_bridge, "_download_flex",
+                               side_effect=ibkr_bridge.FlexUnavailable("x")), \
+             tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(SystemExit):
+                ibkr_bridge.main(["--flex-verify", "--receipt", str(Path(tmp) / "b.json")])
+        setup.assert_called_once_with(file_log=False)
+
+
 class FlexRoutingTests(unittest.TestCase):
     """The socket probe used to run first and exit 2 before --flex was reached."""
 

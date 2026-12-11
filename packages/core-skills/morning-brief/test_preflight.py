@@ -110,12 +110,16 @@ class PublicationReceiptTests(unittest.TestCase):
         self.assertIn("new_risk_block=True", block)
 
 
-def _capture_text(n: int, url: str = "https://finviz.com/groups?g=industry&v=210&o=name&st=d1") -> str:
+def _capture_text(n: int, url: str = "https://finviz.com/groups?g=industry&v=210&o=name&st=d1",
+                  age_hours: float = 0.0) -> str:
     """What THEMES_CAPTURE_JS returns from the live page, with n industries."""
+    from datetime import datetime, timedelta, timezone
+    taken = (datetime.now(timezone.utc) - timedelta(hours=age_hours)).isoformat(
+        timespec="milliseconds").replace("+00:00", "Z")
     rows = ",\n".join(
         f'{{"ticker":"ind{i}","label":"Industry {i}","perfT":0.1,"perfW":{i / 10:.2f},'
         f'"perfM":{i / 5:.2f},"perfQ":1.5}}' for i in range(n))
-    return f"<!-- finviz groups capture {url} 2026-12-11T07:30:00Z -->\nFinvizInitGroupsPerformance([{rows}])"
+    return f"<!-- finviz groups capture {url} {taken} -->\nFinvizInitGroupsPerformance([{rows}])"
 
 
 class ThemesCaptureTests(unittest.TestCase):
@@ -155,9 +159,38 @@ class ThemesCaptureTests(unittest.TestCase):
         self.assertEqual(r["top"][0]["industry"], "Industry 143")   # ranked by 1M perf
 
     def test_stale_capture_fails(self):
-        r = preflight.check_themes(self.capture(_capture_text(144), age_hours=7))
+        r = preflight.check_themes(self.capture(_capture_text(144, age_hours=7)))
         self.assertFalse(r["ok"])
-        self.assertIn("h old", r["detail"])
+        self.assertIn("h ago", r["detail"])
+
+    def test_old_capture_copied_today_still_fails(self):
+        # Codex round 2: a fresh mtime must not refresh an old capture.
+        r = preflight.check_themes(self.capture(_capture_text(144, age_hours=30), age_hours=0))
+        self.assertFalse(r["ok"])
+        self.assertIn("30.0 h ago", r["detail"])
+
+    def test_future_capture_time_fails(self):
+        r = preflight.check_themes(self.capture(_capture_text(144, age_hours=-2)))
+        self.assertFalse(r["ok"])
+        self.assertIn("future", r["detail"])
+
+    def test_capture_without_header_fails(self):
+        text = _capture_text(144).split("\n", 1)[1]
+        r = preflight.check_themes(self.capture(text))
+        self.assertFalse(r["ok"])
+        self.assertIn("header", r["detail"])
+
+    def test_lookalike_urls_fail(self):
+        for url in ("https://example.com/?u=https://finviz.com/groups?g=industry",
+                    "https://finviz.com.evil.example/groups?g=industry",
+                    "http://finviz.com/groups?g=industry",
+                    "https://finviz.com/screener?g=industry",
+                    "https://finviz.com/groups?g=sector",
+                    "https://user@finviz.com/groups?g=industry"):
+            with self.subTest(url=url):
+                r = preflight.check_themes(self.capture(_capture_text(144, url=url)))
+                self.assertFalse(r["ok"])
+                self.assertIn("industry groups page", r["detail"])
 
     def test_short_capture_fails_as_broken_not_flat(self):
         r = preflight.check_themes(self.capture(_capture_text(40)))
@@ -167,7 +200,7 @@ class ThemesCaptureTests(unittest.TestCase):
     def test_capture_of_another_page_fails(self):
         r = preflight.check_themes(self.capture(_capture_text(144, url="https://example.com/x")))
         self.assertFalse(r["ok"])
-        self.assertIn("finviz.com/groups", r["detail"])
+        self.assertIn("industry groups page", r["detail"])
 
     def test_missing_capture_file_fails(self):
         from pathlib import Path

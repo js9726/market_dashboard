@@ -166,8 +166,10 @@ class TestRendering(unittest.TestCase):
         self.assertIn("`publish_partial_report`: **ALLOWED**", out)
 
     def test_not_applicable_does_not_restrict_when_completed_elsewhere(self):
+        # A due, gated check marked not_applicable still restricts (the radar gates
+        # nothing since 2026-12-10, so this uses an every-day check).
         led = CheckLedger("2026-09-14")
-        e = led.record("trend_radar", NOT_APPLICABLE, reason="market-derived trend only")
+        e = led.record("decisionpoint", NOT_APPLICABLE, reason="gallery not needed today")
         self.assertEqual(e["restricts"], [WORKFLOW_COMPLETE])
 
     def test_roundtrip_save_load(self):
@@ -240,22 +242,26 @@ class TestWeeklyTrendRadar(unittest.TestCase):
         _complete_run(led, radar=False)
         self.assertTrue(led.gate(WORKFLOW_COMPLETE)["allowed"])
 
-    def test_not_applicable_on_monday_still_blocks(self):
+    def test_skipped_monday_radar_is_reported_but_never_blocks(self):
+        # Jie: "it no longer blocks workflow_complete" - on Mondays too (Codex J2 r2 #9).
         led = CheckLedger(self.MONDAY)
         _complete_run(led, radar=False)
-        led.record("trend_radar", NOT_APPLICABLE, reason="skipped")
-        gate = led.gate(WORKFLOW_COMPLETE)
-        self.assertFalse(gate["allowed"])
-        self.assertEqual([b["check"] for b in gate["blockers"]], ["trend_radar"])
+        e = led.record("trend_radar", FAILED, reason="no sources reachable")
+        self.assertEqual(e["restricts"], [])
+        self.assertTrue(led.gate(WORKFLOW_COMPLETE)["allowed"])
+        self.assertIn("trend_radar", [d["check"] for d in
+                                      led.workflow_defects(history=[led.summary()])])
 
-    def test_unrecorded_radar_blocks_on_monday_only(self):
+    def test_unrecorded_radar_is_owed_on_monday_only_and_blocks_nothing(self):
         monday = CheckLedger(self.MONDAY)
         _complete_run(monday, radar=False)
-        self.assertEqual([b["check"] for b in monday.gate(WORKFLOW_COMPLETE)["blockers"]],
-                         ["trend_radar"])
+        self.assertTrue(monday.gate(WORKFLOW_COMPLETE)["allowed"])
+        self.assertIn("trend_radar", monday.unrecorded_due())
+        self.assertRegex(monday.render(), r"never recorded: .*trend_radar")
         friday = CheckLedger(self.FRIDAY)
         _complete_run(friday, radar=False)
         self.assertTrue(friday.gate(WORKFLOW_COMPLETE)["allowed"])
+        self.assertNotIn("trend_radar", friday.unrecorded_due())
 
     def test_schedule_exemptions_are_recorded_with_the_reason(self):
         led = CheckLedger(self.FRIDAY)
@@ -320,6 +326,52 @@ class TestResume(unittest.TestCase):
         back.record("decisionpoint", COMPLETED, evidence="gallery read")
         blockers = {b["check"] for b in back.gate(WORKFLOW_COMPLETE)["blockers"]}
         self.assertEqual(blockers, {"ibkr_verification", "mco_mcsi", "carry_forward_reviewed"})
+
+
+class TestRecomputedRestrictions(unittest.TestCase):
+    """Codex round 2: saved `restricts` values are never trusted."""
+
+    def _round_trip(self, session_date, entries):
+        import tempfile, os, json
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "completion-checks.json")
+            with open(p, "w", encoding="utf-8") as f:
+                json.dump({"session_date": session_date, "run_dir": None,
+                           "entries": entries}, f)
+            return CheckLedger.resume(p)
+
+    def _row(self, check, status, restricts, candidate=None):
+        return {"check": check, "label": check, "status": status, "candidate": candidate,
+                "evidence": "x" if status == COMPLETED else "", "reason": "legacy",
+                "restricts": restricts, "timestamp": "2026-12-11T21:00:00"}
+
+    def test_legacy_friday_radar_row_no_longer_blocks(self):
+        rows = [self._row(c, COMPLETED, []) for c in RUN_LEVEL_WORKFLOW_CHECKS]
+        rows.append(self._row("trend_radar", NOT_ATTEMPTED, [WORKFLOW_COMPLETE]))
+        led = self._round_trip("2026-12-11", rows)
+        self.assertTrue(led.gate(WORKFLOW_COMPLETE)["allowed"])
+        self.assertEqual(led.entries[-1]["restricts"], [])
+
+    def test_failed_row_saved_without_restrictions_still_blocks(self):
+        rows = [self._row("ibkr_verification", FAILED, [])]
+        led = self._round_trip("2026-12-11", rows)
+        self.assertIn("ibkr_verification",
+                      [b["check"] for b in led.gate(NEW_RISK)["blockers"]])
+        self.assertEqual(led.entries[0]["restricts"], [NEW_RISK, WORKFLOW_COMPLETE])
+
+    def test_unknown_legacy_check_restricts_nothing(self):
+        led = self._round_trip("2026-12-11", [self._row("retired_check", FAILED, [NEW_RISK])])
+        self.assertEqual(led.entries[0]["restricts"], [])
+
+    def test_run_level_gate_with_a_candidate_is_rejected(self):
+        led = CheckLedger("2026-12-11")
+        for g in (PUBLISH_PARTIAL, WORKFLOW_COMPLETE, NEW_RISK):
+            with self.subTest(gate=g), self.assertRaises(ValueError):
+                led.gate(g, "OKTA")
+
+    def test_go_eligibility_without_a_candidate_is_rejected(self):
+        with self.assertRaises(ValueError):
+            CheckLedger("2026-12-11").gate(GO_ELIGIBLE)
 
 
 if __name__ == "__main__":

@@ -51,8 +51,9 @@ import json
 import os
 import re
 import sys
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 WIKI_CANDIDATES = [
     Path(r"C:\Users\jiesh\AI codes hub\jie_wiki"),
@@ -148,21 +149,54 @@ THEMES_CAPTURE_JS = r"""(() => {
 THEMES_CAPTURE_MAX_AGE_HOURS = 6.0
 
 
-def _themes_from_capture(path: Path) -> tuple[list[dict] | None, str]:
-    """Rows from a saved browser read of the groups page, or (None, why not)."""
+THEMES_CAPTURE_HOSTS = ("finviz.com", "www.finviz.com")
+THEMES_CAPTURE_PATHS = ("/groups", "/groups.ashx")
+_CAPTURE_HEADER = re.compile(r"\A\ufeff?<!-- finviz groups capture (\S+) (\S+) -->")
+
+
+def _capture_header_problem(text: str, now: datetime) -> tuple[str | None, float]:
+    """(why the capture's own header fails, its age in hours). The header is the first
+    line THEMES_CAPTURE_JS writes: the page URL and the browser's UTC clock. The file's
+    mtime is not used: copying an old capture makes it look new."""
+    m = _CAPTURE_HEADER.match(text)
+    if not m:
+        return "has no THEMES_CAPTURE_JS header line (page URL + capture time)", 0.0
+    url, stamp = m.groups()
+    u = urlparse(url)
+    q = parse_qs(u.query)
+    if (u.scheme != "https" or (u.hostname or "").lower() not in THEMES_CAPTURE_HOSTS
+            or u.port is not None or u.username or u.password
+            or u.path not in THEMES_CAPTURE_PATHS or q.get("g") != ["industry"]):
+        return (f"is not a read of the Finviz industry groups page "
+                f"(https://finviz.com/groups?g=industry); header names {url[:120]!r}"), 0.0
     try:
-        age_h = (datetime.now().timestamp() - path.stat().st_mtime) / 3600.0
+        taken = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    except ValueError:
+        return f"capture time {stamp[:40]!r} is unreadable", 0.0
+    if taken.tzinfo is None:
+        return f"capture time {stamp[:40]!r} has no time zone", 0.0
+    age_h = (now - taken).total_seconds() / 3600.0
+    if age_h < -5 / 60:
+        return f"capture time {stamp} is {-age_h:.1f} h in the future; check the clock", age_h
+    if age_h > THEMES_CAPTURE_MAX_AGE_HOURS:
+        return f"was taken {age_h:.1f} h ago (limit {THEMES_CAPTURE_MAX_AGE_HOURS:g} h)", age_h
+    return None, age_h
+
+
+def _themes_from_capture(path: Path, now: datetime | None = None) -> tuple[list[dict] | None, str]:
+    """Rows from a saved browser read of the groups page, or (None, why not)."""
+    now = now or datetime.now(timezone.utc)
+    try:
         text = path.read_text(encoding="utf-8")
     except OSError as e:
         return None, f"capture {path} unreadable: {e}"
-    if age_h > THEMES_CAPTURE_MAX_AGE_HOURS:
-        return None, f"capture {path.name} is {age_h:.1f} h old (limit {THEMES_CAPTURE_MAX_AGE_HOURS:g} h)"
-    if "finviz.com/groups" not in text:
-        return None, f"capture {path.name} does not name a finviz.com/groups page"
+    problem, age_h = _capture_header_problem(text, now)
+    if problem:
+        return None, f"capture {path.name} {problem}"
     try:
         sys.path.insert(0, str(HERE))
         from finviz_classify import parse_industry_performance
-        return parse_industry_performance(text), f"browser capture {path.name}, {age_h:.1f} h old"
+        return parse_industry_performance(text), f"browser capture {path.name}, taken {age_h:.1f} h ago"
     except Exception as e:
         return None, f"capture {path.name} did not parse: {e}"
 
