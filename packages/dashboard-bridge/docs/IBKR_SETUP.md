@@ -188,12 +188,19 @@ A Flex report counts as IBKR book verification when it is under 24 hours old:
 .\.venv\Scripts\python.exe ibkr_bridge.py --flex-verify --receipt <run folder>\ibkr_book.json
 ```
 
-Exit 0 = verified, 3 = not verified (the receipt's `reason` names why). Verified also
-needs the report's data to end within 4 days and an **Open Positions** section: without
-it the report cannot say what is held, so the book stays UNVERIFIED, never "empty".
+Exit 0 = verified, 3 = not verified (the receipt's `reason` names why). Every account
+statement in the report is checked on its own:
+
+- generated under 24 hours ago, and not after now (up to 5 minutes of IBKR clock skew);
+- data ending between 4 days ago and today (New York dates), with row dates inside that;
+- its own **Open Positions** section at Summary level: without it the report cannot say
+  what is held, so the book stays UNVERIFIED, never "empty"; a lot row whose instrument
+  has no Summary row, or a quantity or price that is not a finite number, also fails.
+
 One-time step: add **Open Positions** (Summary level) to the Activity Flex Query. The
-receipt leaves out account identifiers. `--flex` writes the same receipt to
-`~/.ibkr-flex-receipt.json` unless `--receipt` says otherwise.
+receipt leaves out account identifiers, the query name and other free text: it holds
+parsed dates, numbers, and symbols/currencies that match fixed patterns. `--flex` writes
+the same receipt to `~/.ibkr-flex-receipt.json` unless `--receipt` says otherwise.
 
 ---
 

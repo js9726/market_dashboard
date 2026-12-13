@@ -176,8 +176,8 @@ def _capture_header_problem(text: str, now: datetime) -> tuple[str | None, float
     if taken.tzinfo is None:
         return f"capture time {stamp[:40]!r} has no time zone", 0.0
     age_h = (now - taken).total_seconds() / 3600.0
-    if age_h < -5 / 60:
-        return f"capture time {stamp} is {-age_h:.1f} h in the future; check the clock", age_h
+    if age_h < 0:   # written by this PC's own browser clock: no skew to allow for
+        return f"capture time {stamp} is {-age_h * 60:.1f} min in the future; check the clock", age_h
     if age_h > THEMES_CAPTURE_MAX_AGE_HOURS:
         return f"was taken {age_h:.1f} h ago (limit {THEMES_CAPTURE_MAX_AGE_HOURS:g} h)", age_h
     return None, age_h

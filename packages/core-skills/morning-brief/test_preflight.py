@@ -169,6 +169,13 @@ class ThemesCaptureTests(unittest.TestCase):
         self.assertFalse(r["ok"])
         self.assertIn("30.0 h ago", r["detail"])
 
+    def test_capture_a_minute_in_the_future_fails(self):
+        # Codex round 3 #5: the header comes from this PC's own browser clock, so any
+        # future time is refused (the old five-minute tolerance is gone).
+        r = preflight.check_themes(self.capture(_capture_text(144, age_hours=-1 / 60)))
+        self.assertFalse(r["ok"])
+        self.assertIn("future", r["detail"])
+
     def test_future_capture_time_fails(self):
         r = preflight.check_themes(self.capture(_capture_text(144, age_hours=-2)))
         self.assertFalse(r["ok"])

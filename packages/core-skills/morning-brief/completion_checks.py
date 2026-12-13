@@ -156,6 +156,15 @@ def is_due(check: str, session_date: str) -> bool:
     return _session_day(session_date).weekday() in days
 
 
+def unrecorded_due_for(entries: list[dict], session_date: str) -> list[str]:
+    """Run-level checks owed in `session_date` that have no row in `entries` at all,
+    gated or not. Recomputed from CHECK_REGISTRY, so an older saved summary is read
+    under today's rules."""
+    seen = {e["check"] for e in entries if e.get("candidate") is None}
+    return [c for c, meta in CHECK_REGISTRY.items()
+            if not meta.get("per_candidate") and c not in seen and is_due(c, session_date)]
+
+
 def _session_day(session_date: str) -> date:
     """The calendar date of a session label; "2026-09-14-pm" is still 2026-09-14."""
     return date.fromisoformat(session_date[:10])
@@ -273,10 +282,7 @@ class CheckLedger:
     def unrecorded_due(self) -> list[str]:
         """Run-level checks owed this session that have no row at all, gated or not
         (a Monday without a trend radar shows up here, not as a blocker)."""
-        seen = {e["check"] for e in self.entries if e["candidate"] is None}
-        return [c for c, meta in CHECK_REGISTRY.items()
-                if not meta.get("per_candidate") and c not in seen
-                and is_due(c, self.session_date)]
+        return unrecorded_due_for(self.entries, self.session_date)
 
     def go_absence_reason(self, candidates: list[str]) -> dict:
         """Why is the GO list empty? The two reasons are not interchangeable.
@@ -325,21 +331,28 @@ class CheckLedger:
         """Surface repeated collection failures as defects rather than market caution.
 
         `history` is a list of prior ledger summaries (oldest or newest order does not
-        matter). A check that failed or was skipped in `threshold` or more runs
-        including this one is a workflow defect that needs fixing, not a caveat to
-        repeat.
+        matter). A check that failed, was skipped, or was owed and never recorded at all
+        in `threshold` or more runs including this one is a workflow defect that needs
+        fixing, not a caveat to repeat. "Never recorded" is recomputed from each run's
+        session date (a summary saved before `unrecorded_due` existed counts too); a
+        check that gates nothing, such as the trend radar, still counts here.
         """
         runs = list(history or []) + [self.summary()]
         counts: dict[str, int] = {}
         for run in runs:
-            bad = {e["check"] for e in run.get("entries", [])
-                   if e["status"] in (FAILED, NOT_ATTEMPTED)}
+            entries = run.get("entries", [])
+            bad = {e["check"] for e in entries if e["status"] in (FAILED, NOT_ATTEMPTED)}
+            if run.get("session_date"):
+                bad |= set(unrecorded_due_for(entries, run["session_date"]))
+            else:
+                bad |= {c for c in run.get("unrecorded_due", []) if c in CHECK_REGISTRY}
             for check in bad:
                 counts[check] = counts.get(check, 0) + 1
         return [
             {"check": check, "runs_affected": n,
              "message": (
-                 f"{CHECK_REGISTRY[check]['label']} has failed or been skipped in {n} "
+                 f"{CHECK_REGISTRY[check]['label']} has failed, been skipped or gone "
+                 f"unrecorded in {n} "
                  f"runs. Repeated collection failure is a workflow defect, not market "
                  f"caution — fix the collection path."
              )}

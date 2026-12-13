@@ -132,15 +132,26 @@ class TestWorkflowDefects(unittest.TestCase):
         prior = []
         for _ in range(3):
             p = CheckLedger("2026-09-10")
+            _every_run_check(p)
             p.record("chart_capture", FAILED, candidate="X", reason="blank canvas")
             prior.append(p.summary())
         now = CheckLedger("2026-09-14")
+        _every_run_check(now)
         now.record("chart_capture", FAILED, candidate="OKTA", reason="blank canvas")
         defects = now.workflow_defects(prior)
         self.assertEqual(len(defects), 1)
         self.assertEqual(defects[0]["check"], "chart_capture")
         self.assertEqual(defects[0]["runs_affected"], 4)
         self.assertIn("workflow defect, not market caution", defects[0]["message"])
+
+    def test_sparse_runs_count_their_unrecorded_checks(self):
+        prior = CheckLedger("2026-09-10")
+        prior.record("decisionpoint", COMPLETED, evidence="x")
+        now = CheckLedger("2026-09-11")
+        now.record("decisionpoint", COMPLETED, evidence="x")
+        checks = {d["check"] for d in now.workflow_defects([prior.summary()])}
+        self.assertIn("ibkr_verification", checks)       # never recorded in either run
+        self.assertNotIn("decisionpoint", checks)
 
     def test_single_failure_is_not_yet_a_defect(self):
         now = CheckLedger("2026-09-14")
@@ -224,6 +235,16 @@ def _complete_run(led, *, radar=True):
         led.record("trend_radar", COMPLETED, evidence="radar.json")
 
 
+def _every_run_check(led, *, radar=True):
+    """Every run-level check recorded completed (the trend radar only when asked)."""
+    from completion_checks import CHECK_REGISTRY
+    for check, meta in CHECK_REGISTRY.items():
+        if not meta.get("per_candidate") and check != "trend_radar":
+            led.record(check, COMPLETED, evidence=f"{check} receipt")
+    if radar:
+        led.record("trend_radar", COMPLETED, evidence="radar.json")
+
+
 class TestWeeklyTrendRadar(unittest.TestCase):
     """Jie, 2026-12-10: the trend radar runs on Mondays; other days it is not applicable."""
     MONDAY, FRIDAY = "2026-12-14", "2026-12-11"
@@ -251,6 +272,26 @@ class TestWeeklyTrendRadar(unittest.TestCase):
         self.assertTrue(led.gate(WORKFLOW_COMPLETE)["allowed"])
         self.assertIn("trend_radar", [d["check"] for d in
                                       led.workflow_defects(history=[led.summary()])])
+
+    def test_two_missed_mondays_are_a_defect_that_blocks_nothing(self):
+        # Codex round 3 #6: a Monday with no radar row at all must count as a miss.
+        last = CheckLedger("2026-12-07")
+        _every_run_check(last, radar=False)
+        old = last.summary()
+        old.pop("unrecorded_due")                     # a summary saved before the field existed
+        now = CheckLedger(self.MONDAY)
+        _every_run_check(now, radar=False)
+        defects = now.workflow_defects([old])
+        self.assertEqual([d["check"] for d in defects], ["trend_radar"])
+        self.assertEqual(defects[0]["runs_affected"], 2)
+        self.assertTrue(now.gate(WORKFLOW_COMPLETE)["allowed"])
+
+    def test_fridays_without_radar_are_no_defect(self):
+        prior = CheckLedger("2026-12-04")
+        _every_run_check(prior, radar=False)
+        now = CheckLedger(self.FRIDAY)
+        _every_run_check(now, radar=False)
+        self.assertEqual(now.workflow_defects([prior.summary()]), [])
 
     def test_unrecorded_radar_is_owed_on_monday_only_and_blocks_nothing(self):
         monday = CheckLedger(self.MONDAY)

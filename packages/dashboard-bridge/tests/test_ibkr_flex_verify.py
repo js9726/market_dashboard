@@ -59,7 +59,7 @@ class FlexVerificationTests(unittest.TestCase):
         self.assertFalse(r["positions_section"])
         self.assertEqual(r["positions"], [])
         self.assertIn("Open Positions", r["reason"])
-        self.assertIn("market_dashboard", r["reason"])
+        self.assertNotIn("market_dashboard", json.dumps(r))   # the query name is free text: never copied
 
     def test_report_older_than_a_day_fails(self):
         r = ibkr_bridge.flex_verification(flex_xml(when="20261210;015000"), now=NOW)
@@ -145,7 +145,7 @@ class FlexCoverageTests(unittest.TestCase):
     def test_row_without_numeric_position_fails(self):
         r = ibkr_bridge.flex_verification(report(statement(rows=row(qty=""))), now=NOW)
         self.assertFalse(r["verified"])
-        self.assertIn("numeric position", r["reason"])
+        self.assertIn("finite position", r["reason"])
 
     def test_row_dated_after_its_statement_fails(self):
         r = ibkr_bridge.flex_verification(
@@ -169,6 +169,106 @@ class FlexCoverageTests(unittest.TestCase):
         r = ibkr_bridge.flex_verification(flex_xml(when="20261210;020000"), now=NOW)
         self.assertFalse(r["verified"])
         self.assertIn("under 24 h", r["reason"])
+
+
+def stmt_at(when, to_date="20261210", rows=None, from_date=None, acct="U0000000"):
+    body = "" if rows is None else f"<OpenPositions>{rows}</OpenPositions>"
+    return (f'<FlexStatement accountId="{acct}" fromDate="{from_date or to_date}" toDate="{to_date}" '
+            f'period="LastBusinessDay" whenGenerated="{when}">{body}</FlexStatement>')
+
+
+def row_attrs(**attrs):
+    base = {"accountId": "U0000000", "symbol": "RBRK", "assetCategory": "STK", "position": "40",
+            "markPrice": "1", "costBasisPrice": "1", "currency": "USD", "levelOfDetail": "SUMMARY"}
+    base.update(attrs)
+    return "<OpenPosition " + " ".join(f'{k}="{v}"' for k, v in base.items()) + "/>"
+
+
+class FlexBoundsTests(unittest.TestCase):
+    """Codex round 3: every statement's time and dates bounded; finite numbers; lot rows
+    covered by a Summary row; no free text in the receipt."""
+
+    def verify(self, *statements, query_name="market_dashboard"):
+        root = ET.fromstring(f'<FlexQueryResponse queryName="{query_name}" type="AF">'
+                             f'<FlexStatements>{"".join(statements)}</FlexStatements></FlexQueryResponse>')
+        return ibkr_bridge.flex_verification(root, now=NOW)
+
+    def test_future_generation_in_a_second_statement_fails(self):
+        r = self.verify(stmt_at("20261211;015907", rows=row()), stmt_at("20261211;040000", rows=row("NVDA")))
+        self.assertFalse(r["verified"])
+        self.assertIn("statement 2 of 2", r["reason"])
+        self.assertIn("future", r["reason"])
+
+    def test_generation_within_clock_skew_passes(self):
+        r = self.verify(stmt_at("20261211;020300", rows=row()))      # 3 min ahead of NOW
+        self.assertTrue(r["verified"], r["reason"])
+
+    def test_generation_beyond_clock_skew_fails(self):
+        r = self.verify(stmt_at("20261211;020600", rows=row()))      # 6 min ahead of NOW
+        self.assertFalse(r["verified"])
+        self.assertIn("future", r["reason"])
+
+    def test_age_is_the_oldest_statements(self):
+        r = self.verify(stmt_at("20261211;015907", rows=row()), stmt_at("20261210;090000", rows=row("NVDA")))
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual(r["age_hours"], max(r["statement_age_hours"]))
+
+    def test_statement_dated_after_today_fails(self):
+        r = self.verify(stmt_at("20261211;015907", to_date="20261212", rows=row()))
+        self.assertFalse(r["verified"])
+        self.assertIn("after today", r["reason"])
+
+    def test_statement_starting_after_it_ends_fails(self):
+        r = self.verify(stmt_at("20261211;015907", from_date="20261211", rows=row()))
+        self.assertFalse(r["verified"])
+        self.assertIn("after its end", r["reason"])
+
+    def test_row_dated_before_the_window_fails(self):
+        r = self.verify(stmt_at("20261211;015907", rows=row(report_date="20261201")))
+        self.assertFalse(r["verified"])
+        self.assertIn("outside the statement window", r["reason"])
+
+    def test_nonfinite_quantities_and_prices_fail(self):
+        for attrs in ({"position": "NaN"}, {"position": "inf"}, {"position": "-Infinity"},
+                      {"markPrice": "nan"}, {"costBasisPrice": "Infinity"}):
+            with self.subTest(attrs=attrs):
+                r = self.verify(stmt_at("20261211;015907", rows=row_attrs(**attrs)))
+                self.assertFalse(r["verified"])
+                json.dumps(r, allow_nan=False)   # the receipt itself stays valid JSON
+
+    def test_lot_row_without_its_summary_row_fails(self):
+        rows = row("RBRK") + row("NVDA", detail="LOT")
+        r = self.verify(stmt_at("20261211;015907", rows=rows))
+        self.assertFalse(r["verified"])
+        self.assertIn("no Summary row", r["reason"])
+
+    def test_lot_rows_matched_by_conid(self):
+        rows = row_attrs(conid="111", symbol="BRK B") + row_attrs(conid="111", symbol="BRK B", levelOfDetail="LOT")
+        r = self.verify(stmt_at("20261211;015907", rows=rows))
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertEqual([p["symbol"] for p in r["positions"]], ["BRK B"])
+
+    def test_summary_in_another_statement_does_not_cover_a_lot_row(self):
+        r = self.verify(stmt_at("20261211;015907", rows=row("NVDA")),
+                        stmt_at("20261211;015907", rows=row("RBRK") + row("NVDA", detail="LOT"), acct="U0000001"))
+        self.assertFalse(r["verified"])
+        self.assertIn("statement 2", r["reason"])
+
+    def test_free_text_never_reaches_the_receipt(self):
+        secret = "U7654321"
+        for statements in ((stmt_at("20261211;015907", rows=row()),),
+                           (stmt_at("20261211;015907"),),                       # no section: fail path
+                           (stmt_at("20261211;015907", rows=row(symbol=f"{secret}!")),)):
+            r = self.verify(*statements, query_name=f"book {secret}")
+            self.assertNotIn(secret, json.dumps(r))
+        root = ET.fromstring('<FlexQueryResponse queryName="x" type="AF"><FlexStatements>'
+                             f'<FlexStatement accountId="{secret}" fromDate="20261210" toDate="20261210" '
+                             f'period="custom {secret}" whenGenerated="20261211;015907"><OpenPositions/></FlexStatement>'
+                             '</FlexStatements></FlexQueryResponse>')
+        r = ibkr_bridge.flex_verification(root, now=NOW)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertIsNone(r["period"])
+        self.assertNotIn(secret, json.dumps(r))
 
 
 class FlexPrivacyTests(unittest.TestCase):

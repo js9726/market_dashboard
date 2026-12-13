@@ -34,6 +34,7 @@ import datetime
 import json
 import logging
 import logging.handlers
+import math
 import re
 import signal
 import sys
@@ -487,6 +488,9 @@ FLEX_MAX_AGE_HOURS = 24.0
 # A report whose data ends more than this many calendar days ago describes an old book,
 # however recently it was generated (long weekends + one holiday fit inside four days).
 FLEX_MAX_DATA_LAG_DAYS = 4
+# whenGenerated comes from IBKR's clock, not this PC's: a statement up to this many minutes
+# ahead of now is clock skew; further ahead is refused as a future-dated report.
+FLEX_CLOCK_SKEW_MINUTES = 5.0
 
 
 def _download_flex(ibkr_cfg: IBKRConfig):
@@ -568,34 +572,69 @@ def _num(v):
         return None
 
 
+def _finite(v) -> float | None:
+    """A finite float, or None (NaN and Infinity are not numbers here)."""
+    x = _num(v)
+    return x if x is not None and math.isfinite(x) else None
+
+
+# Receipt values copied from the Flex XML must match one of these; anything else (a query
+# name, free text that could carry an account identifier) is never copied.
+_SAFE_WORD = re.compile(r"^[A-Za-z0-9]{1,40}$")
+_SAFE_SYMBOL = re.compile(r"^[A-Za-z0-9 .\-/+&]{1,40}$")
+_SAFE_CATEGORY = re.compile(r"^[A-Z]{2,8}$")
+_SAFE_CURRENCY = re.compile(r"^[A-Z]{3}$")
+
+
+def _safe(raw, pattern: re.Pattern) -> str | None:
+    s = str(raw or "").strip()
+    return s if pattern.match(s) else None
+
+
+def _instrument_keys(a) -> set:
+    """Ways to recognise one instrument across Summary and lot rows of a statement."""
+    keys = set()
+    conid = str(a.get("conid") or "").strip()
+    if conid:
+        keys.add(("conid", conid))
+    symbol = str(a.get("symbol") or "").strip()
+    if symbol:
+        keys.add(("symbol", symbol, str(a.get("assetCategory") or "").strip()))
+    return keys
+
+
 def flex_verification(root, now: datetime.datetime | None = None,
                       max_age_hours: float = FLEX_MAX_AGE_HOURS) -> dict:
     """Does this Flex report verify the IBKR book? Returns the receipt; never raises.
 
     Verified needs all of these, for EVERY FlexStatement (one per account):
 
-    - generated strictly under ``max_age_hours`` ago;
-    - data ending no more than FLEX_MAX_DATA_LAG_DAYS ago;
+    - generated under ``max_age_hours`` ago and not after now (FLEX_CLOCK_SKEW_MINUTES of
+      IBKR-versus-PC clock skew allowed);
+    - data ending between FLEX_MAX_DATA_LAG_DAYS ago and today (New York dates);
     - its own Open Positions section (one account's section never covers another);
-    - that section at Summary level: a book of LOT rows only, or rows without a symbol
-      and a numeric position, is unreadable, not empty;
-    - every row that carries a reportDate dated no later than the statement and inside
-      the lag limit.
+    - that section at Summary level: a book of LOT rows only, a lot row whose instrument
+      has no Summary row, or a row without a readable symbol and a finite position is
+      unreadable, not empty; prices, where given, are finite;
+    - every row that carries a reportDate dated inside the statement window.
 
     Without its section an account says nothing about what it holds, so the book stays
-    UNVERIFIED - an absent section is never "no positions". Account identifiers are
-    left out of the receipt on purpose.
+    UNVERIFIED - an absent section is never "no positions". Account identifiers, the query
+    name and other free text are left out of the receipt on purpose: values copied from
+    the XML are parsed dates, numbers, or strings matching a fixed pattern.
     """
     now = now or datetime.datetime.now(datetime.timezone.utc)
     statements = list(root.iter("FlexStatement"))
     receipt: dict[str, Any] = {
         "source": "ibkr_flex",
         "checked_at": now.isoformat(timespec="seconds"),
-        "query_name": root.attrib.get("queryName"),
-        "query_type": root.attrib.get("type"),
+        "query_type": _safe(root.attrib.get("type"), _SAFE_WORD),
         "statements": len(statements),
         "max_age_hours": max_age_hours,
+        "clock_skew_allowance_minutes": FLEX_CLOCK_SKEW_MINUTES,
+        "max_data_lag_days": FLEX_MAX_DATA_LAG_DAYS,
         "account_ids_omitted": True,
+        "free_text_omitted": True,
     }
 
     def fail(reason: str) -> dict:
@@ -605,88 +644,122 @@ def flex_verification(root, now: datetime.datetime | None = None,
     if not statements:
         return fail("Flex response has no FlexStatement (query returned no account data)")
 
-    generated = [_flex_when_generated(s.attrib.get("whenGenerated")) for s in statements]
-    to_dates = [s.attrib.get("toDate") for s in statements]
-    sections = sorted({child.tag for s in statements for child in s})
     with_section = [s.find("OpenPositions") is not None for s in statements]
+    tags = {_safe(child.tag, _SAFE_WORD) for s in statements for child in s}
+    first_from = _flex_date(statements[0].attrib.get("fromDate"))
     receipt.update(
-        period=statements[0].attrib.get("period"),
-        from_date=statements[0].attrib.get("fromDate"),
-        to_date=min((d for d in to_dates if d), default=None),
-        when_generated_raw=[s.attrib.get("whenGenerated") for s in statements],
-        sections=sections,
+        period=_safe(statements[0].attrib.get("period"), _SAFE_WORD),
+        from_date=first_from.strftime("%Y%m%d") if first_from else None,
+        sections=sorted(t for t in tags if t),
         positions_section=all(with_section),
         statements_with_positions_section=sum(with_section),
         positions=[],
         trades_in_period=sum(1 for s in statements for _ in s.iter("Trade")),
     )
 
+    k = len(statements)
+    generated = [_flex_when_generated(s.attrib.get("whenGenerated")) for s in statements]
     if any(g is None for g in generated):
         return fail("whenGenerated missing or unreadable, so the report's age is unknown")
+    ages = [(now - g).total_seconds() / 3600.0 for g in generated]
     oldest = min(generated)
-    age_h = (now - oldest).total_seconds() / 3600.0
-    receipt.update(generated_at_utc=oldest.isoformat(timespec="seconds"), age_hours=round(age_h, 2))
-    if age_h >= max_age_hours:  # "under a day old" (Jie): exactly 24 h is not under
-        return fail(f"Flex report is {age_h:.1f} h old (must be under {max_age_hours:g} h)")
-    if age_h < -1.0:
-        return fail(f"Flex report is dated {-age_h:.1f} h in the future; check the clock")
+    receipt.update(generated_at_utc=oldest.isoformat(timespec="seconds"),
+                   age_hours=round(max(ages), 2),
+                   statement_generated_at_utc=[g.isoformat(timespec="seconds") for g in generated],
+                   statement_age_hours=[round(a, 2) for a in ages])
+    for n, a in enumerate(ages, 1):
+        if a < -FLEX_CLOCK_SKEW_MINUTES / 60.0:
+            return fail(f"statement {n} of {k} is dated {-a * 60:.0f} min in the future "
+                        f"(clock skew allowance {FLEX_CLOCK_SKEW_MINUTES:g} min); check the clock")
+        if a >= max_age_hours:  # "under a day old" (Jie): exactly 24 h is not under
+            return fail(f"statement {n} of {k} is {a:.1f} h old (must be under {max_age_hours:g} h)")
+    age_h = max(ages)
 
     today_ny = now.astimezone(FLEX_TZ).date()
+    earliest = today_ny - datetime.timedelta(days=FLEX_MAX_DATA_LAG_DAYS)
     stmt_dates = []
-    for n, raw in enumerate(to_dates, 1):
-        d = _flex_date(raw)
+    for n, s in enumerate(statements, 1):
+        d = _flex_date(s.attrib.get("toDate"))
         if d is None:
-            return fail(f"statement {n} of {len(statements)} has no readable toDate, "
+            return fail(f"statement {n} of {k} has no readable toDate, "
                         "so its data's as-of date is unknown")
+        if d > today_ny:
+            return fail(f"statement {n} of {k} has data to {d.isoformat()}, after today "
+                        f"({today_ny.isoformat()}, New York)")
+        if d < earliest:
+            return fail(f"statement {n} of {k}: report data ends {d.isoformat()}, "
+                        f"{(today_ny - d).days} days ago (limit {FLEX_MAX_DATA_LAG_DAYS})")
+        f = _flex_date(s.attrib.get("fromDate"))
+        if f is not None and f > d:
+            return fail(f"statement {n} of {k} starts {f.isoformat()}, after its end {d.isoformat()}")
         stmt_dates.append(d)
     to_date = min(stmt_dates)
-    lag = (today_ny - to_date).days
-    receipt.update(to_date=to_date.strftime("%Y%m%d"), data_lag_days=lag)
-    if lag > FLEX_MAX_DATA_LAG_DAYS:
-        return fail(f"report data ends {to_date.isoformat()}, {lag} days ago "
-                    f"(limit {FLEX_MAX_DATA_LAG_DAYS})")
+    receipt.update(to_date=to_date.strftime("%Y%m%d"), data_lag_days=(today_ny - to_date).days)
 
     if not any(with_section):
         return fail(
             "fresh Flex report, but the query has no Open Positions section, so it cannot "
-            "show what is held. Jie: add 'Open Positions' to Flex Query "
-            f"'{receipt['query_name']}' (Client Portal > Performance & Reports > Flex Queries)")
+            "show what is held. Jie: add 'Open Positions' (Summary) to the bridge's Flex "
+            "query (Client Portal > Performance & Reports > Flex Queries)")
     if not all(with_section):
         return fail(
-            f"only {sum(with_section)} of {len(statements)} account statements carry an Open "
+            f"only {sum(with_section)} of {k} account statements carry an Open "
             "Positions section; an account without one is unverified, not empty")
 
     positions = []
     for n, (s, stmt_date) in enumerate(zip(statements, stmt_dates), 1):
-        rows = list(s.find("OpenPositions").iter("OpenPosition"))
-        summary = [p.attrib for p in rows
-                   if p.attrib.get("levelOfDetail") in (None, "", "SUMMARY")]
+        rows = [p.attrib for p in s.find("OpenPositions").iter("OpenPosition")]
+        summary = [a for a in rows if a.get("levelOfDetail") in (None, "", "SUMMARY")]
+        detail = [a for a in rows if a.get("levelOfDetail") not in (None, "", "SUMMARY")]
         if rows and not summary:
             return fail(
                 f"statement {n}'s Open Positions has only LOT rows; set the section's level "
                 "of detail to Summary (a lot-only book cannot be read as positions)")
+        covered = set()
         for a in summary:
-            qty = _num(a.get("position"))
-            if not a.get("symbol") or qty is None:
-                return fail(f"statement {n} has an Open Positions row without a symbol and a "
-                            "numeric position")
+            covered |= _instrument_keys(a)
+        uncovered = [a for a in detail if not (_instrument_keys(a) & covered)]
+        if uncovered:
+            return fail(f"statement {n} has {len(uncovered)} lot row(s) whose instrument has no "
+                        "Summary row; that position would be missing from the book")
+        for a in summary:
+            qty = _finite(a.get("position"))
+            symbol = _safe(a.get("symbol"), _SAFE_SYMBOL)
+            if not symbol or qty is None:
+                return fail(f"statement {n} has an Open Positions row without a readable symbol "
+                            "and a finite position")
+            prices = {}
+            for key, attr in (("mark_price", "markPrice"), ("cost_basis_price", "costBasisPrice")):
+                raw = a.get(attr)
+                if raw in (None, ""):
+                    prices[key] = None
+                    continue
+                prices[key] = _finite(raw)
+                if prices[key] is None:
+                    return fail(f"statement {n} has an Open Positions row whose {attr} is not "
+                                "a finite number")
+            category, currency = a.get("assetCategory"), a.get("currency")
+            if category not in (None, "") and _safe(category, _SAFE_CATEGORY) is None:
+                return fail(f"statement {n} has an Open Positions row with an unreadable asset category")
+            if currency not in (None, "") and _safe(currency, _SAFE_CURRENCY) is None:
+                return fail(f"statement {n} has an Open Positions row with an unreadable currency")
             if a.get("reportDate"):
                 rd = _flex_date(a.get("reportDate"))
-                if rd is None or rd > stmt_date or (today_ny - rd).days > FLEX_MAX_DATA_LAG_DAYS:
-                    return fail(f"statement {n} has an Open Positions row dated "
-                                f"{a.get('reportDate')!r}, outside the statement window")
+                if rd is None or rd > stmt_date or rd < earliest:
+                    return fail(f"statement {n} has an Open Positions row dated outside the "
+                                f"statement window ({earliest.isoformat()} to {stmt_date.isoformat()})")
             positions.append({
-                "symbol": a.get("symbol"),
-                "asset_category": a.get("assetCategory"),
+                "symbol": symbol,
+                "asset_category": _safe(category, _SAFE_CATEGORY),
                 "quantity": qty,
-                "mark_price": _num(a.get("markPrice")),
-                "cost_basis_price": _num(a.get("costBasisPrice")),
-                "currency": a.get("currency"),
+                "mark_price": prices["mark_price"],
+                "cost_basis_price": prices["cost_basis_price"],
+                "currency": _safe(currency, _SAFE_CURRENCY),
             })
-    receipt["positions"] = sorted(positions, key=lambda p: str(p["symbol"]))
+    receipt["positions"] = sorted(positions, key=lambda p: p["symbol"])
     receipt.update(verified=True,
                    reason=f"Flex report {age_h:.1f} h old, data to {to_date.isoformat()}, "
-                          f"{len(statements)} statement(s), {len(positions)} open position(s)")
+                          f"{k} statement(s), {len(positions)} open position(s)")
     return receipt
 
 
