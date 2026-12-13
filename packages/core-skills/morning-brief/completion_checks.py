@@ -165,6 +165,17 @@ def unrecorded_due_for(entries: list[dict], session_date: str) -> list[str]:
             if not meta.get("per_candidate") and c not in seen and is_due(c, session_date)]
 
 
+def _readable_session_date(raw) -> str | None:
+    """A saved run's session label if its first ten characters are a date, else None."""
+    if not isinstance(raw, str):
+        return None
+    try:
+        date.fromisoformat(raw[:10])
+    except ValueError:
+        return None
+    return raw
+
+
 def _session_day(session_date: str) -> date:
     """The calendar date of a session label; "2026-09-14-pm" is still 2026-09-14."""
     return date.fromisoformat(session_date[:10])
@@ -333,19 +344,27 @@ class CheckLedger:
         `history` is a list of prior ledger summaries (oldest or newest order does not
         matter). A check that failed, was skipped, or was owed and never recorded at all
         in `threshold` or more runs including this one is a workflow defect that needs
-        fixing, not a caveat to repeat. "Never recorded" is recomputed from each run's
-        session date (a summary saved before `unrecorded_due` existed counts too); a
-        check that gates nothing, such as the trend radar, still counts here.
+        fixing, not a caveat to repeat. Only runs in which the check was owed count:
+        each run's session date decides that under today's schedule, for explicit
+        failed or skipped rows and for missing rows alike (a summary saved before
+        `unrecorded_due` existed counts too). A run with no readable session date
+        cannot say whether a weekly check such as the trend radar was owed, so its
+        weekly checks are left out; checks owed every day still count. A check that
+        gates nothing, such as the trend radar, still counts here.
         """
         runs = list(history or []) + [self.summary()]
         counts: dict[str, int] = {}
         for run in runs:
             entries = run.get("entries", [])
             bad = {e["check"] for e in entries if e["status"] in (FAILED, NOT_ATTEMPTED)}
-            if run.get("session_date"):
-                bad |= set(unrecorded_due_for(entries, run["session_date"]))
+            session_date = _readable_session_date(run.get("session_date"))
+            if session_date:
+                bad = {c for c in bad if c not in CHECK_REGISTRY or is_due(c, session_date)}
+                bad |= set(unrecorded_due_for(entries, session_date))
             else:
-                bad |= {c for c in run.get("unrecorded_due", []) if c in CHECK_REGISTRY}
+                bad = {c for c in bad if not CHECK_REGISTRY.get(c, {}).get("due_weekdays")}
+                bad |= {c for c in run.get("unrecorded_due", [])
+                        if c in CHECK_REGISTRY and not CHECK_REGISTRY[c].get("due_weekdays")}
             for check in bad:
                 counts[check] = counts.get(check, 0) + 1
         return [

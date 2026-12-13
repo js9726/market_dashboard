@@ -192,14 +192,19 @@ Exit 0 = verified, 3 = not verified (the receipt's `reason` names why). Every ac
 statement in the report is checked on its own:
 
 - generated under 24 hours ago, and not after now (up to 5 minutes of IBKR clock skew);
-- data ending between 4 days ago and today (New York dates), with row dates inside that;
+- data ending between 4 days ago and today (New York dates), with every position row's
+  date (Summary and lot rows alike) inside that;
 - its own **Open Positions** section at Summary level: without it the report cannot say
-  what is held, so the book stays UNVERIFIED, never "empty"; a lot row whose instrument
-  has no Summary row, or a quantity or price that is not a finite number, also fails.
+  what is held, so the book stays UNVERIFIED, never "empty". A lot row fails unless a
+  Summary row of the same contract covers it (same conid; symbol and asset category
+  only when a row has no conid), and so does a quantity or price that is not finite.
 
 One-time step: add **Open Positions** (Summary level) to the Activity Flex Query. The
-receipt leaves out account identifiers, the query name and other free text: it holds
-parsed dates, numbers, and symbols/currencies that match fixed patterns. `--flex` writes
+receipt leaves out account identifiers, the query name and other free text. Query type,
+period and section names are copied only when they are on fixed lists; symbols,
+categories and currencies must match fixed patterns. A receipt in which one of the
+report's own account identifiers or aliases, or any account-shaped string (such as
+U1234567), still appears is withheld and the book stays UNVERIFIED. `--flex` writes
 the same receipt to `~/.ibkr-flex-receipt.json` unless `--receipt` says otherwise.
 
 ---

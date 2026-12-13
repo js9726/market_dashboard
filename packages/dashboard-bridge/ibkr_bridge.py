@@ -578,12 +578,30 @@ def _finite(v) -> float | None:
     return x if x is not None and math.isfinite(x) else None
 
 
-# Receipt values copied from the Flex XML must match one of these; anything else (a query
-# name, free text that could carry an account identifier) is never copied.
-_SAFE_WORD = re.compile(r"^[A-Za-z0-9]{1,40}$")
+# Receipt metadata copied from the Flex XML comes from fixed lists; anything else (a query
+# name, a custom period, free text that could carry an account identifier) is withheld.
+FLEX_QUERY_TYPES = frozenset({"AF", "TCF"})
+FLEX_PERIODS = frozenset({
+    "Today", "LastBusinessDay", "LastWeek", "LastMonth", "LastQuarter", "LastYear",
+    "Last7CalendarDays", "Last30CalendarDays", "Last90CalendarDays", "Last365CalendarDays",
+    "WeekToDate", "MonthToDate", "QuarterToDate", "YearToDate",
+})
+FLEX_SECTIONS = frozenset({
+    "AccountInformation", "ChangeInNAV", "EquitySummaryInBase", "CashReport", "OpenPositions",
+    "Trades", "TradeConfirms", "Transfers", "CashTransactions", "CorporateActions",
+    "InterestAccruals", "OpenDividendAccruals", "ChangeInDividendAccruals",
+    "MTMPerformanceSummaryInBase", "FIFOPerformanceSummaryInBase", "SecuritiesInfo",
+    "ConversionRates", "OptionEAE", "PriorPeriodPositions", "NetStockPositionSummary",
+    "StmtFunds", "UnbundledCommissionDetails", "ChangeInPositionValues", "ComplexPositions",
+    "SalesTaxes", "TransactionTaxes", "FxPositions", "UnsettledTransfers", "SLBActivities",
+    "TierInterestDetails", "HardToBorrowDetails", "RoutingCommissions",
+})
+# Position fields keep their own patterns (the book needs its symbols), and every retained
+# string is also checked against the report's own account identifiers and their shape.
 _SAFE_SYMBOL = re.compile(r"^[A-Za-z0-9 .\-/+&]{1,40}$")
 _SAFE_CATEGORY = re.compile(r"^[A-Z]{2,8}$")
 _SAFE_CURRENCY = re.compile(r"^[A-Z]{3}$")
+_ACCOUNT_SHAPE = re.compile(r"\b[A-Z]{1,3}\d{5,9}\b")
 
 
 def _safe(raw, pattern: re.Pattern) -> str | None:
@@ -591,16 +609,36 @@ def _safe(raw, pattern: re.Pattern) -> str | None:
     return s if pattern.match(s) else None
 
 
-def _instrument_keys(a) -> set:
-    """Ways to recognise one instrument across Summary and lot rows of a statement."""
-    keys = set()
-    conid = str(a.get("conid") or "").strip()
-    if conid:
-        keys.add(("conid", conid))
-    symbol = str(a.get("symbol") or "").strip()
-    if symbol:
-        keys.add(("symbol", symbol, str(a.get("assetCategory") or "").strip()))
-    return keys
+def _listed(raw, allowed: frozenset) -> str | None:
+    s = str(raw or "").strip()
+    return s if s in allowed else None
+
+
+def _account_strings(root) -> set:
+    """Every account identifier or alias the report carries, to keep out of the receipt."""
+    out = set()
+    for el in root.iter():
+        for k, v in el.attrib.items():
+            if k in ("accountId", "acctAlias", "account", "accountAlias") and str(v).strip():
+                out.add(str(v).strip())
+    return out
+
+
+def _covers(summary: list, detail) -> bool:
+    """Is lot/detail row `detail` the same instrument as some Summary row? Contract IDs
+    decide when both rows carry one (a different conid is a different contract); symbol +
+    asset category is the fallback only when either side lacks a conid."""
+    conid = str(detail.get("conid") or "").strip()
+    key = (str(detail.get("symbol") or "").strip(), str(detail.get("assetCategory") or "").strip())
+    for a in summary:
+        sc = str(a.get("conid") or "").strip()
+        if conid and sc:
+            if conid == sc:
+                return True
+            continue
+        if key[0] and key == (str(a.get("symbol") or "").strip(), str(a.get("assetCategory") or "").strip()):
+            return True
+    return False
 
 
 def flex_verification(root, now: datetime.datetime | None = None,
@@ -620,15 +658,16 @@ def flex_verification(root, now: datetime.datetime | None = None,
 
     Without its section an account says nothing about what it holds, so the book stays
     UNVERIFIED - an absent section is never "no positions". Account identifiers, the query
-    name and other free text are left out of the receipt on purpose: values copied from
-    the XML are parsed dates, numbers, or strings matching a fixed pattern.
+    name and other free text are left out of the receipt on purpose: metadata comes from
+    fixed lists, position fields match fixed patterns, and a receipt in which any of the
+    report's account identifiers (or an account-shaped string) still appears is withheld.
     """
     now = now or datetime.datetime.now(datetime.timezone.utc)
     statements = list(root.iter("FlexStatement"))
     receipt: dict[str, Any] = {
         "source": "ibkr_flex",
         "checked_at": now.isoformat(timespec="seconds"),
-        "query_type": _safe(root.attrib.get("type"), _SAFE_WORD),
+        "query_type": _listed(root.attrib.get("type"), FLEX_QUERY_TYPES),
         "statements": len(statements),
         "max_age_hours": max_age_hours,
         "clock_skew_allowance_minutes": FLEX_CLOCK_SKEW_MINUTES,
@@ -637,20 +676,35 @@ def flex_verification(root, now: datetime.datetime | None = None,
         "free_text_omitted": True,
     }
 
+    account_strings = _account_strings(root)
+
+    def scrubbed(rec: dict) -> dict:
+        """Last guard: no account identifier or account-shaped string in any retained
+        value. A hit withholds the whole receipt rather than redacting around it."""
+        text = json.dumps(rec, default=str)
+        if any(re.search(rf"(?<![A-Za-z0-9]){re.escape(a)}(?![A-Za-z0-9])", text)
+               for a in account_strings) or _ACCOUNT_SHAPE.search(text):
+            return {"source": "ibkr_flex", "checked_at": rec["checked_at"], "verified": False,
+                    "reason": "an account identifier appeared in a field copied from the report; "
+                              "receipt withheld",
+                    "account_ids_omitted": True, "free_text_omitted": True, "positions": []}
+        return rec
+
     def fail(reason: str) -> dict:
         receipt.update(verified=False, reason=reason)
-        return receipt
+        return scrubbed(receipt)
 
     if not statements:
         return fail("Flex response has no FlexStatement (query returned no account data)")
 
     with_section = [s.find("OpenPositions") is not None for s in statements]
-    tags = {_safe(child.tag, _SAFE_WORD) for s in statements for child in s}
+    tags = {str(child.tag) for s in statements for child in s}
     first_from = _flex_date(statements[0].attrib.get("fromDate"))
     receipt.update(
-        period=_safe(statements[0].attrib.get("period"), _SAFE_WORD),
+        period=_listed(statements[0].attrib.get("period"), FLEX_PERIODS),
         from_date=first_from.strftime("%Y%m%d") if first_from else None,
-        sections=sorted(t for t in tags if t),
+        sections=sorted(tags & FLEX_SECTIONS),
+        other_sections=len(tags - FLEX_SECTIONS),
         positions_section=all(with_section),
         statements_with_positions_section=sum(with_section),
         positions=[],
@@ -709,16 +763,19 @@ def flex_verification(root, now: datetime.datetime | None = None,
     positions = []
     for n, (s, stmt_date) in enumerate(zip(statements, stmt_dates), 1):
         rows = [p.attrib for p in s.find("OpenPositions").iter("OpenPosition")]
+        for a in rows:   # every row, Summary or lot, inside the statement window
+            if a.get("reportDate"):
+                rd = _flex_date(a.get("reportDate"))
+                if rd is None or rd > stmt_date or rd < earliest:
+                    return fail(f"statement {n} has an Open Positions row dated outside the "
+                                f"statement window ({earliest.isoformat()} to {stmt_date.isoformat()})")
         summary = [a for a in rows if a.get("levelOfDetail") in (None, "", "SUMMARY")]
         detail = [a for a in rows if a.get("levelOfDetail") not in (None, "", "SUMMARY")]
         if rows and not summary:
             return fail(
                 f"statement {n}'s Open Positions has only LOT rows; set the section's level "
                 "of detail to Summary (a lot-only book cannot be read as positions)")
-        covered = set()
-        for a in summary:
-            covered |= _instrument_keys(a)
-        uncovered = [a for a in detail if not (_instrument_keys(a) & covered)]
+        uncovered = [a for a in detail if not _covers(summary, a)]
         if uncovered:
             return fail(f"statement {n} has {len(uncovered)} lot row(s) whose instrument has no "
                         "Summary row; that position would be missing from the book")
@@ -728,6 +785,9 @@ def flex_verification(root, now: datetime.datetime | None = None,
             if not symbol or qty is None:
                 return fail(f"statement {n} has an Open Positions row without a readable symbol "
                             "and a finite position")
+            if symbol in account_strings or _ACCOUNT_SHAPE.search(symbol):
+                return fail(f"statement {n} has an Open Positions row whose symbol looks like an "
+                            "account identifier")
             prices = {}
             for key, attr in (("mark_price", "markPrice"), ("cost_basis_price", "costBasisPrice")):
                 raw = a.get(attr)
@@ -743,11 +803,6 @@ def flex_verification(root, now: datetime.datetime | None = None,
                 return fail(f"statement {n} has an Open Positions row with an unreadable asset category")
             if currency not in (None, "") and _safe(currency, _SAFE_CURRENCY) is None:
                 return fail(f"statement {n} has an Open Positions row with an unreadable currency")
-            if a.get("reportDate"):
-                rd = _flex_date(a.get("reportDate"))
-                if rd is None or rd > stmt_date or rd < earliest:
-                    return fail(f"statement {n} has an Open Positions row dated outside the "
-                                f"statement window ({earliest.isoformat()} to {stmt_date.isoformat()})")
             positions.append({
                 "symbol": symbol,
                 "asset_category": _safe(category, _SAFE_CATEGORY),
@@ -760,7 +815,7 @@ def flex_verification(root, now: datetime.datetime | None = None,
     receipt.update(verified=True,
                    reason=f"Flex report {age_h:.1f} h old, data to {to_date.isoformat()}, "
                           f"{k} statement(s), {len(positions)} open position(s)")
-    return receipt
+    return scrubbed(receipt)
 
 
 def _flex_date(raw: str | None) -> datetime.date | None:

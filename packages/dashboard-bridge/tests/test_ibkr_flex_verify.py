@@ -271,6 +271,68 @@ class FlexBoundsTests(unittest.TestCase):
         self.assertNotIn(secret, json.dumps(r))
 
 
+class FlexRound4Tests(unittest.TestCase):
+    """Codex round 4: contract IDs decide coverage, metadata comes from fixed lists, the
+    report's own account identifiers never reach the receipt, every row is dated."""
+
+    def verify_xml(self, xml):
+        return ibkr_bridge.flex_verification(ET.fromstring(xml), now=NOW)
+
+    def wrap(self, *statements, qtype="AF"):
+        return (f'<FlexQueryResponse queryName="q" type="{qtype}"><FlexStatements>'
+                f'{"".join(statements)}</FlexStatements></FlexQueryResponse>')
+
+    def test_lot_row_of_another_contract_is_not_covered(self):
+        rows = row_attrs(conid="111", symbol="XYZ") + row_attrs(conid="222", symbol="XYZ", levelOfDetail="LOT")
+        r = self.verify_xml(self.wrap(stmt_at("20261211;015907", rows=rows)))
+        self.assertFalse(r["verified"])
+        self.assertIn("no Summary row", r["reason"])
+
+    def test_symbol_fallback_only_when_a_conid_is_missing(self):
+        rows = row_attrs(conid="111", symbol="XYZ") + row_attrs(symbol="XYZ", levelOfDetail="LOT")
+        r = self.verify_xml(self.wrap(stmt_at("20261211;015907", rows=rows)))
+        self.assertTrue(r["verified"], r["reason"])
+
+    def test_lot_row_dated_after_the_statement_fails(self):
+        rows = row() + row(detail="LOT", report_date="20261220")
+        r = self.verify_xml(self.wrap(stmt_at("20261211;015907", rows=rows)))
+        self.assertFalse(r["verified"])
+        self.assertIn("outside the statement window", r["reason"])
+
+    def test_bare_account_id_in_any_copied_field_never_reaches_the_receipt(self):
+        secret = "U7654321"
+        cases = {
+            "query type": self.wrap(stmt_at("20261211;015907", rows=row()), qtype=secret),
+            "period": self.wrap(stmt_at("20261211;015907", rows=row()).replace(
+                'period="LastBusinessDay"', f'period="{secret}"')),
+            "section": self.wrap(stmt_at("20261211;015907", rows=row()).replace(
+                "</FlexStatement>", f"<{secret}/></FlexStatement>")),
+            "symbol": self.wrap(stmt_at("20261211;015907", rows=row(symbol=secret))),
+        }
+        for name, xml in cases.items():
+            with self.subTest(field=name):
+                r = self.verify_xml(xml)
+                self.assertNotIn(secret, json.dumps(r))
+                self.assertTrue(r["account_ids_omitted"])
+        self.assertFalse(self.verify_xml(cases["symbol"])["verified"])
+        self.assertTrue(self.verify_xml(cases["section"])["verified"])
+
+    def test_account_alias_in_a_symbol_fails_closed(self):
+        xml = self.wrap(stmt_at("20261211;015907", rows=row_attrs(symbol="JIEMAIN", acctAlias="JIEMAIN")))
+        r = self.verify_xml(xml)
+        self.assertFalse(r["verified"])
+        self.assertNotIn("JIEMAIN", json.dumps(r))
+
+    def test_unlisted_metadata_is_withheld(self):
+        xml = self.wrap(stmt_at("20261211;015907", rows=row()).replace(
+            'period="LastBusinessDay"', 'period="Custom"'), qtype="Weird")
+        r = self.verify_xml(xml)
+        self.assertTrue(r["verified"], r["reason"])
+        self.assertIsNone(r["period"])
+        self.assertIsNone(r["query_type"])
+        self.assertEqual(r["sections"], ["OpenPositions"])
+
+
 class FlexPrivacyTests(unittest.TestCase):
     """Codex round 2: no query ID and no raw SDK text in logs or receipts."""
 

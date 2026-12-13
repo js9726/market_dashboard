@@ -293,6 +293,43 @@ class TestWeeklyTrendRadar(unittest.TestCase):
         _every_run_check(now, radar=False)
         self.assertEqual(now.workflow_defects([prior.summary()]), [])
 
+    def test_skipped_radar_on_days_it_is_not_owed_is_no_defect(self):
+        # Codex round 4 #4: old ledgers hold explicit not_attempted radar rows on every
+        # weekday; only the Mondays among them can count.
+        history = []
+        for day in ("2026-12-08", "2026-12-09", "2026-12-10"):     # Tue, Wed, Thu
+            led = CheckLedger(day)
+            _every_run_check(led, radar=False)
+            led.record("trend_radar", NOT_ATTEMPTED, reason="legacy run")
+            history.append(led.summary())
+        now = CheckLedger(self.FRIDAY)
+        _every_run_check(now, radar=False)
+        now.record("trend_radar", FAILED, reason="legacy run")
+        self.assertEqual(now.workflow_defects(history), [])
+
+    def test_explicit_monday_skips_still_count(self):
+        prior = CheckLedger("2026-12-07")
+        _every_run_check(prior, radar=False)
+        prior.record("trend_radar", NOT_ATTEMPTED, reason="sources down")
+        now = CheckLedger(self.MONDAY)
+        _every_run_check(now, radar=False)
+        now.record("trend_radar", FAILED, reason="sources down")
+        defects = now.workflow_defects([prior.summary()])
+        self.assertEqual([(d["check"], d["runs_affected"]) for d in defects],
+                         [("trend_radar", 2)])
+
+    def test_undated_history_leaves_weekly_checks_out_but_counts_daily_ones(self):
+        legacy = {"entries": [
+            {"check": "trend_radar", "candidate": None, "status": NOT_ATTEMPTED},
+            {"check": "ibkr_verification", "candidate": None, "status": FAILED},
+        ]}
+        garbled = dict(legacy, session_date="trading")
+        now = CheckLedger(self.MONDAY)
+        _every_run_check(now, radar=True)
+        now.record("ibkr_verification", FAILED, reason="no Flex report")
+        defects = {d["check"]: d["runs_affected"] for d in now.workflow_defects([legacy, garbled])}
+        self.assertEqual(defects, {"ibkr_verification": 3})
+
     def test_unrecorded_radar_is_owed_on_monday_only_and_blocks_nothing(self):
         monday = CheckLedger(self.MONDAY)
         _complete_run(monday, radar=False)
