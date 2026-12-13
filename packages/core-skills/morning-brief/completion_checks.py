@@ -349,7 +349,8 @@ class CheckLedger:
         failed or skipped rows and for missing rows alike (a summary saved before
         `unrecorded_due` existed counts too). A run with no readable session date
         cannot say whether a weekly check such as the trend radar was owed, so its
-        weekly checks are left out; checks owed every day still count. A check that
+        weekly checks are left out; checks owed every day still count, missing rows
+        included. A check that
         gates nothing, such as the trend radar, still counts here.
         """
         runs = list(history or []) + [self.summary()]
@@ -362,9 +363,13 @@ class CheckLedger:
                 bad = {c for c in bad if c not in CHECK_REGISTRY or is_due(c, session_date)}
                 bad |= set(unrecorded_due_for(entries, session_date))
             else:
+                # No readable date: weekly checks cannot be judged, daily ones are owed on
+                # any date, so a missing daily run-level row counts just as a dated one.
+                seen = {e["check"] for e in entries if e.get("candidate") is None}
                 bad = {c for c in bad if not CHECK_REGISTRY.get(c, {}).get("due_weekdays")}
-                bad |= {c for c in run.get("unrecorded_due", [])
-                        if c in CHECK_REGISTRY and not CHECK_REGISTRY[c].get("due_weekdays")}
+                bad |= {c for c, meta in CHECK_REGISTRY.items()
+                        if not meta.get("per_candidate") and not meta.get("due_weekdays")
+                        and c not in seen}
             for check in bad:
                 counts[check] = counts.get(check, 0) + 1
         return [

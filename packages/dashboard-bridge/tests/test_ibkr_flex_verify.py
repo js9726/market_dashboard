@@ -317,11 +317,29 @@ class FlexRound4Tests(unittest.TestCase):
         self.assertFalse(self.verify_xml(cases["symbol"])["verified"])
         self.assertTrue(self.verify_xml(cases["section"])["verified"])
 
-    def test_account_alias_in_a_symbol_fails_closed(self):
-        xml = self.wrap(stmt_at("20261211;015907", rows=row_attrs(symbol="JIEMAIN", acctAlias="JIEMAIN")))
-        r = self.verify_xml(xml)
+    def test_alias_colliding_with_ordinary_receipt_content_still_verifies(self):
+        # Codex round 5 #1: an alias equal to a currency, a JSON key, a word of the reason,
+        # a quantity or a held symbol must not withhold a valid report.
+        for alias in ("USD", "positions", "Flex", "40", "RBRK", "JIEMAIN"):
+            with self.subTest(alias=alias):
+                stmt = stmt_at("20261211;015907", rows=row_attrs(acctAlias=alias)).replace(
+                    'accountId="U0000000" fromDate', f'accountId="U0000000" acctAlias="{alias}" fromDate')
+                r = self.verify_xml(self.wrap(stmt))
+                self.assertTrue(r["verified"], r["reason"])
+                self.assertNotIn("U0000000", json.dumps(r))
+
+    def test_account_id_in_category_or_currency_fails(self):
+        for attrs in ({"assetCategory": "U7654321"}, {"currency": "U7654321"}):
+            with self.subTest(attrs=attrs):
+                r = self.verify_xml(self.wrap(stmt_at("20261211;015907", rows=row_attrs(**attrs))))
+                self.assertFalse(r["verified"])
+                self.assertNotIn("U7654321", json.dumps(r))
+
+    def test_unshaped_account_id_equal_to_a_symbol_fails(self):
+        stmt = stmt_at("20261211;015907", rows=row_attrs(symbol="ACCT", accountId="ACCT"), acct="ACCT")
+        r = self.verify_xml(self.wrap(stmt))
         self.assertFalse(r["verified"])
-        self.assertNotIn("JIEMAIN", json.dumps(r))
+        self.assertIn("account ID", r["reason"])
 
     def test_unlisted_metadata_is_withheld(self):
         xml = self.wrap(stmt_at("20261211;015907", rows=row()).replace(

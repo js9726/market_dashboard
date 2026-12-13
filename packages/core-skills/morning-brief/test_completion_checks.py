@@ -328,7 +328,23 @@ class TestWeeklyTrendRadar(unittest.TestCase):
         _every_run_check(now, radar=True)
         now.record("ibkr_verification", FAILED, reason="no Flex report")
         defects = {d["check"]: d["runs_affected"] for d in now.workflow_defects([legacy, garbled])}
-        self.assertEqual(defects, {"ibkr_verification": 3})
+        self.assertEqual(defects["ibkr_verification"], 3)      # failed in all three runs
+        self.assertNotIn("trend_radar", defects)                # weekly: undated runs left out
+
+    def test_undated_history_counts_missing_daily_rows(self):
+        # Codex round 5 #2: an undated or malformed-date run with no rows at all still owed
+        # every daily check; its weekly radar is left out.
+        from completion_checks import CHECK_REGISTRY
+        now = CheckLedger(self.FRIDAY)
+        _every_run_check(now, radar=False)
+        defects = {d["check"]: d["runs_affected"]
+                   for d in now.workflow_defects([{"entries": []},
+                                                  {"session_date": "trading", "entries": []}])}
+        daily = {c for c, m in CHECK_REGISTRY.items()
+                 if not m.get("per_candidate") and not m.get("due_weekdays")}
+        self.assertEqual(set(defects), daily)
+        self.assertTrue(all(n == 2 for n in defects.values()))
+        self.assertNotIn("trend_radar", defects)
 
     def test_unrecorded_radar_is_owed_on_monday_only_and_blocks_nothing(self):
         monday = CheckLedger(self.MONDAY)

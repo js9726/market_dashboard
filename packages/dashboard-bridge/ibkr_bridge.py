@@ -596,8 +596,8 @@ FLEX_SECTIONS = frozenset({
     "SalesTaxes", "TransactionTaxes", "FxPositions", "UnsettledTransfers", "SLBActivities",
     "TierInterestDetails", "HardToBorrowDetails", "RoutingCommissions",
 })
-# Position fields keep their own patterns (the book needs its symbols), and every retained
-# string is also checked against the report's own account identifiers and their shape.
+# Position fields keep their own patterns (the book needs its symbols), and each one copied
+# from the report is also checked against the report's own account IDs and their shape.
 _SAFE_SYMBOL = re.compile(r"^[A-Za-z0-9 .\-/+&]{1,40}$")
 _SAFE_CATEGORY = re.compile(r"^[A-Z]{2,8}$")
 _SAFE_CURRENCY = re.compile(r"^[A-Z]{3}$")
@@ -614,14 +614,20 @@ def _listed(raw, allowed: frozenset) -> str | None:
     return s if s in allowed else None
 
 
-def _account_strings(root) -> set:
-    """Every account identifier or alias the report carries, to keep out of the receipt."""
+def _account_ids(root) -> set:
+    """Every account ID the report carries. Aliases are labels the owner chose: they are
+    never copied into the receipt, and they are not matched against its content, where a
+    match with an ordinary currency, symbol or number could not be told from a leak."""
     out = set()
     for el in root.iter():
         for k, v in el.attrib.items():
-            if k in ("accountId", "acctAlias", "account", "accountAlias") and str(v).strip():
+            if k in ("accountId", "account") and str(v).strip():
                 out.add(str(v).strip())
     return out
+
+
+def _looks_like_account(value: str | None, ids: set) -> bool:
+    return bool(value) and (value in ids or bool(_ACCOUNT_SHAPE.search(value)))
 
 
 def _covers(summary: list, detail) -> bool:
@@ -659,8 +665,9 @@ def flex_verification(root, now: datetime.datetime | None = None,
     Without its section an account says nothing about what it holds, so the book stays
     UNVERIFIED - an absent section is never "no positions". Account identifiers, the query
     name and other free text are left out of the receipt on purpose: metadata comes from
-    fixed lists, position fields match fixed patterns, and a receipt in which any of the
-    report's account identifiers (or an account-shaped string) still appears is withheld.
+    fixed lists, dates and numbers are parsed, and the only strings copied from the report
+    (symbol, asset category, currency) must match fixed patterns and fail the row when one
+    equals an account ID in the report or looks like one. Aliases are never copied.
     """
     now = now or datetime.datetime.now(datetime.timezone.utc)
     statements = list(root.iter("FlexStatement"))
@@ -676,23 +683,11 @@ def flex_verification(root, now: datetime.datetime | None = None,
         "free_text_omitted": True,
     }
 
-    account_strings = _account_strings(root)
-
-    def scrubbed(rec: dict) -> dict:
-        """Last guard: no account identifier or account-shaped string in any retained
-        value. A hit withholds the whole receipt rather than redacting around it."""
-        text = json.dumps(rec, default=str)
-        if any(re.search(rf"(?<![A-Za-z0-9]){re.escape(a)}(?![A-Za-z0-9])", text)
-               for a in account_strings) or _ACCOUNT_SHAPE.search(text):
-            return {"source": "ibkr_flex", "checked_at": rec["checked_at"], "verified": False,
-                    "reason": "an account identifier appeared in a field copied from the report; "
-                              "receipt withheld",
-                    "account_ids_omitted": True, "free_text_omitted": True, "positions": []}
-        return rec
+    account_ids = _account_ids(root)
 
     def fail(reason: str) -> dict:
         receipt.update(verified=False, reason=reason)
-        return scrubbed(receipt)
+        return receipt
 
     if not statements:
         return fail("Flex response has no FlexStatement (query returned no account data)")
@@ -785,9 +780,9 @@ def flex_verification(root, now: datetime.datetime | None = None,
             if not symbol or qty is None:
                 return fail(f"statement {n} has an Open Positions row without a readable symbol "
                             "and a finite position")
-            if symbol in account_strings or _ACCOUNT_SHAPE.search(symbol):
+            if _looks_like_account(symbol, account_ids):
                 return fail(f"statement {n} has an Open Positions row whose symbol looks like an "
-                            "account identifier")
+                            "account ID")
             prices = {}
             for key, attr in (("mark_price", "markPrice"), ("cost_basis_price", "costBasisPrice")):
                 raw = a.get(attr)
@@ -799,6 +794,9 @@ def flex_verification(root, now: datetime.datetime | None = None,
                     return fail(f"statement {n} has an Open Positions row whose {attr} is not "
                                 "a finite number")
             category, currency = a.get("assetCategory"), a.get("currency")
+            if _looks_like_account(category, account_ids) or _looks_like_account(currency, account_ids):
+                return fail(f"statement {n} has an Open Positions row whose category or currency "
+                            "looks like an account ID")
             if category not in (None, "") and _safe(category, _SAFE_CATEGORY) is None:
                 return fail(f"statement {n} has an Open Positions row with an unreadable asset category")
             if currency not in (None, "") and _safe(currency, _SAFE_CURRENCY) is None:
@@ -815,7 +813,7 @@ def flex_verification(root, now: datetime.datetime | None = None,
     receipt.update(verified=True,
                    reason=f"Flex report {age_h:.1f} h old, data to {to_date.isoformat()}, "
                           f"{k} statement(s), {len(positions)} open position(s)")
-    return scrubbed(receipt)
+    return receipt
 
 
 def _flex_date(raw: str | None) -> datetime.date | None:

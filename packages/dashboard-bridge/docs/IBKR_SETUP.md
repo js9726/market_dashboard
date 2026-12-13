@@ -200,12 +200,13 @@ statement in the report is checked on its own:
   only when a row has no conid), and so does a quantity or price that is not finite.
 
 One-time step: add **Open Positions** (Summary level) to the Activity Flex Query. The
-receipt leaves out account identifiers, the query name and other free text. Query type,
-period and section names are copied only when they are on fixed lists; symbols,
-categories and currencies must match fixed patterns. A receipt in which one of the
-report's own account identifiers or aliases, or any account-shaped string (such as
-U1234567), still appears is withheld and the book stays UNVERIFIED. `--flex` writes
-the same receipt to `~/.ibkr-flex-receipt.json` unless `--receipt` says otherwise.
+receipt leaves out account identifiers, aliases, the query name and other free text.
+Query type, period and section names are copied only when they are on fixed lists; dates
+and numbers are parsed. Symbols, categories and currencies, the only strings copied from
+the report, must match fixed patterns, and a row whose value equals one of the report's
+account IDs or looks like one (such as U1234567) fails, so the book stays UNVERIFIED.
+`--flex` writes the same receipt to `~/.ibkr-flex-receipt.json` unless `--receipt` says
+otherwise.
 
 ---
 
