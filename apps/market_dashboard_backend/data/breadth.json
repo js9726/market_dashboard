@@ -1,130 +1,130 @@
 {
-  "built_at": "2026-12-11T13:46:55.399578+00:00",
-  "as_of": "2026-12-11T13:46:55.399578+00:00",
+  "built_at": "2026-12-15T10:39:25.771630+00:00",
+  "as_of": "2026-12-15T10:39:25.771630+00:00",
   "generated_by": "breadth_fast_tv_scanner",
   "mcap_floor": 100000000,
-  "universe_size": 6370,
+  "universe_size": 6364,
   "market": {
-    "new_highs": 165,
-    "new_lows": 222,
-    "advance": 1293,
-    "decline": 4869,
+    "new_highs": 162,
+    "new_lows": 225,
+    "advance": 2296,
+    "decline": 3836,
     "stage_counts": {
-      "1": 1311,
-      "2": 1162,
-      "3": 735,
-      "4": 2380
+      "1": 1367,
+      "2": 1055,
+      "3": 722,
+      "4": 2428
     },
-    "universe_size": 6370
+    "universe_size": 6364
   },
   "momentum": {
-    "up_from_open": 1075,
-    "down_from_open": 3905,
-    "up_on_volume": 419,
-    "down_on_volume": 1803,
-    "up_4pct": 359,
-    "down_4pct": 1677
+    "up_from_open": 1590,
+    "down_from_open": 3377,
+    "up_on_volume": 801,
+    "down_on_volume": 1507,
+    "up_4pct": 532,
+    "down_4pct": 919
   },
   "sectors": [
     {
-      "sector": "Utilities",
-      "n": 147,
-      "pct_above_50sma": 55.1
-    },
-    {
-      "sector": "Consumer Services",
-      "n": 225,
-      "pct_above_50sma": 54.2
+      "sector": "Communications",
+      "n": 69,
+      "pct_above_50sma": 53.6
     },
     {
       "sector": "Health Services",
-      "n": 74,
-      "pct_above_50sma": 54.1
+      "n": 72,
+      "pct_above_50sma": 51.4
     },
     {
-      "sector": "Commercial Services",
-      "n": 182,
-      "pct_above_50sma": 47.3
-    },
-    {
-      "sector": "Communications",
-      "n": 73,
-      "pct_above_50sma": 46.6
+      "sector": "Consumer Services",
+      "n": 226,
+      "pct_above_50sma": 49.1
     },
     {
       "sector": "Health Technology",
-      "n": 613,
-      "pct_above_50sma": 44.7
+      "n": 611,
+      "pct_above_50sma": 46.6
+    },
+    {
+      "sector": "Commercial Services",
+      "n": 183,
+      "pct_above_50sma": 45.9
+    },
+    {
+      "sector": "Utilities",
+      "n": 146,
+      "pct_above_50sma": 43.8
     },
     {
       "sector": "Consumer Non-Durables",
-      "n": 203,
-      "pct_above_50sma": 44.3
-    },
-    {
-      "sector": "Transportation",
-      "n": 175,
-      "pct_above_50sma": 39.4
+      "n": 206,
+      "pct_above_50sma": 41.3
     },
     {
       "sector": "Technology Services",
-      "n": 476,
-      "pct_above_50sma": 37.8
+      "n": 478,
+      "pct_above_50sma": 34.3
     },
     {
       "sector": "Retail Trade",
-      "n": 186,
-      "pct_above_50sma": 34.9
+      "n": 187,
+      "pct_above_50sma": 34.2
     },
     {
-      "sector": "Industrial Services",
-      "n": 195,
-      "pct_above_50sma": 34.4
-    },
-    {
-      "sector": "Finance",
-      "n": 1858,
+      "sector": "Transportation",
+      "n": 182,
       "pct_above_50sma": 33.5
     },
     {
-      "sector": "Distribution Services",
-      "n": 104,
-      "pct_above_50sma": 31.7
+      "sector": "Finance",
+      "n": 1853,
+      "pct_above_50sma": 31.9
     },
     {
       "sector": "Consumer Durables",
-      "n": 174,
-      "pct_above_50sma": 30.5
+      "n": 181,
+      "pct_above_50sma": 30.9
+    },
+    {
+      "sector": "Distribution Services",
+      "n": 103,
+      "pct_above_50sma": 30.1
+    },
+    {
+      "sector": "Industrial Services",
+      "n": 197,
+      "pct_above_50sma": 29.9
     },
     {
       "sector": "Electronic Technology",
-      "n": 377,
-      "pct_above_50sma": 26.3
+      "n": 370,
+      "pct_above_50sma": 28.9
     },
     {
       "sector": "Producer Manufacturing",
-      "n": 381,
-      "pct_above_50sma": 26.0
+      "n": 382,
+      "pct_above_50sma": 25.7
     },
     {
       "sector": "Process Industries",
-      "n": 196,
-      "pct_above_50sma": 23.0
-    },
-    {
-      "sector": "Miscellaneous",
-      "n": 59,
-      "pct_above_50sma": 20.3
-    },
-    {
-      "sector": "Energy Minerals",
-      "n": 197,
-      "pct_above_50sma": 19.3
+      "n": 200,
+      "pct_above_50sma": 25.0
     },
     {
       "sector": "Non-Energy Minerals",
-      "n": 473,
-      "pct_above_50sma": 17.5
+      "n": 464,
+      "pct_above_50sma": 14.7
+    },
+    {
+      "sector": "Miscellaneous",
+      "n": 58,
+      "pct_above_50sma": 13.8
+    },
+    {
+      "sector": "Energy Minerals",
+      "n": 194,
+      "pct_above_50sma": 12.9
     }
   ],
   "industries": []

@@ -1,1 +1,298 @@
-{"mood":{"label":"RISK-OFF","posture":"RAISE-THE-BAR","summary":"Every major index closed down roughly 3% with Fear & Greed at 25 (extreme fear) and only 27.8% of the sample above their 200SMA — this is a distribution tape, not a buyable one. The single most important variable today is whether the lone leadership pockets (XLC, XLP, XLU, XLRE, TLT) keep absorbing flow while tech (XLK daily -4.15%, RS=0) stays broken; no futures or pre-market feed was available in this run, so entries should wait for a live confirmation of stabilisation."},"breadth":{"up":null,"down":null},"fearGreed":{"score":25,"label":"Extreme Fear"},"indices":[{"symbol":"SPY","name":"S&P 500","level":null,"changePct":-2.93,"note":"Last completed session close per snapshot.json; no pre-market futures in this run","citation":"snapshot.json built_at 2026-12-11T13:42:22Z"},{"symbol":"QQQ","name":"Nasdaq 100","level":null,"changePct":-3.23,"note":"Worst relative strength of the majors (RS=5); 20d -8.37%","citation":"snapshot.json built_at 2026-12-11T13:42:22Z"},{"symbol":"DIA","name":"Dow 30","level":null,"changePct":-3.16,"note":"RS=100 but grade C — defensive tilt not enough to shield it","citation":"snapshot.json built_at 2026-12-11T13:42:22Z"},{"symbol":"IWM","name":"Russell 2000","level":null,"changePct":-3.05,"note":"Small caps down with the tape; RS=95 vs QQQ's RS=5","citation":"snapshot.json built_at 2026-12-11T13:42:22Z"},{"symbol":"TLT","name":"20+ Year Treasuries","level":null,"changePct":0.59,"note":"The only green on the board — classic flight-to-quality, grade A","citation":"snapshot.json built_at 2026-12-11T13:42:22Z"},{"symbol":"^VIX","name":"CBOE Volatility Index","level":null,"changePct":null,"note":"Data unavailable at generation time (no live quote feed in this run)","citation":"data unavailable at generation time"},{"symbol":"^TNX","name":"10Y Treasury Yield","level":null,"changePct":null,"note":"Data unavailable at generation time; TLT +2.10% 5d implies yields easing","citation":"data unavailable at generation time"},{"symbol":"CL=F","name":"WTI Crude","level":null,"changePct":null,"note":"Data unavailable at generation time; UNG +9.17% is the only energy bright spot","citation":"data unavailable at generation time"}],"indicesNarrative":"This was a broad, uniform liquidation — SPY -2.93%, QQQ -3.23%, DIA -3.16%, IWM -3.05% — meaning there was nowhere to hide in equities, and the equal-weight (RSP -2.75%, RS=100) actually held up slightly better than cap-weighted, confirming the damage was concentrated in megacap tech. QQQ's RS=5 and MGK's RS=5 versus RSP's RS=100 is the cleanest read: growth/momentum leadership has broken. Bonds (TLT +0.59%) were the sole bid, which is a defensive rotation signal, not a risk-on reset.","technicals":{"SPY":{"close":null,"atr14":null,"atr_pct":null,"ema21":null,"ema50":null,"ma200":null,"dist_21_atr":null,"dist_50_atr":null,"dist_200_atr":null,"rsi14":null,"macd":null,"macd_signal":null,"macd_hist":null,"macd_dir":null,"curving_down":null,"bear_cross_imminent":null,"overbought":null,"oversold":null,"entry_risk":"UNKNOWN"},"QQQ":{"close":null,"atr14":null,"atr_pct":null,"ema21":null,"ema50":null,"ma200":null,"dist_21_atr":null,"dist_50_atr":null,"dist_200_atr":null,"rsi14":null,"macd":null,"macd_signal":null,"macd_hist":null,"macd_dir":null,"curving_down":null,"bear_cross_imminent":null,"overbought":null,"oversold":null,"entry_risk":"UNKNOWN"},"DIA":{"close":null,"atr14":null,"atr_pct":null,"ema21":null,"ema50":null,"ma200":null,"dist_21_atr":null,"dist_50_atr":null,"dist_200_atr":null,"rsi14":null,"macd":null,"macd_signal":null,"macd_hist":null,"macd_dir":null,"curving_down":null,"bear_cross_imminent":null,"overbought":null,"oversold":null,"entry_risk":"UNKNOWN"},"IWM":{"close":null,"atr14":null,"atr_pct":null,"ema21":null,"ema50":null,"ma200":null,"dist_21_atr":null,"dist_50_atr":null,"dist_200_atr":null,"rsi14":null,"macd":null,"macd_signal":null,"macd_hist":null,"macd_dir":null,"curving_down":null,"bear_cross_imminent":null,"overbought":null,"oversold":null,"entry_risk":"UNKNOWN"}},"technicalsNarrative":"The per-index ATR/EMA/RSI/MACD block (index_technicals.json, produced at Step 0.5) was not supplied in this run, so every technicals field is null and each index badge renders UNKNOWN rather than a fabricated entry-risk grade. Treat that as a hard constraint: do not chase any index or megacap name until a live ATR/EMA distance read exists. What the price data does tell you is directional — a -3% broad day on top of a -7% to -8% 20-day drift in SPY/QQQ is a downtrend, not a pullback in an uptrend.","sectorsThemes":[{"symbol":"XLK","name":"Technology","changePct":-4.15,"rs":0,"note":"Weakest sector on the board, RS=0, 20d -11.56% — leadership has fully unwound"},{"symbol":"XLC","name":"Communication Services","changePct":-1.63,"rs":100,"note":"Best relative strength, RS=100, only sector still green on 5d (+0.83%) and 20d (+0.86%)"},{"symbol":"XLY","name":"Consumer Discretionary","changePct":-2.01,"rs":90,"note":"RS holds at 90 but 5d -5.31% shows the crowd exiting growth-adjacent names"},{"symbol":"XLF","name":"Financials","changePct":-2.72,"rs":100,"note":"RS=100 grade B — relative resilience, but not immune to a -3% tape"},{"symbol":"XLV","name":"Health Care","changePct":-2.27,"rs":85,"note":"Defensive grade A, down with the tape; biotech was hit harder (ARKG -6.12%)"},{"symbol":"XLI","name":"Industrials","changePct":-3.63,"rs":95,"note":"Grade B but heavy downside participation; cyclicals being sold"},{"symbol":"XLE","name":"Energy","changePct":-1.64,"rs":90,"note":"Down least among cyclicals; the nat-gas bid (UNG +9.17%) is the offset"},{"symbol":"XLP","name":"Consumer Staples","changePct":-1.62,"rs":95,"note":"Classic defensive underperformance vs tape — money hiding here"},{"symbol":"XLU","name":"Utilities","changePct":-1.92,"rs":80,"note":"Grade A, defensive rotation beneficiary as yields ease"},{"symbol":"XLB","name":"Materials","changePct":-3.92,"rs":90,"note":"Second-weakest; metals complex (XME -6.02%, SLV -7.62%) confirms the risk-off"},{"symbol":"XLRE","name":"Real Estate","changePct":-1.88,"rs":95,"note":"Grade A, best 5d among defensives (-1.18%) with yields softening"},{"symbol":"SMH","name":"Semiconductors","changePct":null,"rs":null,"note":"No SMH data in this run; XLK RS=0 and XME/ARKG weakness imply semis under pressure"}],"sectorsNarrative":"Textbook defensive rotation: the RS leaders are XLC (100/A), XLF (100/B), XLP (95/A), XLRE (95/A) and XLU (80/A), while XLK collapsed to RS=0 with a -4.15% day and -11.56% 20d. That is a de-risking of growth leadership into bond-proxies and staples — the tape is paying you to be defensive, not aggressive.","industryNarrative":"The only industry group genuinely working is natural gas (UNG +9.17% daily, +10.67% 20d, RS=95, grade A) — a standalone energy-commodity bid. Everything else leveraged to risk appetite was liquidated: silver (SLV -7.62%), junior gold (SILJ -7.56%), gold miners (GDX -6.86%), crypto miners (WGMI -5.94%, 20d -23.68%), cannabis (MSOS -6.38%) and metals/mining (XME -6.02%).","industryMovers":[{"industry":"Natural Gas","sector":"Energy","changePct":9.17,"perf1W":9.7,"perf1M":10.67,"breadthPct":null,"deltaWow":null,"leaders":[],"note":"The single strongest group in the entire dataset — a +9.17% day with +10.67% 20d says real commodity-driven institutional demand, not a bounce."},{"industry":"Gold & Silver Miners","sector":"Materials","changePct":-6.86,"perf1W":-3.18,"perf1M":-7.89,"breadthPct":null,"deltaWow":null,"leaders":[],"note":"Precious-metals complex got gutted alongside SLV -7.62% and SILJ -7.56%; RS=100 simply reflects a better 6-month base, the near-term trend is down."},{"industry":"Metals & Mining","sector":"Materials","changePct":-6.02,"perf1W":-7.34,"perf1M":-13.06,"breadthPct":null,"deltaWow":null,"leaders":[],"note":"Deliberate liquidation — 20d -13.06% with no RS cushion; avoid catching this knife."},{"industry":"Crypto Miners / Blockchain","sector":"Technology","changePct":-5.94,"perf1W":-14.95,"perf1M":-23.68,"breadthPct":null,"deltaWow":null,"leaders":[],"note":"Total breakdown territory; consistent with IBIT -5.69% and -36.66% 20d. High-beta speculation is being extinguished."},{"industry":"Oil & Gas Drilling","sector":"Energy","changePct":null,"perf1W":null,"perf1M":null,"breadthPct":null,"deltaWow":null,"leaders":[{"ticker":"BORR","changePct":6.78,"rvol":1.32,"source":"TradingView Best Winners"}],"note":"Isolated single-name strength (BORR +6.78%, RVOL 1.32) while XLE was only -1.64% — energy services holding up better than the tape, but one name is not a group trend."}],"movers":[{"ticker":"VNDA","side":"LONG","changePct":31.5,"why":"Catalyst not verified in this run (no live web access) — RVOL 19.19 on the small-cap winner list implies a binary/news event","traderLens":"Qullamaggie would only touch this on a clean ORH with volume expansion; Vanda-type biotech spikes are episodic-pivot territory, and without a source-backed catalyst this is gambling, not a setup"},{"ticker":"BIOA","side":"LONG","changePct":26.54,"why":"Catalyst not verified in this run — small-cap biotech, RVOL 6.31","traderLens":"Biotech special situations only; Minervini would pass outright since there is no Stage 2 base and the move is news-driven"},{"ticker":"MATW","side":"LONG","changePct":22.58,"why":"Catalyst not verified in this run — Miscellaneous Manufacturing, RVOL 3.37, screener score 77","traderLens":"Highest-quality profile of today's gainers (industrial, score 77); SRxTrades would want the volume confirmation plus a defined pivot before chasing a +22% day"},{"ticker":"VKTX","side":"LONG","changePct":15.57,"why":"Catalyst not verified in this run — clinical-stage obesity biotech, RVOL 4.56, screener score 70","traderLens":"Qullamaggie-style EP candidate, but clinical-stage binary risk means half size or pass; needs the news source confirmed before any entry"},{"ticker":"GLUE","side":"LONG","changePct":15.01,"why":"Catalyst not verified in this run — Biotechnology, RVOL 3.49, screener score 76","traderLens":"Small-cap biotech momentum; Clement Ang would sit this out — no confirmed uptrend in the group (ARKG -6.12%, IBB n/a)"},{"ticker":"MITK","side":"SHORT","changePct":-11.75,"why":"Premarket loser, RVOL 1.95 — catalyst not verified in this run","traderLens":"Short-side momentum only for traders already positioned; Jeff's rule says never initiate a short into an unverified news gap from a standing start"},{"ticker":"KNSA","side":"SHORT","changePct":-8.77,"why":"VCP USA list, RVOL 2.64 — break of a base on volume, catalyst unverified","traderLens":"SRxTrades read: a VCP failing on 2.6x volume is a structural break, not a shakeout — avoid the long side entirely"},{"ticker":"CORT","side":"SHORT","changePct":-7.05,"why":"Premarket mover, RVOL 1.10 — catalyst not verified in this run","traderLens":"Low RVOL on a -7% move means thin selling; Minervini would simply pass, no edge without knowing the news"}],"watchlist":[{"ticker":"NVDA","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run — do not act on a null quote; check it against the -4.15% XLK / RS=0 tech tape before considering any long"},{"ticker":"TSLA","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; high-beta name in a risk-off tape with XLY 5d -5.31% — assume hostile until proven otherwise"},{"ticker":"AAPL","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; megacap tech is the source of the selling (MGK RS=5), so any long needs a fresh confirmation day"},{"ticker":"MSFT","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; XLK RS=0 makes this a watch-only name until the sector stops underperforming"},{"ticker":"AMZN","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; sits between broken tech and resilient XLY (RS=90) — tape will decide"},{"ticker":"META","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; XLC is the one leadership sector (RS=100, +0.83% 5d) — the only watchlist name with group tailwind"},{"ticker":"GOOGL","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; also XLC exposure, so the relative-strength test is GOOGL vs XLC"},{"ticker":"AMD","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; semis are inside the weakest sector — do not front-run a bottom"},{"ticker":"SMCI","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; highest-beta AI-hardware name in a tape punishing exactly that"},{"ticker":"PLTR","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; momentum darling risk — these are the names that de-rate fastest in risk-off"},{"ticker":"CRWD","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; software/security inside XLK, the RS=0 sector — wait for a reclaim"},{"ticker":"MSTR","level":null,"changePct":null,"abc":null,"note":"No live price feed in this run; IBIT -36.66% over 20d and WGMI -23.68% make crypto-proxy exposure the worst risk-reward on the list"}],"traderLens":[{"name":"Minervini","view":"Stage 4 characteristics are showing up everywhere: SPY -2.93% and QQQ -3.23% on the day with only 27.8% of names above their 200SMA. No Stage 2 breakout is buyable in this environment — sit in cash and let a proper base form."},{"name":"Ted Zhang","view":"Rotation is unambiguous: out of XLK (RS=0) and XLB (-3.92%) into XLC (RS=100), XLP/XLRE (95), TLT (+0.59%). Follow institutional flow toward defensives and duration, not toward broken growth."},{"name":"Clement Ang","view":"Market context first — and the context is a -3% broad day with extreme fear at 25. No A-grade setup exists in a downtrend; the correct grade today is 'no trade'."},{"name":"SRxTrades","view":"Volume confirmation is missing on the long side and the VCP list is failing (KNSA -8.77% on 2.64x RVOL). Never chase a -3% tape; wait for a constructive pivot with expansion volume."},{"name":"Jeff","view":"Mechanical discipline: no averaging down into a risk-off tape, hard stops on anything held, and no new risk without a live pre-market read. Extreme fear is not a buy signal by itself."},{"name":"Qullamaggie","view":"Episodic pivots are appearing (VNDA +31.50% RVOL 19, BIOA +26.54%) but without source-backed catalysts they are unplayable. Momentum breakouts long-side fail statistically when QQQ is -8.37% over 20 days."},{"name":"Composite","view":"RAISE THE BAR and mostly sit out: 0 of 12 watchlist names have live price confirmation in this run, breadth is dreadful, and only XLC/TLT/UNG offer any relative strength. Take no new size today; if you must engage, wait for the first green follow-through day and trade only defensive/RS leaders at half size."}],"standout":{"ticker":null,"side":null,"score":null,"sector":null,"rs":null,"grade":null,"thesis":"No standout can be justified — the screener hits are unverified-catalyst micro/biotech spikes, the watchlist has no live quotes in this run, and breadth at 27.8% above the 200SMA fails every entry filter.","entry":null,"stop":null,"target":null,"rrr":null,"tags":[]},"earnings":{"bmo":[],"amc":[],"yesterdayReactions":[]},"calendar":[],"ratings":{"upgrades":[],"downgrades":[]},"alert":"RISK-OFF: broad -3% session, Fear & Greed 25 (extreme fear), only 27.8% of sample above 200SMA. No live pre-market/futures/earnings/ratings feed in this run — RAISE THE BAR, no new size until a confirmation day.","news":[],"screenerScores":{},"citations":["snapshot.json built_at 2026-12-11T13:42:22Z — index, sector ETF, industry ETF daily/5d/20d/RS/grade values used verbatim","Fear & Greed 25/100 'extreme fear' as of 2026-12-11T13:22:59Z — supplied in pre-fetched data block","TradingView screener run 2026-12-11T13:46:38Z (market_open=False) — mover prices, %change, RVOL and screener scores","data unavailable at generation time — no live web/browse access in this session: overnight Asia/Europe recap, index futures, VIX level, 10Y yield, WTI, pre-market movers, earnings BMO/AMC, economic calendar, analyst upgrades/downgrades, and high-impact headlines were NOT retrieved and therefore are returned empty rather than fabricated","data unavailable at generation time — index_technicals.json (ATR14, EMA21/50, MA200, RSI14, MACD) was not supplied in this run; all technicals fields set to null with entry_risk UNKNOWN","data unavailable at generation time — no advance/decline counts were provided in the pre-fetched block (only 27.8% above 200SMA / 12.7% near 52w high); breadth.up and breadth.down set to null rather than inferred","data unavailable at generation time — no live watchlist price block was supplied; all watchlist levels/changePct set to null","BROKER PROTECTION not available in this run — no statement is made about whether any holding is protected"]}
+{
+  "mood": {
+    "label": "RISK-OFF",
+    "posture": "WAIT",
+    "summary": "Extreme fear (24/100) with only 26.6% of the sample above the 200SMA and every major index down 1-1.4% on the day and 5-10% over 20 days — this is a broken, defensive tape, and the single most important variable is that leadership has rotated to bonds (TLT RS100, grade A) and defensive yield sectors while growth/tech (XLK RS10) is being sold. No live futures, VIX, 10Y or pre-market feed was available this run, so trade decisions should be built off closing structure, not intraday guesses."
+  },
+  "breadth": {
+    "up": null,
+    "down": null
+  },
+  "fearGreed": {
+    "score": 24,
+    "label": "Extreme Fear"
+  },
+  "indices": [
+    {
+      "symbol": "SPY",
+      "name": "S&P 500",
+      "level": null,
+      "changePct": -1.11,
+      "note": "Last completed session close (snapshot.json); 20d -7.55%, RS 8 — weakest large-cap tape in the set. Futures not available this run.",
+      "citation": "snapshot.json built 2026-12-15T10:36:39Z"
+    },
+    {
+      "symbol": "QQQ",
+      "name": "Nasdaq 100",
+      "level": null,
+      "changePct": -1.37,
+      "note": "Tech-led downside; 20d -7.07%, RS 40. Overnight Asia/Europe and pre-market futures unavailable this run.",
+      "citation": "snapshot.json built 2026-12-15T10:36:39Z"
+    },
+    {
+      "symbol": "DIA",
+      "name": "Dow Jones Industrial",
+      "level": null,
+      "changePct": -1.0,
+      "note": "20d -7.13% despite RS 100 (relative strength is only relative — absolute trend is down).",
+      "citation": "snapshot.json built 2026-12-15T10:36:39Z"
+    },
+    {
+      "symbol": "IWM",
+      "name": "Russell 2000",
+      "level": null,
+      "changePct": -0.89,
+      "note": "20d -5.99%, RS 80; small caps outperforming on relative basis but still absolute downtrend.",
+      "citation": "snapshot.json built 2026-12-15T10:36:39Z"
+    },
+    {
+      "symbol": "TLT",
+      "name": "20+ Yr Treasuries",
+      "level": null,
+      "changePct": 0.68,
+      "note": "Only real bid: +0.68% day, +2.12% 5d, +4.14% 20d, RS 100 grade A — flight to safety confirmed.",
+      "citation": "snapshot.json built 2026-12-15T10:36:39Z"
+    },
+    {
+      "symbol": "^VIX",
+      "name": "VIX",
+      "level": null,
+      "changePct": null,
+      "note": "Data unavailable at generation time (no web search tool in this run).",
+      "citation": "unavailable"
+    },
+    {
+      "symbol": "^TNX",
+      "name": "US 10Y Yield",
+      "level": null,
+      "changePct": null,
+      "note": "Data unavailable at generation time; TLT strength implies yields softening.",
+      "citation": "unavailable"
+    },
+    {
+      "symbol": "CL=F",
+      "name": "WTI Crude",
+      "level": null,
+      "changePct": null,
+      "note": "Data unavailable at generation time; XLE -6.74% 5d / -10.28% 20d implies energy complex under pressure.",
+      "citation": "unavailable"
+    }
+  ],
+  "indicesNarrative": "Leadership is defensive and narrow: TLT (+0.68%) is the only index proxy making new relative-strength highs (RS 100, grade A) while SPY (RS 8) and QQQ (RS 40) bleed, with XLK at RS 10 doing the damage. Equal-weight RSP (-0.79%, RS 90) and small-cap IWM (-0.89%) are falling less than cap-weighted SPY (-1.11%), which tells you the pain is concentrated in megacap growth rather than a broad liquidation. With 26.6% of names above their 200SMA and 13.9% near 52-week highs, the internal structure does not support chasing breakouts — this is a cash-and-stops environment until breadth turns.",
+  "technicals": {
+    "SPY": {
+      "close": null,
+      "atr14": null,
+      "atr_pct": null,
+      "ema21": null,
+      "ema50": null,
+      "ma200": null,
+      "dist_21_atr": null,
+      "dist_50_atr": null,
+      "dist_200_atr": null,
+      "rsi14": null,
+      "macd": null,
+      "macd_signal": null,
+      "macd_hist": null,
+      "macd_dir": "FLAT",
+      "curving_down": false,
+      "bear_cross_imminent": false,
+      "overbought": false,
+      "oversold": false,
+      "entry_risk": "UNKNOWN"
+    },
+    "QQQ": {
+      "close": null,
+      "atr14": null,
+      "atr_pct": null,
+      "ema21": null,
+      "ema50": null,
+      "ma200": null,
+      "dist_21_atr": null,
+      "dist_50_atr": null,
+      "dist_200_atr": null,
+      "rsi14": null,
+      "macd": null,
+      "macd_signal": null,
+      "macd_hist": null,
+      "macd_dir": "FLAT",
+      "curving_down": false,
+      "bear_cross_imminent": false,
+      "overbought": false,
+      "oversold": false,
+      "entry_risk": "UNKNOWN"
+    },
+    "DIA": {
+      "close": null,
+      "atr14": null,
+      "atr_pct": null,
+      "ema21": null,
+      "ema50": null,
+      "ma200": null,
+      "dist_21_atr": null,
+      "dist_50_atr": null,
+      "dist_200_atr": null,
+      "rsi14": null,
+      "macd": null,
+      "macd_signal": null,
+      "macd_hist": null,
+      "macd_dir": "FLAT",
+      "curving_down": false,
+      "bear_cross_imminent": false,
+      "overbought": false,
+      "oversold": false,
+      "entry_risk": "UNKNOWN"
+    }
+  },
+  "technicalsNarrative": "No index_technicals.json block was supplied in this run, so ATR/EMA/RSI/MACD values and entry-risk badges render as UNKNOWN — do not treat any index as FAIR or AT-MA without that data. Directionally, every equity index is 5-7% below its 20-day starting point with SPY RS 8 and XLK RS 10, which means any entry today carries elevated continuation risk regardless of badge colour. The only structurally improving series in the set is TLT (RS 100, grade A), which is a defensive tell, not an invitation to go long risk.",
+  "sectorsThemes": [
+    { "symbol": "XLK", "name": "Technology", "changePct": -1.85, "rs": 10, "note": "Worst sector on the day (-1.85%) and 20d -10.04%, RS 10 — the source of index damage." },
+    { "symbol": "XLC", "name": "Communication Services", "changePct": -1.92, "rs": 100, "grade": "A", "note": "Biggest single-day drop but the only sector positive over 20d (+0.15%), RS 100 grade A — relative leader being used as an ATM." },
+    { "symbol": "XLY", "name": "Consumer Discretionary", "changePct": 0.14, "rs": 100, "note": "Green on the day, RS 100, grade B — defensive-ish discretionary bid." },
+    { "symbol": "XLU", "name": "Utilities", "changePct": 0.81, "rs": 70, "note": "Best sector on the day (+0.81%), grade B — classic risk-off rotation; also confirms the EIX +3.73% screener hit." },
+    { "symbol": "XLRE", "name": "Real Estate", "changePct": -0.07, "rs": 100, "note": "Flat, RS 100, grade A, only -1.87% over 20d — bond-proxy behaviour matching TLT." },
+    { "symbol": "XLP", "name": "Consumer Staples", "changePct": -0.26, "rs": 100, "note": "Defensive, RS 100, grade B; PEP +3.61% on RVOL 1.64 corroborates the staples bid." },
+    { "symbol": "XLV", "name": "Health Care", "changePct": -0.59, "rs": 100, "note": "RS 100 grade B but 5d -3.74% — leadership is relative, not absolute." },
+    { "symbol": "XLI", "name": "Industrials", "changePct": -0.84, "rs": 95, "note": "RS 95 but -3.93% over 20d; JETS -3.32% shows cyclicals still leaking." },
+    { "symbol": "XLF", "name": "Financials", "changePct": -1.2, "rs": 100, "note": "RS 100 yet 5d -4.60% and 20d -8.55% — sharp de-risking in credit-sensitive names." },
+    { "symbol": "XLB", "name": "Materials", "changePct": -1.52, "rs": 100, "note": "5d -5.07%; SLV -3.99% and CPER -3.14% confirm a commodity unwind." },
+    { "symbol": "XLE", "name": "Energy", "changePct": -0.92, "rs": 60, "note": "20d -10.28% and 5d -6.74% — worst 20-day sector after tech; RS 60 only." }
+  ],
+  "sectorsNarrative": "Rotation is unambiguously defensive: utilities (+0.81%), consumer discretionary (+0.14%), real estate (-0.07%) and staples (-0.26%) are holding while tech (-1.85%), communication services (-1.92%), materials (-1.52%) and financials (-1.20%) are sold. With TLT at RS 100 grade A, money is moving to duration and bond-proxy sectors rather than into cyclicals — that is a risk-reduction tape, not a rotation you buy.",
+  "industryNarrative": "At the industry layer the only green group is cannabis (MSOS +4.48%) while precious metals miners (SLV -3.99%, GDX -3.74%, SILJ -3.08%), copper (CPER -3.14%), bitcoin miners (WGMI -3.03%, 20d -23.31%) and leisure (BOAT -3.02%) are the biggest losers — a clear unwind of speculative and reflation-linked exposure. Semis are mixed: LSCC +3.15% and KODK +11.42% pre-market are single-name strength inside a group whose sector proxy XLK sits at RS 10.",
+  "industryMovers": [
+    {
+      "industry": "Gold & Silver Miners",
+      "sector": "Materials",
+      "changePct": -3.74,
+      "perf1W": -7.65,
+      "perf1M": -7.02,
+      "breadthPct": null,
+      "deltaWow": null,
+      "leaders": [
+        { "ticker": "SLV", "changePct": -3.99, "rvol": null, "source": "snapshot.json Top industry ETFs" },
+        { "ticker": "SILJ", "changePct": -3.08, "rvol": null, "source": "snapshot.json Top industry ETFs" }
+      ],
+      "note": "Precious metals complex is unwinding fast (-7.65% in a week, SLV -14.46% over 20d) even as fear sits at 24 — a liquidity-drain signal, not a hedge signal. Avoid bottom-fishing here."
+    },
+    {
+      "industry": "Cannabis",
+      "sector": "Consumer Staples",
+      "changePct": 4.48,
+      "perf1W": 2.04,
+      "perf1M": -5.91,
+      "breadthPct": null,
+      "deltaWow": null,
+      "leaders": [],
+      "note": "MSOS +4.48% on the day is the only green industry ETF in the sample, but 20d -5.91% and grade C — this is speculative rotation inside a downtrend, no sourced catalyst available this run."
+    },
+    {
+      "industry": "Airlines",
+      "sector": "Industrials",
+      "changePct": -3.32,
+      "perf1W": 1.58,
+      "perf1M": -2.01,
+      "breadthPct": null,
+      "deltaWow": null,
+      "leaders": [],
+      "note": "JETS gave back the week's gains in one session (-3.32%); grade B, RS 100 but absolute trend fragile. Cyclical caution."
+    },
+    {
+      "industry": "Semiconductors",
+      "sector": "Technology",
+      "changePct": null,
+      "perf1W": null,
+      "perf1M": null,
+      "breadthPct": null,
+      "deltaWow": null,
+      "leaders": [
+        { "ticker": "LSCC", "changePct": 3.15, "rvol": 1.78, "source": "TradingView Top Gainer screener" },
+        { "ticker": "KODK", "changePct": 11.42, "rvol": 8.02, "source": "TradingView Premarket Movers screener" }
+      ],
+      "note": "Single-name momentum (LSCC +3.15% RVOL 1.78; KODK +11.42% RVOL 8.02) sits inside a sector ETF at RS 10 and -10.04% over 20d — treat as episodic, not as sector leadership until XLK turns."
+    },
+    {
+      "industry": "Bitcoin Miners / Digital Infrastructure",
+      "sector": "Technology",
+      "changePct": -3.03,
+      "perf1W": -10.25,
+      "perf1M": -23.31,
+      "breadthPct": null,
+      "deltaWow": null,
+      "leaders": [],
+      "note": "WGMI -3.03%, -10.25% 5d, -23.31% 20d alongside IBIT -32.46% 20d — the crypto-adjacent complex is in a full unwind; this is the tape's clearest short-side flow."
+    }
+  ],
+  "movers": [
+    { "ticker": "PSQL", "side": "LONG", "changePct": 29.73, "why": "No sourced catalyst available this run (Computer Processing Hardware, RVOL 8.44, score 38).", "traderLens": "Qullamaggie-style episodic move with RVOL 8.44, but low screener score and no catalyst — speculative, not a Minervini/Stage-2 candidate; avoid chasing day one." },
+    { "ticker": "BRVE", "side": "LONG", "changePct": 24.45, "why": "No sourced catalyst available this run (Pharmaceuticals: Major, RVOL 2.37, score 43).", "traderLens": "Biotech gap-up without a verified clinical/commercial catalyst — SRxTrades would want the pivot and volume confirmation, Jeff would demand a hard stop; PASS without catalyst." },
+    { "ticker": "DMRA", "side": "LONG", "changePct": 22.81, "why": "No sourced catalyst available this run (Pharmaceuticals: Major, RVOL 2.39, score 50).", "traderLens": "Second-iteration pharma gap; no stage/theme support in a risk-off tape — Clement Ang would sit this out." },
+    { "ticker": "IQMX", "side": "LONG", "changePct": 20.19, "why": "No sourced catalyst available this run (Computer Processing Hardware, RVOL 6.52, score 45).", "traderLens": "Low-priced high-RVOL spike — Qullamaggie would want the opening-range-high confirmation; otherwise it is a trap for Minervini-style traders." },
+    { "ticker": "ORKA", "side": "LONG", "changePct": 16.26, "why": "No sourced catalyst available this run (Pharmaceuticals: Major, RVOL 4.59, score 73 — highest among the day's big gainers).", "traderLens": "Highest screener score in the group at 73 with RVOL 4.59; still medical/biotech, so commercial-vs-clinical stage is unknown — WAIT for a sourced catalyst brief." },
+    { "ticker": "AGXI", "side": "SHORT", "changePct": -33.3, "why": "No sourced catalyst available this run (Miscellaneous, RVOL 2.21, score 35).", "traderLens": "Regardless of headline, -33% with RVOL 2.21 is post-blow-off distribution — Jeff's rule: no averaging down, use a hard stop if already involved." },
+    { "ticker": "CMG", "side": "SHORT", "changePct": -5.8, "why": "No sourced catalyst available this run (Restaurants, RVOL 2.67, score 58).", "traderLens": "High-volume breakdown in a consumer-discretionary name; SRxTrades-style short would wait for a failed reclaim of the breakdown level rather than sell into the low." },
+    { "ticker": "TEX", "side": "SHORT", "changePct": -2.14, "why": "No sourced catalyst available this run (Trucks/Construction/Farm Machinery, RVOL 0.75, score 44).", "traderLens": "Low RVOL 0.75 means this is drift, not distribution — insufficient volume confirmation for a short." }
+  ],
+  "watchlist": [
+    { "ticker": "NVDA", "level": null, "changePct": null, "abc": null, "note": "No watchlist live-price block supplied this run; XLK RS 10 and QQQ -1.37% argue against initiating while tech is the selling target." },
+    { "ticker": "TSLA", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLY was green (+0.14%) but that is duration/defensive discretionary, not confirmation for a high-beta name." },
+    { "ticker": "AAPL", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLK's -10.04% 20d is the sector headwind — require a reclaim day before any entry." },
+    { "ticker": "MSFT", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; megacap growth is where the -1.1% to -1.4% index drawdown is concentrated." },
+    { "ticker": "AMZN", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLY green on the day is the only mild positive but not a setup trigger." },
+    { "ticker": "META", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLC was -1.92% on the day despite RS 100 grade A — wait for the flush to stabilise." },
+    { "ticker": "GOOGL", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLC 20d is the only positive sector window (+0.15%) — a relative-strength watch, not an entry yet." },
+    { "ticker": "AMD", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; semis show single-name life (LSCC +3.15%) but XLK RS 10 caps conviction." },
+    { "ticker": "SMCI", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; high-beta hardware names are the wrong side of a 24-fear tape." },
+    { "ticker": "PLTR", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; XLK/IGV-type software exposure with no sourced catalyst — raise the bar." },
+    { "ticker": "CRWD", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; note NET appeared in the premarket mover list at +0.68% RVOL 1.06, which is peer context, not confirmation." },
+    { "ticker": "MSTR", "level": null, "changePct": null, "abc": null, "note": "No live price block this run; IBIT -32.46% 20d, ETHA -26.51% 20d and WGMI -23.31% 20d are a direct warning on crypto-beta." }
+  ],
+  "traderLens": [
+    { "name": "Minervini", "view": "Stage analysis says sit out: 26.6% of names above the 200SMA, SPY RS 8 and every index 5-7% lower over 20 days is not a Stage 2 environment. No VCPs getting rewarded here — preserve capital." },
+    { "name": "Ted Zhang", "view": "Institutional flow is rotating into duration and defensive yield: TLT RS 100 grade A, XLU +0.81%, XLRE flat, XLP/XLV RS 100. Outflow leaders are XLK RS 10 (-10.04% 20d) and XLE (-10.28% 20d). You follow flow into defensives or stay in cash." },
+    { "name": "Clement Ang", "view": "Market context first: extreme fear, breadth broken, no confirmed uptrend — so no A-grade setups qualify. Pass until the index reclaims its 21-day and breadth turns." },
+    { "name": "SRxTrades", "view": "Volume confirmation is absent in most of today's action (TEX RVOL 0.75, TCM/MICC type names low volume) while the high-RVOL names (PSQL, KODK, ORKA) are uncatalysed. Never chase a day-one spike." },
+    { "name": "Jeff", "view": "Hard stops on everything, no averaging down. With breadth this weak and gold/silver/crypto-beta unwinding double digits over 20 days, position size shrinks and stops tighten." },
+    { "name": "Qullamaggie", "view": "Only episodic-pivot candidates worth a look are high-RVOL gaps like ORKA (score 73, RVOL 4.59) and KODK (+11.42%, RVOL 8.02, score 74) — but in a risk-off tape these need ORH trigger plus volume, and any failed open is an immediate scratch." },
+    { "name": "Composite", "view": "Do almost nothing today. Posture is WAIT: no new full-size risk while XLK RS 10, SPY RS 8 and fear sits at 24 with only 26.6% of names above the 200SMA. Build a watchlist of relative-strength survivors (XLC, XLRE, XLP, XLV, TLT proxies) and wait for a reclaim day; if you must trade, half-size only, on high-RVOL names with a defined stop, and take profits into strength. Note that broker protection status was not available this run, so confirm your own stops are working before any entry."
+    }
+  ],
+  "standout": {
+    "ticker": "LSCC",
+    "side": "LONG",
+    "score": 75,
+    "sector": "Semiconductors",
+    "rs": null,
+    "grade": null,
+    "thesis": "Strongest semi hit in the screener (+3.15%, RVOL 1.78, score 75) into a sector proxy stuck at RS 10 with -10.04% over 20 days. Missing catalyst brief and missing level data mean this is a watch-only setup, not a trade today.",
+    "entry": null,
+    "stop": null,
+    "target": null,
+    "rrr": null,
+    "tags": ["#semis", "#rvol", "#catalyst-missing", "#watchlist"]
+  },
+  "earnings": {
+    "bmo": [],
+    "amc": [],
+    "yesterdayReactions": []
+  },
+  "calendar": [],
+  "ratings": {
+    "upgrades": [],
+    "downgrades": []
+  },
+  "alert": "EXTREME FEAR 24/100 + only 26.6% of sample above 200SMA — posture WAIT, raise the bar. No live futures/VIX/10Y/oil, earnings, ratings or pre-market catalyst feed available this run, so every web-dependent field is null by design (nothing fabricated).",
+  "news": [],
+  "screenerScores": {},
+  "citations": [
+    "snapshot.json built 2026-12-15T10:36:39.803820Z — authoritative source for all index, sector ETF and industry ETF daily/5d/20d changes and RS/grade values",
+    "Breadth snapshot (sample of 79): 26.6% above 200SMA, 13.9% near 52w high — as of 2026-12-15T10:36:39Z",
+    "Fear & Greed Index 24/100 (extreme fear) as of 2026-12-15T10:15:31+00:00",
+    "TradingView screener hits fetched 2026-12-15T10:39:06.956122+00:00 — used for movers, industry leaders and standout (PSQL, BRVE, DMRA, IQMX, ORKA, AGXI, CMG, TEX, LSCC, KODK, UTHR, EIX, PEP)",
+    "index_technicals.json not supplied in this run — technicals fields set to null / entry_risk UNKNOWN (no fabrication)",
+    "Beat: breadth advance/decline counts not supplied (only % above 200SMA / % near 52w high) — breadth.up/down set to null",
+    "Watchlist live prices block not supplied in this run — watchlist level/changePct set to null",
+    "Web search unavailable in this run (0 of 4 budgeted searches executable): overnight Asia/Europe recap, index futures, ^VIX, ^TNX, CL=F, pre-market mover catalysts, BMO/AMC earnings, economic calendar and analyst rating changes are therefore null/empty rather than fabricated",
+    "Broker protection: not available in this run (no broker access) — no statement made about whether any holding is protected"
+  ]
+}
