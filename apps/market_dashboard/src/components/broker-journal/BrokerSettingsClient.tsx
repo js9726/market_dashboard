@@ -205,7 +205,7 @@ export default function BrokerSettingsClient() {
                 type="text"
                 value={externalId}
                 onChange={(e) => setExternalId(e.target.value)}
-                placeholder="e.g. moomoo 286260077786655984"
+                placeholder="e.g. moomoo 1234567890"
                 style={{ width: "100%", padding: "0.5rem", marginTop: "0.25rem", boxSizing: "border-box" }}
               />
             </label>
