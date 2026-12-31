@@ -1025,7 +1025,7 @@ model BrokerPreset {
 // Links a User to a BrokerPreset and stores per-account metadata. A user may
 // have multiple accounts (e.g. "Main margin", "IRA", "Paper trading").
 // `brokerAccountId` is the external broker's own account ID (e.g. moomoo
-// 286260077786655984 or IBKR U1234567) — only set for bridge/CSV sources.
+// 1234567890 or IBKR U1234567) — only set for bridge/CSV sources.
 //
 model UserBrokerAccount {
   id              String       @id @default(cuid())

@@ -84,7 +84,7 @@ if (-not $UseExistingConfig) {
         Write-Host "Paste the token below (you'll only see it once on the dashboard):"
         $token = Prompt-NonEmpty "Bridge token"
         $alias = Prompt-NonEmpty "Broker account alias (must match dashboard)" "moomoo Malaysia"
-        $accId = Prompt-NonEmpty "moomoo real account id" "286260077786655984"
+        $accId = Prompt-NonEmpty "moomoo real account id"
         $firm = Prompt-NonEmpty "Security firm" "FUTUMY"
         $market = Prompt-NonEmpty "Market" "US"
 

@@ -90,7 +90,7 @@ type = "MOOMOO_FUTUMY"
 host = "127.0.0.1"
 port = 11111
 # Real moomoo account ID (not paper)
-acc_id = 286260077786655984
+acc_id = 0  # replace with your account id
 security_firm = "FUTUMY"
 market = "US"
 
